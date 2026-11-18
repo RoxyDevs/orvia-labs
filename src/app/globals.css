@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --night: #070a12;
+  --panel: #0d121d;
+  --raised: #141b2a;
+  --line: rgba(255, 255, 255, 0.09);
+  --ink: #f4f6fa;
+  --mute: #9aa3b2;
+  --aurora-teal: #34e0c0;
+  --aurora-violet: #8b7cff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--aurora-teal);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(139, 124, 255, 0.4);
+  color: #fff;
+}
+
+@layer components {
+  .text-aurora {
+    background: linear-gradient(100deg, var(--aurora-teal), var(--aurora-violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bg-aurora {
+    background: linear-gradient(100deg, var(--aurora-teal), var(--aurora-violet));
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-panel;
+  }
+}
+
+/* Luz de fondo del hero, sin imágenes. */
+.aurora-glow {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 70%;
+  background:
+    radial-gradient(40% 60% at 25% 30%, rgba(52, 224, 192, 0.22), transparent 70%),
+    radial-gradient(45% 60% at 75% 20%, rgba(139, 124, 255, 0.25), transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

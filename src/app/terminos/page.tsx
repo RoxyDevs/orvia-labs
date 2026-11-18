@@ -1,0 +1,75 @@
+import type { Metadata } from 'next'
+import LegalPage from '@/components/LegalPage'
+import { brand } from '@/config/brand'
+
+export const metadata: Metadata = { title: 'Términos del servicio' }
+
+export default function TerminosPage() {
+  return (
+    <LegalPage title="Términos del servicio" updated="noviembre de 2026">
+      <section>
+        <h2>1. Quién presta el servicio</h2>
+        <p>
+          {brand.descriptor} es un servicio prestado por {brand.founder.fullName}, con domicilio en{' '}
+          {brand.location}. Al contratar cualquiera de los planes aceptás estos términos.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Qué incluye el servicio</h2>
+        <p>
+          Cada plan describe en el sitio qué incluye y sus límites (por ejemplo, la cantidad de
+          conversaciones o de ejecuciones por mes). Los asistentes y agentes son sistemas de inteligencia
+          artificial, y así se presentan ante tus clientes y ante vos. Pueden cometer errores: por eso vos
+          aprobás los contenidos antes de publicarlos y podés pedir que una conversación pase a una persona.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Precios y pagos</h2>
+        <ul>
+          <li>Los precios están expresados en dólares estadounidenses de referencia y se cobran en pesos argentinos.</li>
+          <li>El valor en pesos se actualiza cada trimestre, con aviso por escrito de al menos 30 días.</li>
+          <li>El plan anual se paga por adelantado, equivale a 10 meses de servicio y mantiene el valor en pesos durante el año contratado.</li>
+          <li>Los costos que cobran terceros, como la tarifa de mensajes de WhatsApp (Meta), no están incluidos y se pagan por separado.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Cancelación</h2>
+        <p>
+          En el plan mensual podés cancelar cuando quieras, desde tu suscripción o escribiéndonos, y no
+          hay permanencia mínima. La cancelación rige desde el siguiente período de facturación. En el
+          plan anual, si cancelás antes de que termine el año, no se reintegra el período ya pagado salvo
+          que corresponda por ley.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Tu información</h2>
+        <p>
+          Sos responsable de que la información y los contenidos que nos entregues se puedan usar para dar
+          el servicio. El tratamiento de datos personales se explica en la política de privacidad.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Límites de responsabilidad</h2>
+        <p>
+          Hacemos nuestro mejor esfuerzo para que el servicio funcione de forma continua, pero depende de
+          plataformas de terceros (WhatsApp, redes sociales, proveedores de IA y de pagos) que pueden
+          cambiar o fallar. No garantizamos resultados comerciales específicos.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Cambios y consultas</h2>
+        <p>
+          Podemos actualizar estos términos y te avisaremos con anticipación cuando el cambio te afecte.
+          Para cualquier duda escribinos
+          {brand.contactEmail ? ` a ${brand.contactEmail}` : ' por los canales de contacto del sitio'}.
+        </p>
+      </section>
+    </LegalPage>
+  )
+}
