@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import Servicios from '@/components/Servicios'
 import Equipo from '@/components/Equipo'
+import Simulador from '@/components/Simulador'
 import ComoFunciona from '@/components/ComoFunciona'
 import Faq from '@/components/Faq'
 import Contacto from '@/components/Contacto'
@@ -18,6 +19,7 @@ export default function HomePage() {
         <Hero />
         <Servicios />
         <Equipo />
+        <Simulador />
         <ComoFunciona />
         <Faq />
         <Contacto />

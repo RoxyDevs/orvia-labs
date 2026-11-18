@@ -1,3 +1,4 @@
+import ChatEjemplo from '@/components/ChatEjemplo'
 import { BarChart3, CalendarDays, Headset, MessageSquareText, Settings2, UserRound } from 'lucide-react'
 
 const agents = [
@@ -32,6 +33,7 @@ export default function Equipo() {
   return (
     <section id="equipo" className="border-t border-line bg-panel/40">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
+        <div className="grid items-center gap-10 md:grid-cols-2">
         <div className="max-w-2xl">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             Un equipo que no duerme, con supervisión humana.
@@ -40,6 +42,8 @@ export default function Equipo() {
             Cada rol lo cumple un agente de IA, y siempre lo decimos. Todos trabajan bajo la supervisión
             de la dirección de Orvia, que revisa y decide lo importante.
           </p>
+        </div>
+        <ChatEjemplo />
         </div>
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

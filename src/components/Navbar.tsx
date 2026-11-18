@@ -7,6 +7,7 @@ import Logo from '@/components/Logo'
 const links = [
   { href: '#servicios', label: 'Servicios' },
   { href: '#equipo', label: 'El equipo' },
+  { href: '#simulador', label: 'Simulador' },
   { href: '#como-funciona', label: 'Cómo funciona' },
   { href: '#faq', label: 'Preguntas' },
 ]

@@ -157,3 +157,168 @@ section[id] {
   width: 100%;
   height: 100%;
 }
+
+/* Orbe de Orvia con su equipo de agentes (portada). */
+.orbe-escena {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.orbe-guia {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
+  border: 1px dashed rgba(255, 255, 255, 0.13);
+  border-radius: 9999px;
+}
+
+.orbe-guia-ext {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.orbe-anillo {
+  position: absolute;
+  inset: 0;
+  animation: orbitar 90s linear infinite;
+}
+
+.orbe-anillo-ext {
+  animation-duration: 140s;
+  animation-direction: reverse;
+}
+
+.orbe-punto {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.6cqw;
+  height: 1.6cqw;
+  margin: -0.8cqw 0 0 -0.8cqw;
+  border-radius: 9999px;
+  background: var(--aurora-violet);
+  box-shadow: 0 0 12px 2px rgba(139, 124, 255, 0.7);
+  transform: rotate(var(--a)) translateX(var(--r));
+}
+
+.orbe-enlace {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--r);
+  height: 1px;
+  transform-origin: 0 50%;
+  transform: rotate(var(--a));
+  background: linear-gradient(90deg, rgba(52, 224, 192, 0.04), rgba(139, 124, 255, 0.4));
+}
+
+.orbe-enlace::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 8cqw;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, var(--aurora-teal));
+  box-shadow: 0 0 10px 1px rgba(52, 224, 192, 0.7);
+  opacity: 0;
+  animation: viajar 3.6s ease-in infinite;
+  animation-delay: var(--d);
+}
+
+.orbe-satelite {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a) * -1));
+}
+
+.orbe-satelite-centro {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.orbe-satelite-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  animation: orbitar 90s linear infinite reverse;
+}
+
+.orbe-agente {
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 13cqw, 60px);
+  height: clamp(40px, 13cqw, 60px);
+  border-radius: 9999px;
+  color: var(--aurora-teal);
+  background: radial-gradient(circle at 30% 25%, rgba(52, 224, 192, 0.22), var(--panel) 70%);
+  border: 1px solid rgba(52, 224, 192, 0.35);
+  box-shadow: 0 0 24px rgba(52, 224, 192, 0.2);
+}
+
+.orbe-etiqueta {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  text-shadow: 0 1px 8px var(--night);
+}
+
+.orbe-nucleo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30cqw;
+  height: 30cqw;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(13, 18, 29, 0.95) 45%, rgba(13, 18, 29, 0.3) 100%);
+  box-shadow:
+    0 0 60px 8px rgba(52, 224, 192, 0.25),
+    0 0 120px 20px rgba(139, 124, 255, 0.22);
+  animation: latir 5s ease-in-out infinite;
+}
+
+.orbe-nucleo-logo {
+  width: 58%;
+  height: auto;
+}
+
+@keyframes orbitar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes viajar {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(calc(var(--r) - 8cqw)); opacity: 0; }
+}
+
+@keyframes latir {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbe-anillo,
+  .orbe-satelite-in,
+  .orbe-nucleo,
+  .orbe-enlace::after {
+    animation: none;
+  }
+}
