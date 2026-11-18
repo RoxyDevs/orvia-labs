@@ -32,7 +32,7 @@ export default function Hero() {
               href={contactHref()}
               className="rounded-full border border-line px-7 py-3.5 text-center text-sm font-semibold text-ink transition-colors hover:bg-raised"
             >
-              Hablar con Roxana
+              Hablar con soporte
             </a>
           </div>
 
