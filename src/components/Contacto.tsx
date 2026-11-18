@@ -13,7 +13,7 @@ export default function Contacto() {
             Contanos qué te quita tiempo y armamos tu equipo.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-mute">
-            Respondemos personalmente. Sin compromiso y sin letra chica.
+            Escribile a nuestro equipo de soporte y te respondemos a la brevedad. Sin compromiso y sin letra chica.
           </p>
 
           {hasChannel ? (
@@ -36,7 +36,7 @@ export default function Contacto() {
               )}
             </div>
           ) : (
-            <p className="mt-8 text-sm text-mute">Los canales de contacto se activan al configurar el sitio.</p>
+            <p className="mt-8 text-sm text-mute">Estamos activando nuestros canales de soporte. Volvé en unas horas.</p>
           )}
         </div>
       </div>
