@@ -17,11 +17,7 @@ export default function Footer() {
         <div className="max-w-sm">
           <Logo />
           <p className="mt-3 text-sm text-mute">{brand.tagline}</p>
-          <p className="mt-3 text-sm text-mute">
-            {brand.founder.fullName} · {brand.founder.role}
-            <br />
-            {brand.location}
-          </p>
+          <p className="mt-3 text-sm text-mute">{brand.location}</p>
         </div>
 
         <nav aria-label="Pie de página" className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-mute">

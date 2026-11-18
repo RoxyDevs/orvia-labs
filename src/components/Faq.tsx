@@ -1,10 +1,9 @@
 import { ChevronDown } from 'lucide-react'
-import { brand } from '@/config/brand'
 
 const items = [
   {
     q: '¿Quién me atiende, una persona o una IA?',
-    a: `Los agentes son de inteligencia artificial y se presentan como tales. Detrás hay una persona, ${brand.founder.name}, que los configura, los supervisa y te atiende directamente cuando el caso lo pide.`,
+    a: 'Los agentes son de inteligencia artificial y se presentan como tales. Detrás hay supervisión humana: la dirección de Orvia los configura, los revisa y te atiende directamente cuando el caso lo pide.',
   },
   {
     q: '¿Cómo se paga?',

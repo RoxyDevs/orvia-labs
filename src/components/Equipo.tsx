@@ -1,5 +1,4 @@
 import { BarChart3, CalendarDays, Headset, MessageSquareText, Settings2, UserRound } from 'lucide-react'
-import { brand } from '@/config/brand'
 
 const agents = [
   {
@@ -35,11 +34,11 @@ export default function Equipo() {
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
         <div className="max-w-2xl">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Un equipo que no duerme, con una persona al mando.
+            Un equipo que no duerme, con supervisión humana.
           </h2>
           <p className="mt-4 text-lg text-mute">
-            Cada rol lo cumple un agente de IA. Todos son agentes de IA, y lo decimos siempre, y todos
-            trabajan bajo la supervisión de {brand.founder.name}.
+            Cada rol lo cumple un agente de IA, y siempre lo decimos. Todos trabajan bajo la supervisión
+            de la dirección de Orvia, que revisa y decide lo importante.
           </p>
         </div>
 
@@ -63,8 +62,8 @@ export default function Equipo() {
               Dirección <span className="ml-1 text-xs font-normal text-mute">persona</span>
             </h3>
             <p className="mt-2 text-sm text-mute">
-              {brand.founder.name}, {brand.founder.role.toLowerCase()}. Configura, supervisa y atiende
-              personalmente los casos que lo necesitan.
+              Configura a los agentes, aprueba lo importante y atiende personalmente los casos que lo
+              necesitan.
             </p>
           </li>
         </ul>
