@@ -1,0 +1,27 @@
+# Panel de clientes (etapa 1)
+
+Login con correo y contraseña (mín. 12 caracteres), **segundo factor obligatorio** (app de códigos TOTP),
+cuentas por cliente con roles y bandeja de aprobación. Sin las variables de Supabase el sitio funciona y el panel
+muestra "no activado".
+
+## Activarlo (una vez)
+1. Crear un proyecto en https://supabase.com (región São Paulo, la más cercana).
+2. En **SQL Editor** pegar y ejecutar `supabase/migrations/0001_cuentas_y_aislamiento.sql`.
+3. **Authentication → Providers → Email**: dejar activa la confirmación de correo. En **MFA** habilitar TOTP.
+4. **Authentication → URL Configuration**: Site URL `https://orvia-ia.vercel.app` y Redirect URL `https://orvia-ia.vercel.app/auth/callback`.
+5. En Vercel → Environment Variables cargar `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   (Project Settings → API; usar la clave **anon/publishable**, nunca la `service_role`) y hacer Redeploy.
+
+## Qué protege cada pieza
+- `src/middleware.ts`: valida la sesión en el servidor y bloquea todo `/panel` sin segundo factor (nivel aal2).
+- RLS en la base: cada tabla solo devuelve filas de las cuentas del usuario; no hay políticas de alta/baja directas.
+- `crear_cuenta` y `decidir_aprobacion`: funciones atómicas que además escriben el registro de actividad.
+- Cabeceras de seguridad en `next.config.mjs`; cierre de sesión solo por POST; mensajes de error que no revelan si un correo existe.
+
+## Pendiente antes de lanzar (checklist)
+- [ ] Prueba automática de aislamiento (usuario A no lee datos de B) con pgTAP o script.
+- [ ] Límite de intentos y CAPTCHA en el alta (Supabase: Auth → Rate limits / Attack protection).
+- [ ] Códigos de recuperación del segundo factor y llaves de acceso (passkeys).
+- [ ] Correos de confirmación con el dominio propio (SMTP propio).
+- [ ] Revisión legal de términos y privacidad para el panel.
+- [ ] Etapa 2: agentes escriben aprobaciones (con la clave de servicio, solo en servidor).
