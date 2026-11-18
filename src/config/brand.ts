@@ -18,7 +18,7 @@ export const brand = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '',
   /** Número de WhatsApp con código de país y sin símbolos. Ej: 5493415551234 */
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '',
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '5491162412116',
   social: {
     tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL ?? '',
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? '',

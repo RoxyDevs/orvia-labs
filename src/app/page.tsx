@@ -7,6 +7,7 @@ import ComoFunciona from '@/components/ComoFunciona'
 import Faq from '@/components/Faq'
 import Contacto from '@/components/Contacto'
 import Footer from '@/components/Footer'
+import AsistenteFaq from '@/components/AsistenteFaq'
 
 export default function HomePage() {
   return (
@@ -22,6 +23,7 @@ export default function HomePage() {
         <Contacto />
       </main>
       <Footer />
+      <AsistenteFaq />
     </>
   )
 }
