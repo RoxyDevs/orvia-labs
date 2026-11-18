@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { brand } from '@/config/brand'
+import FondoAnimado from '@/components/FondoAnimado'
 import './globals.css'
 
 const sans = localFont({
@@ -36,7 +37,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-419" className={sans.variable}>
-      <body>{children}</body>
+      <body>
+        <FondoAnimado />
+        {children}
+      </body>
     </html>
   )
 }
