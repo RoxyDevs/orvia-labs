@@ -80,7 +80,6 @@ section[id] {
 .fondo-luz {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(90px);
   opacity: 0.35;
   will-change: transform;
 }
@@ -149,4 +148,12 @@ section[id] {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Canvas de la constelación de orbes: ocupa todo el fondo. */
+.fondo-red {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
