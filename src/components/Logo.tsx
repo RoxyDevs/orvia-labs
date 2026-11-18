@@ -1,39 +1,31 @@
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { brand } from '@/config/brand'
 
 interface LogoProps {
   className?: string
+  /** Si es false, muestra solo el símbolo (el arco). */
   withWord?: boolean
 }
 
-/** Marca propia de Orvia: un arco de aurora que cierra en un punto. */
-export function LogoMark({ size = 28 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="orvia-mark" x1="4" y1="28" x2="28" y2="4" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#34E0C0" />
-          <stop offset="1" stopColor="#8B7CFF" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M6.5 20.5A10.5 10.5 0 1 1 25 21"
-        stroke="url(#orvia-mark)"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-      <circle cx="25.5" cy="22.5" r="2.6" fill="url(#orvia-mark)" />
-    </svg>
-  )
-}
-
+/** Logo oficial de Orvia: archivos en public/brand (con fondo transparente). */
 export default function Logo({ className, withWord = true }: LogoProps) {
-  return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <LogoMark />
-      {withWord && (
-        <span className="text-lg font-semibold tracking-tight text-ink">{brand.name}</span>
-      )}
-    </span>
+  return withWord ? (
+    <Image
+      src="/brand/orvia-logo.png"
+      alt={brand.name}
+      width={508}
+      height={192}
+      priority
+      className={cn('h-9 w-auto', className)}
+    />
+  ) : (
+    <Image
+      src="/brand/orvia-mark.png"
+      alt={brand.name}
+      width={243}
+      height={256}
+      className={cn('h-9 w-auto', className)}
+    />
   )
 }

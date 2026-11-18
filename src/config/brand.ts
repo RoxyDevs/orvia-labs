@@ -15,7 +15,11 @@ export const brand = {
     role: 'Fundadora y CEO',
   },
   location: 'Rosario, Santa Fe, Argentina',
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : 'http://localhost:3000'),
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '',
   /** Número de WhatsApp con código de país y sin símbolos. Ej: 5493415551234 */
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '5491162412116',

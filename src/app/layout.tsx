@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title,
     description: brand.description,
   },
-  twitter: { card: 'summary', title, description: brand.description },
+  twitter: { card: 'summary_large_image', title, description: brand.description },
   robots: { index: true, follow: true },
 }
 
