@@ -1,11 +1,11 @@
 const steps = [
   {
-    title: 'Nos contás tu negocio',
+    title: 'Nos contás quién sos',
     text: 'Por WhatsApp o email: qué vendés, cómo atendés hoy y qué te quita más tiempo.',
   },
   {
     title: 'Configuramos tu equipo',
-    text: 'Cargamos la información de tu negocio y dejamos listos los agentes que elegiste.',
+    text: 'Cargamos la información de tu negocio o tu marca y dejamos listos los agentes que elegiste.',
   },
   {
     title: 'Probás y aprobás',

@@ -48,7 +48,17 @@ export default function TerminosPage() {
       </section>
 
       <section>
-        <h2>5. Tu información</h2>
+        <h2>5. Uso responsable</h2>
+        <p>
+          El servicio no puede usarse para suplantar a otras personas, difundir información falsa ni enviar
+          mensajes masivos sin consentimiento. Quien contrata es responsable de lo que se publica o se envía
+          en su nombre y de cumplir las normas que correspondan, incluidas las de WhatsApp (Meta) y, cuando
+          aplique, la normativa electoral y de publicidad.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Tu información</h2>
         <p>
           Sos responsable de que la información y los contenidos que nos entregues se puedan usar para dar
           el servicio. El tratamiento de datos personales se explica en la política de privacidad.
@@ -56,7 +66,7 @@ export default function TerminosPage() {
       </section>
 
       <section>
-        <h2>6. Límites de responsabilidad</h2>
+        <h2>7. Límites de responsabilidad</h2>
         <p>
           Hacemos nuestro mejor esfuerzo para que el servicio funcione de forma continua, pero depende de
           plataformas de terceros (WhatsApp, redes sociales, proveedores de IA y de pagos) que pueden
@@ -65,7 +75,7 @@ export default function TerminosPage() {
       </section>
 
       <section>
-        <h2>7. Cambios y consultas</h2>
+        <h2>8. Cambios y consultas</h2>
         <p>
           Podemos actualizar estos términos y te avisaremos con anticipación cuando el cambio te afecte.
           Para cualquier duda escribinos

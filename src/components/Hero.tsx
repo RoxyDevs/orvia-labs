@@ -16,14 +16,14 @@ export default function Hero() {
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 px-3 py-1 text-xs font-medium text-mute">
             <span className="h-1.5 w-1.5 rounded-full bg-aurora-teal" aria-hidden="true" />
-            Para pymes y emprendedores de toda Latinoamérica
+            Para pymes, creadores y figuras públicas de toda Latinoamérica
           </p>
           <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
             Tu equipo de IA para <span className="text-aurora">atender, publicar y automatizar.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-mute">
             {brand.name} pone agentes de IA a trabajar en tu WhatsApp, tus redes y tus procesos, para que
-            vos te ocupes de tu negocio. Sin contratar a nadie, con abono mensual en dólares y prueba gratis.
+            vos te ocupes de tu negocio o tu marca. Sin contratar a nadie, con abono mensual en dólares y prueba gratis.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -76,7 +76,7 @@ export default function Hero() {
               Listo, Marcela. Quedó anotado y le avisé al equipo. ¡Te esperamos!
             </p>
           </div>
-          <figcaption className="mt-5 text-xs text-mute">Ejemplo ilustrativo. Cada asistente se configura con la información de tu negocio.</figcaption>
+          <figcaption className="mt-5 text-xs text-mute">Ejemplo ilustrativo. Cada asistente se configura con la información de tu negocio o tu marca.</figcaption>
         </figure>
       </div>
     </section>

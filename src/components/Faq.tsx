@@ -3,6 +3,10 @@ import { trial } from '@/config/services'
 
 const items = [
   {
+    q: '¿Para quién es Orvia?',
+    a: 'Para pymes, emprendedores, creadores de contenido, profesionales y figuras públicas que quieren atender, publicar y automatizar sin armar un equipo. Todo lo que sale en tu nombre lo aprobás vos.',
+  },
+  {
     q: '¿Quién me atiende, una persona o una IA?',
     a: 'Los agentes son de inteligencia artificial y se presentan como tales. Detrás hay supervisión humana: la dirección de Orvia los configura, los revisa y te atiende directamente cuando el caso lo pide.',
   },

@@ -8,7 +8,7 @@ export const brand = {
   product: 'Equipo Orvia',
   tagline: 'Tu equipo de IA para atender, publicar y automatizar.',
   description:
-    'Orvia pone agentes de IA a trabajar en tu WhatsApp, tus redes y tus procesos. Sin contratar a nadie, con precio en pesos y una persona al mando.',
+    'Orvia pone agentes de IA a trabajar en tu WhatsApp, tus redes y tus procesos. Sin contratar a nadie, con precio en dólares y supervisión humana.',
   founder: {
     name: 'Roxana Rolón',
     fullName: 'Roxana Alejandra Rolón',

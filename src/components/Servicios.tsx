@@ -19,7 +19,7 @@ export default function Servicios() {
   return (
     <section id="servicios" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
       <div className="max-w-2xl">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Elegí lo que necesita tu negocio.</h2>
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Elegí lo que necesita tu negocio o tu marca.</h2>
         <p className="mt-4 text-lg text-mute">
           Suscripciones simples, sin costo de alta durante el lanzamiento. Los precios son de referencia en
           dólares. Probá cualquier plan {trial.days} días gratis y pagá con el medio disponible en tu país.
