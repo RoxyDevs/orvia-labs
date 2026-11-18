@@ -33,6 +33,12 @@ export default function TerminosPage() {
           <li>Los precios están expresados en dólares estadounidenses. El cobro se hace con el medio de pago que elijas, en la moneda y al tipo de cambio que aplique ese proveedor.</li>
           <li>Los precios pueden actualizarse, con aviso por escrito de al menos 30 días.</li>
           <li>El plan anual se paga por adelantado, equivale a 10 meses de servicio y mantiene el precio durante el año contratado.</li>
+          <li>
+            Oferta Black November: los primeros 10 clientes que inicien su suscripción hasta el 30 de noviembre de
+            2026, a las 23:59 (hora de Argentina), tienen la puesta en marcha sin costo y el precio de su plan
+            congelado por 12 meses desde la contratación. Los cupos se asignan por orden de contratación y la
+            oferta termina al agotarse o al llegar la fecha, lo que ocurra primero.
+          </li>
           <li>Los costos que cobran terceros, como la tarifa de mensajes de WhatsApp (Meta), no están incluidos y se pagan por separado.</li>
         </ul>
       </section>

@@ -30,3 +30,10 @@
 - [ ] Prueba gratis de 3 días, una por negocio, con cancelación sin cargo antes de que termine.
 - [ ] Aviso de 30 días antes de cada actualización trimestral de precios.
 - [ ] Verificar las políticas vigentes de WhatsApp Business para asistentes con IA.
+
+## Black November
+- [ ] Cada vez que alguien contrate dentro de la oferta, sumar 1 a `slotsTaken` en `src/config/launch.ts` y subir el cambio. Si no vas a mantenerlo al día, poné `showSlots: false`.
+- [ ] El precio congelado por 12 meses es un compromiso: no cambies el precio de un plan de un cliente de la oferta durante ese período.
+- [ ] La puesta en marcha sin costo lleva tu tiempo de configuración: atendé los cupos de a uno.
+- [ ] Revisar con tu contador cómo impactan los primeros cobros en el tope del monotributo social.
+

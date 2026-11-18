@@ -15,6 +15,10 @@ export const faqItems = [
     a: 'Con suscripción, desde el medio de pago disponible en tu país. Los precios están expresados en dólares y se pueden actualizar con aviso de 30 días. El plan anual congela el precio durante todo el año.',
   },
   {
+    q: '¿Qué incluye Black November?',
+    a: 'Los primeros 10 clientes que inicien su suscripción hasta el 30 de noviembre, a las 23:59 (hora de Argentina), tienen la puesta en marcha sin costo y el precio de su plan congelado por 12 meses. Los cupos son limitados y se asignan por orden de contratación.',
+  },
+  {
     q: '¿Cómo funciona la prueba gratis?',
     a: `Podés probar cualquier plan durante ${trial.days} días sin cargo. Si cancelás antes de que terminen, no pagás nada; si no, empieza la suscripción. La prueba es una por negocio.`,
   },
