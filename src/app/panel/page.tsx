@@ -57,7 +57,7 @@ export default async function PanelPage() {
       ) : (
         <>
           <section className="mt-10">
-            <p className="text-sm text-mute">Plan: {cuenta.plan === 'prueba' ? 'prueba gratis' : cuenta.plan}</p>
+            <p className="text-sm text-mute">Plan: {cuenta.plan === 'prueba' ? 'prueba gratis' : cuenta.plan === 'creadora' ? 'Creadora · todos los servicios, sin límites' : cuenta.plan}</p>
             <h1 className="mt-1 text-3xl font-semibold tracking-tight">{cuenta.nombre}</h1>
           </section>
 

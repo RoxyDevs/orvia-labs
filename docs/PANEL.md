@@ -25,3 +25,7 @@ muestra "no activado".
 - [ ] Correos de confirmación con el dominio propio (SMTP propio).
 - [ ] Revisión legal de términos y privacidad para el panel.
 - [ ] Etapa 2: agentes escriben aprobaciones (con la clave de servicio, solo en servidor).
+
+## Cuenta Creadora (pruebas)
+`supabase/seed_creadora.sql` convierte tu usuario en dueña de una cuenta con plan `creadora` (todos los servicios, sin límites)
+y carga 4 aprobaciones de ejemplo. Se ejecuta solo desde el SQL Editor; ningún usuario del panel puede cambiar su plan.
