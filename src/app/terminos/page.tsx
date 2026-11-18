@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import LegalPage from '@/components/LegalPage'
 import { brand } from '@/config/brand'
+import { trial } from '@/config/services'
 
 export const metadata: Metadata = { title: 'Términos del servicio' }
 
@@ -28,9 +29,10 @@ export default function TerminosPage() {
       <section>
         <h2>3. Precios y pagos</h2>
         <ul>
-          <li>Los precios están expresados en dólares estadounidenses de referencia y se cobran en pesos argentinos.</li>
-          <li>El valor en pesos se actualiza cada trimestre, con aviso por escrito de al menos 30 días.</li>
-          <li>El plan anual se paga por adelantado, equivale a 10 meses de servicio y mantiene el valor en pesos durante el año contratado.</li>
+          <li>Cada plan incluye una prueba gratis de {trial.days} días, una por negocio. Si cancelás antes de que termine, no se cobra; si no, comienza la suscripción.</li>
+          <li>Los precios están expresados en dólares estadounidenses. El cobro se hace con el medio de pago que elijas, en la moneda y al tipo de cambio que aplique ese proveedor.</li>
+          <li>Los precios pueden actualizarse, con aviso por escrito de al menos 30 días.</li>
+          <li>El plan anual se paga por adelantado, equivale a 10 meses de servicio y mantiene el precio durante el año contratado.</li>
           <li>Los costos que cobran terceros, como la tarifa de mensajes de WhatsApp (Meta), no están incluidos y se pagan por separado.</li>
         </ul>
       </section>

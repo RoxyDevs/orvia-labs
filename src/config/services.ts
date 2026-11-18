@@ -1,13 +1,17 @@
 /**
  * Catálogo de servicios y precios de Orvia.
- * Precios en USD de referencia: se cobran en pesos por Mercado Pago y se actualizan
- * cada trimestre con 30 días de aviso. El anual equivale a 10 meses (dos gratis).
+ * Precios en USD para toda Latinoamérica. El cobro se hace con el medio de pago disponible
+ * en cada país y los precios se pueden actualizar con 30 días de aviso.
+ * El anual equivale a 10 meses (dos gratis).
  * Fuente de los números: docs/PRECIOS_Y_MERCADO.md
  */
 
 export type Cycle = 'mensual' | 'anual'
 
 export const ANNUAL_MONTHS_CHARGED = 10
+
+/** Prueba gratis de cada plan. Se configura también en el plan de Mercado Pago / PayPal. */
+export const trial = { days: 3 }
 
 export interface Plan {
   id: string

@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react'
+import { trial } from '@/config/services'
 
 const items = [
   {
@@ -7,15 +8,19 @@ const items = [
   },
   {
     q: '¿Cómo se paga?',
-    a: 'Con suscripción de Mercado Pago, en pesos. Los precios están expresados en dólares de referencia y se actualizan cada trimestre, con aviso de 30 días. El plan anual congela el valor en pesos durante todo el año.',
+    a: 'Con suscripción, desde el medio de pago disponible en tu país. Los precios están expresados en dólares y se pueden actualizar con aviso de 30 días. El plan anual congela el precio durante todo el año.',
+  },
+  {
+    q: '¿Cómo funciona la prueba gratis?',
+    a: `Podés probar cualquier plan durante ${trial.days} días sin cargo. Si cancelás antes de que terminen, no pagás nada; si no, empieza la suscripción. La prueba es una por negocio.`,
   },
   {
     q: '¿Qué son los costos de WhatsApp (Meta)?',
-    a: 'WhatsApp cobra una tarifa por mensaje después de un cupo gratuito mensual. Ese costo va por separado, se paga directo a Meta y no le sumamos ningún recargo. Antes de contratar te mostramos una estimación según tu volumen.',
+    a: 'WhatsApp cobra una tarifa por mensaje, que varía según el país, después de un cupo gratuito mensual. Ese costo va por separado, se paga directo a Meta y no le sumamos ningún recargo. Antes de contratar te mostramos una estimación según tu volumen.',
   },
   {
     q: '¿Puedo cancelar cuando quiera?',
-    a: 'En el plan mensual, sí: cancelás desde Mercado Pago o escribiéndonos, y no hay permanencia. El plan anual se paga por adelantado y tiene dos meses gratis.',
+    a: 'En el plan mensual, sí: cancelás desde tu medio de pago o escribiéndonos, y no hay permanencia. El plan anual se paga por adelantado y tiene dos meses gratis.',
   },
   {
     q: '¿Qué pasa con los datos de mis clientes?',

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Check, Clock } from 'lucide-react'
-import { annualUsd, custom, modules, plans, type Cycle } from '@/config/services'
+import { annualUsd, custom, modules, plans, trial, type Cycle } from '@/config/services'
 import { contactHref } from '@/config/brand'
 import { checkoutLinks } from '@/lib/checkout'
 import { formatArsApprox, formatUsd } from '@/lib/format'
@@ -22,7 +22,7 @@ export default function Servicios() {
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Elegí lo que necesita tu negocio.</h2>
         <p className="mt-4 text-lg text-mute">
           Suscripciones simples, sin costo de alta durante el lanzamiento. Los precios son de referencia en
-          dólares y se cobran en pesos por Mercado Pago.
+          dólares. Probá cualquier plan {trial.days} días gratis y pagá con el medio disponible en tu país.
         </p>
       </div>
 
@@ -102,14 +102,14 @@ export default function Servicios() {
                     href={links.mercadoPago}
                     className="rounded-full bg-ink px-5 py-3 text-center text-sm font-semibold text-night transition-opacity hover:opacity-90"
                   >
-                    Suscribirme con Mercado Pago
+                    Probar gratis con Mercado Pago
                   </a>
                 ) : (
                   <a
                     href={links.consult}
                     className="rounded-full bg-ink px-5 py-3 text-center text-sm font-semibold text-night transition-opacity hover:opacity-90"
                   >
-                    Quiero este plan
+                    Quiero probarlo gratis
                   </a>
                 )}
                 {links.paypal && (
@@ -117,9 +117,12 @@ export default function Servicios() {
                     href={links.paypal}
                     className="rounded-full border border-line px-5 py-3 text-center text-sm font-semibold transition-colors hover:bg-raised"
                   >
-                    Pagar con PayPal
+                    Probar gratis con PayPal
                   </a>
                 )}
+                <p className="text-center text-xs text-mute">
+                  {trial.days} días gratis. Si cancelás antes, no pagás.
+                </p>
               </div>
             </li>
           )

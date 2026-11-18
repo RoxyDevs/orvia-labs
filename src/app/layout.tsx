@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   applicationName: brand.descriptor,
   openGraph: {
     type: 'website',
-    locale: 'es_AR',
+    locale: 'es_LA',
     siteName: brand.descriptor,
     title,
     description: brand.description,
@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-AR" className={sans.variable}>
+    <html lang="es-419" className={sans.variable}>
       <body>{children}</body>
     </html>
   )

@@ -34,4 +34,8 @@ de terceros que la reproducen) y medí el costo real con tus primeras 50 convers
 - Pack Pyme: USD 149 para los 10 fundadores y USD 179 de lista.
 - Módulos "Próximamente": cobros en el chat, recordatorios de turnos y respuestas a reseñas. Se muestran como
   próximamente porque todavía no existen. Pasalos a `available: true` cuando estén listos.
-- Moneda: precio de referencia en USD, cobro en pesos, ajuste trimestral con 30 días de aviso.
+- Moneda: precios en USD para toda Latinoamérica, con aviso de 30 días ante cualquier ajuste.
+- Prueba gratis de 3 días. Recomendación: pedir el medio de pago desde el inicio y limitar la prueba a un
+  tope de conversaciones (por ejemplo, 50) para que la prueba no te cueste más de lo previsto.
+- Los datos de mercado de esta investigación son de Argentina. Antes de abrir otros países, relevá la
+  competencia y la tarifa de Meta de cada uno.

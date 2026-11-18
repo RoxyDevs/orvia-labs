@@ -9,11 +9,11 @@ const steps = [
   },
   {
     title: 'Probás y aprobás',
-    text: 'Vos revisás las respuestas y los textos antes de que salgan a tus clientes.',
+    text: 'Tenés 3 días gratis para probar. Vos revisás las respuestas y los textos antes de que salgan a tus clientes.',
   },
   {
-    title: 'Suscripción en pesos',
-    text: 'Pagás con Mercado Pago. En el plan mensual podés cancelar cuando quieras.',
+    title: 'Suscripción simple',
+    text: 'Pagás con el medio disponible en tu país. En el plan mensual podés cancelar cuando quieras.',
   },
 ]
 

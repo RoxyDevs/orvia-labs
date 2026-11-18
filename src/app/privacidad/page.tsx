@@ -38,7 +38,7 @@ export default function PrivacidadPage() {
         <p>
           Con los proveedores necesarios para operar: la plataforma de mensajería (Meta/WhatsApp), los
           medios de pago, los proveedores de modelos de inteligencia artificial y el alojamiento del sitio.
-          Algunos de ellos pueden estar fuera de Argentina.
+          Algunos de ellos pueden estar fuera de tu país.
         </p>
       </section>
 
@@ -52,7 +52,7 @@ export default function PrivacidadPage() {
         </p>
         <p className="mt-3">
           La Agencia de Acceso a la Información Pública es el órgano de control de la Ley 25.326 de
-          Protección de los Datos Personales y atiende denuncias y reclamos por incumplimientos.
+          Protección de los Datos Personales y atiende denuncias y reclamos por incumplimientos. Si estás en otro país de Latinoamérica, también respetamos los derechos que reconozca la ley de protección de datos de tu país.
         </p>
       </section>
 

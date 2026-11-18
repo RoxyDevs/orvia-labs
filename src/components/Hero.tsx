@@ -1,7 +1,12 @@
 import { Bot, Check } from 'lucide-react'
 import { brand, contactHref } from '@/config/brand'
+import { trial } from '@/config/services'
 
-const chips = ['Precio en pesos', 'Agentes de IA, con una persona al mando', 'Sin permanencia en el plan mensual']
+const chips = [
+  `${trial.days} días de prueba gratis`,
+  'Agentes de IA, con supervisión humana',
+  'Sin permanencia en el plan mensual',
+]
 
 export default function Hero() {
   return (
@@ -11,14 +16,14 @@ export default function Hero() {
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 px-3 py-1 text-xs font-medium text-mute">
             <span className="h-1.5 w-1.5 rounded-full bg-aurora-teal" aria-hidden="true" />
-            Desde Rosario, para pymes de todo el país
+            Para pymes y emprendedores de toda Latinoamérica
           </p>
           <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
             Tu equipo de IA para <span className="text-aurora">atender, publicar y automatizar.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-mute">
             {brand.name} pone agentes de IA a trabajar en tu WhatsApp, tus redes y tus procesos, para que
-            vos te ocupes de tu negocio. Sin contratar a nadie y con un abono mensual en pesos.
+            vos te ocupes de tu negocio. Sin contratar a nadie, con abono mensual en dólares y prueba gratis.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -65,7 +70,7 @@ export default function Hero() {
               para reservarlo.
             </p>
             <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-raised px-4 py-2.5">
-              17:30. Soy Marcela, 341 555 0123.
+              17:30. Soy Marcela, 555 0123.
             </p>
             <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-aurora px-4 py-2.5 font-medium text-night">
               Listo, Marcela. Quedó anotado y le avisé al equipo. ¡Te esperamos!

@@ -8,12 +8,17 @@
 ## Pagos
 - [ ] Crear los 10 planes en Mercado Pago y cargar los enlaces (ver `CHECKOUT.md`).
 - [ ] Probar un pago real de monto mínimo.
-- [ ] PayPal, solo si la cuenta está verificada y ofrece suscripciones en Argentina.
+- [ ] PayPal: para vender en toda Latinoamérica probablemente sea necesario. Verificar la cuenta y que ofrezca
+  suscripciones en Argentina.
+- [ ] Configurar la prueba gratis de 3 días en cada plan de Mercado Pago y de PayPal.
+- [ ] Confirmar si Mercado Pago puede cobrar a compradores de otros países con tu cuenta.
 
 ## Textos legales
 - [ ] Revisar `/terminos` y `/privacidad`. Son textos base y no los revisó ningún abogado: conviene mostrarlos
   a tu contador o a una asesoría jurídica gratuita antes de lanzar.
 - [ ] Averiguar si corresponde inscribir la base de datos de clientes (Ley 25.326).
+- [ ] Al vender en otros países pueden aplicar sus leyes de datos personales y de consumo; revisarlo antes de
+  hacer publicidad paga fuera de Argentina.
 
 ## Administración
 - [ ] Confirmar con el contador la inscripción en ARCA y cómo se emite el comprobante de cada cobro.
@@ -22,5 +27,6 @@
 
 ## Políticas a confirmar (el sitio ya las menciona)
 - [ ] Plan mensual sin permanencia y cancelable cuando el cliente quiera.
+- [ ] Prueba gratis de 3 días, una por negocio, con cancelación sin cargo antes de que termine.
 - [ ] Aviso de 30 días antes de cada actualización trimestral de precios.
 - [ ] Verificar las políticas vigentes de WhatsApp Business para asistentes con IA.

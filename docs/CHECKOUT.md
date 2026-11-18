@@ -1,6 +1,18 @@
 # Cómo conectar los pagos
 
-## Mercado Pago (principal, en pesos)
+## Alcance: toda Latinoamérica
+
+Orvia vende en toda la región, así que el medio de pago tiene que funcionar fuera de Argentina.
+Antes de lanzar, confirmá en tu panel de Mercado Pago si tu cuenta argentina puede cobrar a compradores de
+otros países. Si no, PayPal en dólares pasa a ser el medio principal para el resto de la región.
+
+## Prueba gratis de 3 días
+
+Al crear cada plan, configurá un período de prueba de 3 días, tanto en Mercado Pago como en PayPal.
+Verificá que tu panel lo ofrezca: el nombre y el lugar de la opción cambian según la plataforma. Una prueba
+con medio de pago cargado desde el inicio evita que se abuse de ella.
+
+## Mercado Pago (en pesos, para Argentina)
 
 Hacen falta 10 enlaces: 5 planes × mensual y anual.
 
