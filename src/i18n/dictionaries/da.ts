@@ -307,6 +307,7 @@ export const da: Dictionary = {
     mfaWrong: 'Forkert eller udløbet kode.',
   },
   panel: {
+    title: 'Panel',
     signOut: 'Log ud',
     welcome: 'Velkommen til Orvia',
     welcomeText: 'Vi starter med navnet på din virksomhed eller dit brand. Derefter forbinder vi dine kanaler.',

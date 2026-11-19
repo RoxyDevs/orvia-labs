@@ -307,6 +307,7 @@ export const it: Dictionary = {
     mfaWrong: 'Codice errato o scaduto.',
   },
   panel: {
+    title: 'Pannello',
     signOut: 'Esci',
     welcome: 'Benvenuto in Orvia',
     welcomeText: 'Cominciamo dal nome della tua attività o del tuo marchio. Poi colleghiamo i tuoi canali.',

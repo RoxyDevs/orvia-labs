@@ -307,6 +307,7 @@ export const is: Dictionary = {
     mfaWrong: 'Rangur eða útrunninn kóði.',
   },
   panel: {
+    title: 'Stjórnborð',
     signOut: 'Skrá út',
     welcome: 'Velkomin(n) til Orvia',
     welcomeText: 'Byrjum á nafni fyrirtækisins eða vörumerkisins. Síðan tengjum við miðlana þína.',

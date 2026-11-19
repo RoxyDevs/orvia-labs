@@ -307,6 +307,7 @@ export const pt: Dictionary = {
     mfaWrong: 'Código incorreto ou expirado.',
   },
   panel: {
+    title: 'Painel',
     signOut: 'Sair',
     welcome: 'Bem-vindo à Orvia',
     welcomeText: 'Vamos começar pelo nome do seu negócio ou marca. Depois conectamos os seus canais.',

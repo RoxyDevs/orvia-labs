@@ -10,7 +10,7 @@ import { crearCuenta, decidir } from './acciones'
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
   if (!isLocale(params.lang)) return {}
-  return { title: getDictionary(params.lang).nav.login }
+  return { title: getDictionary(params.lang).panel.title }
 }
 export const dynamic = 'force-dynamic'
 

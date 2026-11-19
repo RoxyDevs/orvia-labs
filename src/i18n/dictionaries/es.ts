@@ -309,6 +309,7 @@ export const es = {
     mfaWrong: 'Código incorrecto o vencido.',
   },
   panel: {
+    title: 'Panel',
     signOut: 'Cerrar sesión',
     welcome: 'Bienvenido a Orvia',
     welcomeText: 'Empecemos por el nombre de tu negocio o marca. Después conectamos tus canales.',

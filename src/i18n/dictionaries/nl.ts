@@ -307,6 +307,7 @@ export const nl: Dictionary = {
     mfaWrong: 'Onjuiste of verlopen code.',
   },
   panel: {
+    title: 'Dashboard',
     signOut: 'Uitloggen',
     welcome: 'Welkom bij Orvia',
     welcomeText: 'We beginnen met de naam van je bedrijf of merk. Daarna koppelen we je kanalen.',
