@@ -100,3 +100,9 @@ end $$;
 
 revoke all on function public.crear_cuenta(text), public.decidir_aprobacion(uuid, public.estado_aprobacion) from public, anon;
 grant execute on function public.crear_cuenta(text), public.decidir_aprobacion(uuid, public.estado_aprobacion) to authenticated;
+
+-- Permisos explícitos (el proyecto se crea con "Grant API access to new tables automatically" desactivado).
+-- Solo usuarios autenticados, y solo lo que la app necesita. La RLS filtra las filas.
+revoke all on all tables in schema public from anon, authenticated;
+grant select on public.cuentas, public.miembros, public.aprobaciones, public.registro to authenticated;
+grant update (estado, decidida_por, decidida_en) on public.aprobaciones to authenticated;
