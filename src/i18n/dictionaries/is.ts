@@ -338,6 +338,16 @@ export const is: Dictionary = {
       next: 'Næsta',
       empty: 'Engin virkni enn.',
     },
+    start: {
+      title: 'Fyrstu skref',
+      intro: 'Þrjú skref til að koma teyminu í gang. Hvert þeirra leiðir þig á réttan stað í stjórnborðinu.',
+      progress: '{done} af {total} búin',
+      steps: [
+        { title: 'Segðu frá fyrirtækinu þínu', text: 'Fylltu út prófílinn: hvað þú gerir, við hvern þú talar og hvað má ekki segja. Þannig skrifa umboðsmennirnir eins og þú.' },
+        { title: 'Biddu um fyrstu hugmyndirnar', text: 'Efnisumboðsmaðurinn býr til 5 tillögur að færslum út frá prófílnum þínum.' },
+        { title: 'Yfirfara og ákveða', text: 'Allt sem teymið þitt undirbýr bíður samþykkis þíns. Samþykktu, biddu um breytingar eða hafnaðu.' },
+      ],
+    },
     msg: {
       profileSaved: 'Prófíll vistaður.',
       contentDone: 'Tilbúið: 5 nýjar hugmyndir bíða samþykkis þíns.',

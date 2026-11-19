@@ -338,6 +338,16 @@ export const nl: Dictionary = {
       next: 'Volgende',
       empty: 'Nog geen activiteit.',
     },
+    start: {
+      title: 'Aan de slag',
+      intro: 'Drie stappen om je team op gang te brengen. Elke stap brengt je naar het deel van het dashboard waar het gebeurt.',
+      progress: '{done} van {total} klaar',
+      steps: [
+        { title: 'Vertel over je bedrijf', text: 'Vul het profiel in: wat je doet, tot wie je je richt en wat niet gezegd mag worden. Zo schrijven de agenten zoals jij.' },
+        { title: 'Vraag je eerste ideeën', text: 'De contentagent maakt 5 berichtvoorstellen op basis van je profiel.' },
+        { title: 'Beoordeel en beslis', text: 'Alles wat je team voorbereidt wacht op jouw akkoord. Keur goed, vraag wijzigingen of wijs af.' },
+      ],
+    },
     msg: {
       profileSaved: 'Profiel opgeslagen.',
       contentDone: 'Klaar: 5 nieuwe ideeën wachten op je goedkeuring.',

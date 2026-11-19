@@ -338,6 +338,16 @@ export const en: Dictionary = {
       next: 'Next',
       empty: 'No activity yet.',
     },
+    start: {
+      title: 'Getting started',
+      intro: 'Three steps to get your team running. Each one takes you to the part of the dashboard where it’s done.',
+      progress: '{done} of {total} done',
+      steps: [
+        { title: 'Tell us about your business', text: 'Fill in the profile: what you do, who you talk to and what must not be said. That’s how the agents write like you.' },
+        { title: 'Ask for your first ideas', text: 'The Content agent prepares 5 post proposals from your profile.' },
+        { title: 'Review and decide', text: 'Everything your team prepares waits for your approval. Approve, request changes or reject.' },
+      ],
+    },
     msg: {
       profileSaved: 'Profile saved.',
       contentDone: 'Done: 5 new ideas are waiting for your approval.',

@@ -338,6 +338,16 @@ export const de: Dictionary = {
       next: 'Weiter',
       empty: 'Noch keine Aktivität.',
     },
+    start: {
+      title: 'Erste Schritte',
+      intro: 'Drei Schritte, um Ihr Team in Gang zu bringen. Jeder führt Sie zu dem Bereich im Dashboard, in dem er erledigt wird.',
+      progress: '{done} von {total} erledigt',
+      steps: [
+        { title: 'Erzählen Sie von Ihrem Unternehmen', text: 'Füllen Sie das Profil aus: was Sie tun, wen Sie ansprechen und was nicht gesagt werden darf. So schreiben die Agenten wie Sie.' },
+        { title: 'Erste Ideen anfordern', text: 'Der Content-Agent erstellt aus Ihrem Profil 5 Beitragsvorschläge.' },
+        { title: 'Prüfen und entscheiden', text: 'Alles, was Ihr Team vorbereitet, wartet auf Ihre Freigabe. Freigeben, Änderungen anfragen oder ablehnen.' },
+      ],
+    },
     msg: {
       profileSaved: 'Profil gespeichert.',
       contentDone: 'Fertig: 5 neue Ideen warten auf Ihre Freigabe.',

@@ -340,6 +340,16 @@ export const es = {
       next: 'Siguiente',
       empty: 'Sin movimientos todavía.',
     },
+    start: {
+      title: 'Primeros pasos',
+      intro: 'Tres pasos para dejar tu equipo andando. Cada uno te lleva a la parte del panel donde se hace.',
+      progress: '{done} de {total} listos',
+      steps: [
+        { title: 'Contá sobre tu negocio', text: 'Completá el perfil: qué hacés, a quién le hablás y qué no se puede decir. Con eso los agentes escriben como vos.' },
+        { title: 'Pedí tus primeras ideas', text: 'El agente de Contenido prepara 5 propuestas de publicaciones con tu perfil.' },
+        { title: 'Revisá y decidí', text: 'Todo lo que prepara tu equipo espera tu visto bueno. Aprobá, pedí cambios o rechazá.' },
+      ],
+    },
     msg: {
       profileSaved: 'Perfil guardado.',
       contentDone: 'Listo: hay 5 ideas nuevas esperando tu aprobación.',

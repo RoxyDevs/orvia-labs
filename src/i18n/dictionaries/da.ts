@@ -338,6 +338,16 @@ export const da: Dictionary = {
       next: 'Næste',
       empty: 'Ingen aktivitet endnu.',
     },
+    start: {
+      title: 'Kom i gang',
+      intro: 'Tre trin til at få dit team i gang. Hvert trin fører dig til den del af panelet, hvor det sker.',
+      progress: '{done} af {total} færdige',
+      steps: [
+        { title: 'Fortæl om din virksomhed', text: 'Udfyld profilen: hvad du gør, hvem du taler til, og hvad der ikke må siges. Sådan skriver agenterne som dig.' },
+        { title: 'Bed om dine første ideer', text: 'Indholdsagenten laver 5 opslagsforslag ud fra din profil.' },
+        { title: 'Gennemgå og beslut', text: 'Alt, dit team forbereder, venter på din godkendelse. Godkend, bed om ændringer eller afvis.' },
+      ],
+    },
     msg: {
       profileSaved: 'Profilen er gemt.',
       contentDone: 'Færdig: 5 nye ideer venter på din godkendelse.',

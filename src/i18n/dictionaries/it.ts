@@ -338,6 +338,16 @@ export const it: Dictionary = {
       next: 'Successiva',
       empty: 'Nessuna attività ancora.',
     },
+    start: {
+      title: 'Primi passi',
+      intro: 'Tre passi per avviare il tuo team. Ognuno ti porta alla parte del pannello in cui si svolge.',
+      progress: '{done} di {total} completati',
+      steps: [
+        { title: 'Racconta della tua attività', text: 'Compila il profilo: cosa fai, a chi parli e cosa non si può dire. Così gli agenti scrivono come te.' },
+        { title: 'Chiedi le prime idee', text: 'L’agente Contenuti prepara 5 proposte di post dal tuo profilo.' },
+        { title: 'Rivedi e decidi', text: 'Tutto ciò che prepara il tuo team attende la tua approvazione. Approva, chiedi modifiche o rifiuta.' },
+      ],
+    },
     msg: {
       profileSaved: 'Profilo salvato.',
       contentDone: 'Fatto: 5 nuove idee attendono la tua approvazione.',

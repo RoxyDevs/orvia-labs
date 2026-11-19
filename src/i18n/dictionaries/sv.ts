@@ -338,6 +338,16 @@ export const sv: Dictionary = {
       next: 'Nästa',
       empty: 'Ingen aktivitet ännu.',
     },
+    start: {
+      title: 'Kom igång',
+      intro: 'Tre steg för att få ditt team att fungera. Varje steg tar dig till rätt del av panelen.',
+      progress: '{done} av {total} klara',
+      steps: [
+        { title: 'Berätta om ditt företag', text: 'Fyll i profilen: vad du gör, vem du pratar med och vad som inte får sägas. Så skriver agenterna som du.' },
+        { title: 'Be om dina första idéer', text: 'Innehållsagenten tar fram 5 inläggsförslag utifrån din profil.' },
+        { title: 'Granska och bestäm', text: 'Allt ditt team förbereder väntar på ditt godkännande. Godkänn, begär ändringar eller avvisa.' },
+      ],
+    },
     msg: {
       profileSaved: 'Profilen sparades.',
       contentDone: 'Klart: 5 nya idéer väntar på ditt godkännande.',

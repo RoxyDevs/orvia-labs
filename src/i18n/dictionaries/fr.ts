@@ -338,6 +338,16 @@ export const fr: Dictionary = {
       next: 'Suivant',
       empty: 'Aucune activité pour l’instant.',
     },
+    start: {
+      title: 'Premiers pas',
+      intro: 'Trois étapes pour mettre votre équipe en marche. Chacune vous mène à l’endroit du tableau de bord où elle se fait.',
+      progress: '{done} sur {total} terminées',
+      steps: [
+        { title: 'Parlez-nous de votre entreprise', text: 'Remplissez le profil : ce que vous faites, à qui vous parlez et ce qu’il ne faut pas dire. Ainsi les agents écrivent comme vous.' },
+        { title: 'Demandez vos premières idées', text: 'L’agent de Contenu prépare 5 propositions de publications à partir de votre profil.' },
+        { title: 'Relisez et décidez', text: 'Tout ce que prépare votre équipe attend votre accord. Validez, demandez des modifications ou refusez.' },
+      ],
+    },
     msg: {
       profileSaved: 'Profil enregistré.',
       contentDone: 'Terminé : 5 nouvelles idées attendent votre validation.',

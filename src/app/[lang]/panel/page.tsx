@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Check } from 'lucide-react'
 import { notFound, redirect } from 'next/navigation'
 import Logo from '@/components/Logo'
 import { createClient } from '@/lib/supabase/server'
 import { authConfigurada } from '@/lib/supabase/config'
-import { isLocale, localeInfo, localizedPath } from '@/i18n/config'
+import { fmt, isLocale, localeInfo, localizedPath } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
 import { crearCuenta, decidir, generarContenido, guardarPerfil, reabrir } from './acciones'
 
@@ -53,6 +54,16 @@ export default async function PanelPage({
     ? await supabase.from('aprobaciones').select('id, canal, titulo, estado, decidida_en')
         .eq('cuenta_id', cuenta.id).neq('estado', 'pendiente').order('decidida_en', { ascending: false }).limit(20)
     : { data: null }
+  const { count: ideasPedidas } = cuenta
+    ? await supabase.from('registro').select('id', { count: 'exact', head: true })
+        .eq('cuenta_id', cuenta.id).eq('accion', 'agente_contenido_propuso')
+    : { count: 0 }
+  const pasos = [
+    (perfil?.descripcion?.trim().length ?? 0) >= 10,
+    (ideasPedidas ?? 0) > 0,
+    (decididas?.length ?? 0) > 0,
+  ]
+  const pasosHechos = pasos.filter(Boolean).length
   const claveMsg = searchParams.msg && searchParams.msg in MENSAJES ? MENSAJES[searchParams.msg as keyof typeof MENSAJES] : null
   const [{ data: pendientes }, { data: actividad }] = cuenta
     ? await Promise.all([
@@ -97,9 +108,43 @@ export default async function PanelPage({
             </p>
           )}
 
+          {puedeDecidir && pasosHechos < pasos.length && (
+            <section className="card mt-8 p-6" aria-labelledby="t-start">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 id="t-start" className="text-lg font-semibold">{t.start.title}</h2>
+                <p className="text-sm text-mute">{fmt(t.start.progress, { done: pasosHechos, total: pasos.length })}</p>
+              </div>
+              <p className="mt-1 text-sm text-mute">{t.start.intro}</p>
+              <ol className="mt-5 space-y-3">
+                {t.start.steps.map((paso, i) => (
+                  <li key={paso.title}>
+                    <a
+                      href={['#t-perfil', '#t-agente', '#t-aprob'][i]}
+                      className="flex gap-3 rounded-xl border border-line p-4 transition-colors hover:bg-raised"
+                    >
+                      <span
+                        className={
+                          'mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-semibold ' +
+                          (pasos[i] ? 'bg-aurora text-night' : 'border border-line text-mute')
+                        }
+                        aria-hidden="true"
+                      >
+                        {pasos[i] ? <Check size={14} /> : i + 1}
+                      </span>
+                      <span>
+                        <span className="block text-sm font-medium">{paso.title}</span>
+                        <span className="mt-0.5 block text-sm text-mute">{paso.text}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
           {puedeDecidir && (
-            <section className="card mt-8 p-6" aria-labelledby="t-agente">
-              <h2 id="t-agente" className="text-lg font-semibold">{t.agent.title}</h2>
+            <section id="t-agente" className="card mt-6 p-6 scroll-mt-6" aria-labelledby="t-agente-h">
+              <h2 id="t-agente-h" className="text-lg font-semibold">{t.agent.title}</h2>
               <p className="mt-1 text-sm text-mute">{t.agent.text}</p>
               <form action={generarContenido} className="mt-4">
                 <input type="hidden" name="lang" value={lang} />
@@ -110,8 +155,8 @@ export default async function PanelPage({
             </section>
           )}
 
-          <section className="card mt-6 p-6" aria-labelledby="t-aprob">
-            <h2 id="t-aprob" className="text-lg font-semibold">{t.toApprove}</h2>
+          <section id="t-aprob" className="card mt-6 p-6 scroll-mt-6" aria-labelledby="t-aprob-h">
+            <h2 id="t-aprob-h" className="text-lg font-semibold">{t.toApprove}</h2>
             <p className="mt-1 text-sm text-mute">{t.toApproveText}</p>
             {pendientes && pendientes.length > 0 ? (
               <ul className="mt-5 space-y-4">
@@ -167,8 +212,8 @@ export default async function PanelPage({
           </section>
 
           {puedeDecidir && (
-            <section className="card mt-6 p-6" aria-labelledby="t-perfil">
-              <h2 id="t-perfil" className="text-lg font-semibold">{t.profile.title}</h2>
+            <section id="t-perfil" className="card mt-6 p-6 scroll-mt-6" aria-labelledby="t-perfil-h">
+              <h2 id="t-perfil-h" className="text-lg font-semibold">{t.profile.title}</h2>
               <p className="mt-1 text-sm text-mute">{t.profile.intro}</p>
               <form action={guardarPerfil} className="mt-5 space-y-4">
                 <input type="hidden" name="lang" value={lang} />

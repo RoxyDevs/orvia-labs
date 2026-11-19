@@ -338,6 +338,16 @@ export const no: Dictionary = {
       next: 'Neste',
       empty: 'Ingen aktivitet ennå.',
     },
+    start: {
+      title: 'Kom i gang',
+      intro: 'Tre steg for å få teamet i gang. Hvert steg tar deg til riktig del av panelet.',
+      progress: '{done} av {total} ferdige',
+      steps: [
+        { title: 'Fortell om bedriften din', text: 'Fyll ut profilen: hva du gjør, hvem du snakker til og hva som ikke kan sies. Slik skriver agentene som deg.' },
+        { title: 'Be om de første ideene', text: 'Innholdsagenten lager 5 innleggsforslag ut fra profilen din.' },
+        { title: 'Gjennomgå og bestem', text: 'Alt teamet ditt forbereder venter på godkjenningen din. Godkjenn, be om endringer eller avvis.' },
+      ],
+    },
     msg: {
       profileSaved: 'Profilen er lagret.',
       contentDone: 'Ferdig: 5 nye ideer venter på godkjenningen din.',
