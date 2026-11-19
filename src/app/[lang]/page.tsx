@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import LaunchBanner from '@/components/LaunchBanner'
+import BlackNovemberPopup from '@/components/BlackNovemberPopup'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import Servicios from '@/components/Servicios'
@@ -11,7 +12,7 @@ import Faq from '@/components/Faq'
 import Contacto from '@/components/Contacto'
 import Footer from '@/components/Footer'
 import AsistenteFaq from '@/components/AsistenteFaq'
-import { isLocale } from '@/i18n/config'
+import { isLocale, localeInfo } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
 import { alternatesFor } from '@/i18n/seo'
 
@@ -39,6 +40,7 @@ export default function HomePage({ params }: { params: { lang: string } }) {
         <Contacto t={t.contact} waMessage={t.assistant.waMessage} />
       </main>
       <Footer lang={lang} t={t.footer} tagline={t.meta.tagline} />
+      <BlackNovemberPopup t={t.popup} intl={localeInfo[lang].intl} ctaHref="#servicios" />
       <AsistenteFaq t={t.assistant} faq={t.faq} />
     </>
   )

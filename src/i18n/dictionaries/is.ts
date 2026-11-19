@@ -21,6 +21,12 @@ export const is: Dictionary = {
     closeMenu: 'Loka valmynd',
     language: 'Tungumál',
   },
+  popup: {
+    until: 'Til og með {date}', title: 'Gervigreindarteymið þitt, með ókeypis uppsetningu', body: 'Fyrir fyrstu {slots} viðskiptavinina. Prófaðu frítt í 3 daga og ákveddu svo.',
+    bullets: ['Uppsetning innifalin', 'Verð fryst í 12 mánuði', 'Engin binding'],
+    slots: '{left} af {total} plássum eftir', cta: 'Prófaðu frítt í 3 daga', dismiss: 'Ekki núna, takk', close: 'Loka',
+    d: 'dagar', h: 'klst.', m: 'mín.', mute: 'Slökkva á hljóði', unmute: 'Kveikja á hljóði',
+  },
   banner: {
     label: 'Black November',
     detail: 'Uppsetning án endurgjalds og verð fryst í 12 mánuði fyrir fyrstu {slots} viðskiptavinina.',

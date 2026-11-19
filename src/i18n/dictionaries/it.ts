@@ -21,6 +21,12 @@ export const it: Dictionary = {
     closeMenu: 'Chiudi il menu',
     language: 'Lingua',
   },
+  popup: {
+    until: 'Fino al {date}', title: 'Il tuo team IA, con avvio senza costi', body: 'Per i primi {slots} clienti. Prova 3 giorni gratis e poi decidi.',
+    bullets: ['Avvio incluso', 'Prezzo bloccato per 12 mesi', 'Nessun vincolo'],
+    slots: 'Restano {left} posti su {total}', cta: 'Prova 3 giorni gratis', dismiss: 'Non ora, grazie', close: 'Chiudi',
+    d: 'giorni', h: 'ore', m: 'min', mute: 'Disattiva audio', unmute: 'Attiva audio',
+  },
   banner: {
     label: 'Black November',
     detail: 'Avvio gratuito e prezzo bloccato per 12 mesi per i primi {slots} clienti.',

@@ -21,6 +21,12 @@ export const pt: Dictionary = {
     closeMenu: 'Fechar menu',
     language: 'Idioma',
   },
+  popup: {
+    until: 'Até {date}', title: 'Sua equipe de IA, com implantação sem custo', body: 'Para os primeiros {slots} clientes. Teste 3 dias grátis e só depois decida.',
+    bullets: ['Implantação incluída', 'Preço congelado por 12 meses', 'Sem fidelidade'],
+    slots: 'Restam {left} de {total} vagas', cta: 'Teste 3 dias grátis', dismiss: 'Agora não, obrigado', close: 'Fechar',
+    d: 'dias', h: 'horas', m: 'min', mute: 'Silenciar som', unmute: 'Ativar som',
+  },
   banner: {
     label: 'Black November',
     detail: 'Implantação sem custo e preço congelado por 12 meses para os primeiros {slots} clientes.',

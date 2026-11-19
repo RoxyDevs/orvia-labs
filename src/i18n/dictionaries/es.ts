@@ -20,6 +20,12 @@ export const es = {
     closeMenu: 'Cerrar menú',
     language: 'Idioma',
   },
+  popup: {
+    until: 'Hasta el {date}', title: 'Tu equipo de IA, con puesta en marcha sin costo', body: 'Para los primeros {slots} clientes. Probás 3 días gratis y recién después decidís.',
+    bullets: ['Puesta en marcha incluida', 'Precio congelado por 12 meses', 'Sin permanencia'],
+    slots: 'Quedan {left} de {total} cupos', cta: 'Probá 3 días gratis', dismiss: 'Ahora no, gracias', close: 'Cerrar',
+    d: 'días', h: 'horas', m: 'min', mute: 'Silenciar sonido', unmute: 'Activar sonido',
+  },
   banner: {
     label: 'Black November',
     detail: 'Puesta en marcha sin costo y precio congelado por 12 meses para los primeros {slots} clientes.',

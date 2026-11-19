@@ -21,6 +21,12 @@ export const sv: Dictionary = {
     closeMenu: 'Stäng menyn',
     language: 'Språk',
   },
+  popup: {
+    until: 'Till och med {date}', title: 'Ditt AI-team, med kostnadsfri uppstart', body: 'För de första {slots} kunderna. Testa gratis i 3 dagar och bestäm sedan.',
+    bullets: ['Uppstart ingår', 'Priset fryst i 12 månader', 'Ingen bindningstid'],
+    slots: '{left} av {total} platser kvar', cta: 'Testa gratis i 3 dagar', dismiss: 'Inte nu, tack', close: 'Stäng',
+    d: 'dagar', h: 'tim', m: 'min', mute: 'Stäng av ljud', unmute: 'Slå på ljud',
+  },
   banner: {
     label: 'Black November',
     detail: 'Uppstart utan kostnad och priset fryst i 12 månader för de första {slots} kunderna.',

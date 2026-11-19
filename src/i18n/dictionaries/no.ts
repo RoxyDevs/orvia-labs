@@ -21,6 +21,12 @@ export const no: Dictionary = {
     closeMenu: 'Lukk menyen',
     language: 'Språk',
   },
+  popup: {
+    until: 'Til og med {date}', title: 'Ditt KI-team, med gratis oppstart', body: 'For de første {slots} kundene. Prøv gratis i 3 dager, og avgjør etterpå.',
+    bullets: ['Oppstart inkludert', 'Prisen fryst i 12 måneder', 'Ingen binding'],
+    slots: '{left} av {total} plasser igjen', cta: 'Prøv gratis i 3 dager', dismiss: 'Ikke nå, takk', close: 'Lukk',
+    d: 'dager', h: 'timer', m: 'min', mute: 'Slå av lyd', unmute: 'Slå på lyd',
+  },
   banner: {
     label: 'Black November',
     detail: 'Oppstart uten kostnad og prisen fryst i 12 måneder for de første {slots} kundene.',

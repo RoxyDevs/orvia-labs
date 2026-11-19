@@ -334,3 +334,10 @@ input::placeholder {
   color: #9aa3b2;
   opacity: 0.8;
 }
+
+/* Popup de la oferta: entrada suave, y sin movimiento si la persona lo pidió. */
+@keyframes bn-in { from { opacity: 0; transform: translateY(10px) scale(.97) } to { opacity: 1; transform: none } }
+.bn-card { animation: bn-in 220ms ease-out both }
+.bn-overlay { animation: bn-fade 180ms ease-out both }
+@keyframes bn-fade { from { opacity: 0 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { .bn-card, .bn-overlay { animation: none } }

@@ -30,7 +30,8 @@ export default function LaunchBanner({ t }: { t: Dictionary['banner'] }) {
   if (left === null) return null
 
   return (
-    <div className="bg-aurora px-4 py-2 text-center text-sm font-medium text-night">
+    <div className="px-4 py-2 text-center text-sm font-medium"
+      style={{ background: '#FFD60A', color: '#0A0A0A' }}>
       <span className="font-semibold">{t.label}.</span> {fmt(t.detail, { slots: launch.slots })}{' '}
       {launch.showSlots && (
         <span className="font-semibold">{fmt(t.slotsLeft, { left: slotsLeft(), total: launch.slots })}</span>

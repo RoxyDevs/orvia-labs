@@ -21,6 +21,12 @@ export const fr: Dictionary = {
     closeMenu: 'Fermer le menu',
     language: 'Langue',
   },
+  popup: {
+    until: 'Jusqu’au {date}', title: 'Votre équipe IA, avec mise en route offerte', body: 'Pour les {slots} premiers clients. Essayez 3 jours gratuitement, puis décidez.',
+    bullets: ['Mise en route incluse', 'Prix gelé pendant 12 mois', 'Sans engagement'],
+    slots: 'Plus que {left} places sur {total}', cta: 'Essayer 3 jours gratuitement', dismiss: 'Pas maintenant, merci', close: 'Fermer',
+    d: 'jours', h: 'heures', m: 'min', mute: 'Couper le son', unmute: 'Activer le son',
+  },
   banner: {
     label: 'Black November',
     detail: 'Mise en route offerte et prix gelé pendant 12 mois pour les {slots} premiers clients.',

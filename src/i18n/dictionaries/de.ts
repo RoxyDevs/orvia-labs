@@ -21,6 +21,12 @@ export const de: Dictionary = {
     closeMenu: 'Menü schließen',
     language: 'Sprache',
   },
+  popup: {
+    until: 'Bis {date}', title: 'Dein KI-Team, mit kostenloser Einrichtung', body: 'Für die ersten {slots} Kunden. 3 Tage gratis testen, dann entscheiden.',
+    bullets: ['Einrichtung inklusive', 'Preis 12 Monate eingefroren', 'Keine Bindung'],
+    slots: 'Noch {left} von {total} Plätzen', cta: '3 Tage gratis testen', dismiss: 'Jetzt nicht, danke', close: 'Schließen',
+    d: 'Tage', h: 'Std.', m: 'Min.', mute: 'Ton stummschalten', unmute: 'Ton einschalten',
+  },
   banner: {
     label: 'Black November',
     detail: 'Einrichtung kostenlos und Preis für 12 Monate eingefroren für die ersten {slots} Kunden.',

@@ -21,6 +21,12 @@ export const nl: Dictionary = {
     closeMenu: 'Menu sluiten',
     language: 'Taal',
   },
+  popup: {
+    until: 'Tot en met {date}', title: 'Je AI-team, met gratis opstart', body: 'Voor de eerste {slots} klanten. Probeer 3 dagen gratis en beslis daarna.',
+    bullets: ['Opstart inbegrepen', 'Prijs 12 maanden bevroren', 'Geen verplichting'],
+    slots: 'Nog {left} van {total} plekken', cta: '3 dagen gratis proberen', dismiss: 'Nu niet, bedankt', close: 'Sluiten',
+    d: 'dagen', h: 'uur', m: 'min', mute: 'Geluid uitzetten', unmute: 'Geluid aanzetten',
+  },
   banner: {
     label: 'Black November',
     detail: 'Gratis opstart en 12 maanden vaste prijs voor de eerste {slots} klanten.',

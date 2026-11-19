@@ -21,6 +21,12 @@ export const da: Dictionary = {
     closeMenu: 'Luk menu',
     language: 'Sprog',
   },
+  popup: {
+    until: 'Til og med {date}', title: 'Dit AI-team, med gratis opstart', body: 'Til de første {slots} kunder. Prøv gratis i 3 dage, og beslut bagefter.',
+    bullets: ['Opstart inkluderet', 'Pris frosset i 12 måneder', 'Ingen binding'],
+    slots: '{left} af {total} pladser tilbage', cta: 'Prøv gratis i 3 dage', dismiss: 'Ikke nu, tak', close: 'Luk',
+    d: 'dage', h: 'timer', m: 'min', mute: 'Slå lyden fra', unmute: 'Slå lyden til',
+  },
   banner: {
     label: 'Black November',
     detail: 'Gratis opstart og fastfrosset pris i 12 måneder til de første {slots} kunder.',
