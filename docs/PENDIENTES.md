@@ -37,3 +37,13 @@
 - [ ] La puesta en marcha sin costo lleva tu tiempo de configuración: atendé los cupos de a uno.
 - [ ] Revisar con tu contador cómo impactan los primeros cobros en el tope del monotributo social.
 
+
+## Correos de novedades (en preparación)
+Hecho: banner (`public/email/banner.jpg`) y plantilla (`src/lib/email/plantilla.ts`), sin envío.
+Falta, en este orden:
+- [ ] Dominio propio y casilla de envío (sin esto no se puede enviar correo de marketing confiable).
+- [ ] Servicio de envío de correos y registros SPF, DKIM y DMARC en el dominio.
+- [ ] Casilla de consentimiento (sin tildar) al crear la cuenta y registro de cuándo se aceptó. Quien no la tildó o ya estaba registrada no recibe novedades: solo correos del servicio (prueba por vencer, cobros).
+- [ ] Baja en un clic (página y cabecera `List-Unsubscribe`), aplicada en el momento.
+- [ ] Revisión del texto legal del pie con el abogado (en Argentina, la Disposición DNPDP 4/2009 pide aviso del derecho de baja y una leyenda específica).
+- [ ] Pantalla de envío solo para tu cuenta: la IA propone el borrador, vos aprobás y se envía por tandas con registro de lo enviado.
