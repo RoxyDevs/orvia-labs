@@ -368,7 +368,7 @@ export const es = {
         { title: 'Revisá y decidí', text: 'Todo lo que prepara tu equipo espera tu visto bueno. Aprobá, pedí cambios o rechazá.' },
       ],
     },
-    shell: { home: 'Inicio', approvals: 'Aprobaciones', team: 'Equipo', knowledge: 'Conocimiento', history: 'Historial', plan: 'Plan', menu: 'Menú del panel' },
+    shell: { back: 'Volver', home: 'Inicio', approvals: 'Aprobaciones', team: 'Equipo', knowledge: 'Conocimiento', history: 'Historial', plan: 'Plan', menu: 'Menú del panel' },
     kpi: { pending: 'Para aprobar', decidedWeek: 'Decididas esta semana', ideas: 'Ideas propuestas', quota: 'Cupo de hoy' },
     chart: { title: 'Movimientos de los últimos 7 días', total: '{n} movimientos', none: 'Todavía no hay tarjetas', statesTitle: 'Estado de tus tarjetas' },
     team: { title: 'Tu equipo', active: 'Activo', soon: 'Próximamente' },

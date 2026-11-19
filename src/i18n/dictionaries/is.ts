@@ -366,7 +366,7 @@ export const is: Dictionary = {
         { title: 'Yfirfara og ákveða', text: 'Allt sem teymið þitt undirbýr bíður samþykkis þíns. Samþykktu, biddu um breytingar eða hafnaðu.' },
       ],
     },
-    shell: { home: 'Heim', approvals: 'Samþykktir', team: 'Teymi', knowledge: 'Þekking', history: 'Saga', plan: 'Áskrift', menu: 'Valmynd stjórnborðs' },
+    shell: { back: 'Til baka', home: 'Heim', approvals: 'Samþykktir', team: 'Teymi', knowledge: 'Þekking', history: 'Saga', plan: 'Áskrift', menu: 'Valmynd stjórnborðs' },
     kpi: { pending: 'Til samþykktar', decidedWeek: 'Ákveðið þessa viku', ideas: 'Tillögur að hugmyndum', quota: 'Kvóti dagsins' },
     chart: { title: 'Virkni síðustu 7 daga', total: '{n} atburðir', none: 'Engin spjöld enn', statesTitle: 'Staða spjalda þinna' },
     team: { title: 'Teymið þitt', active: 'Virkt', soon: 'Væntanlegt' },

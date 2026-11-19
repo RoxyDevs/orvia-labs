@@ -366,7 +366,7 @@ export const en: Dictionary = {
         { title: 'Review and decide', text: 'Everything your team prepares waits for your approval. Approve, request changes or reject.' },
       ],
     },
-    shell: { home: 'Home', approvals: 'Approvals', team: 'Team', knowledge: 'Knowledge', history: 'History', plan: 'Plan', menu: 'Dashboard menu' },
+    shell: { back: 'Back', home: 'Home', approvals: 'Approvals', team: 'Team', knowledge: 'Knowledge', history: 'History', plan: 'Plan', menu: 'Dashboard menu' },
     kpi: { pending: 'To approve', decidedWeek: 'Decided this week', ideas: 'Ideas proposed', quota: 'Today’s quota' },
     chart: { title: 'Activity, last 7 days', total: '{n} events', none: 'No cards yet', statesTitle: 'Status of your cards' },
     team: { title: 'Your team', active: 'Active', soon: 'Coming soon' },

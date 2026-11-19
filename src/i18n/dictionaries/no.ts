@@ -366,7 +366,7 @@ export const no: Dictionary = {
         { title: 'Gjennomgå og bestem', text: 'Alt teamet ditt forbereder venter på godkjenningen din. Godkjenn, be om endringer eller avvis.' },
       ],
     },
-    shell: { home: 'Hjem', approvals: 'Godkjenninger', team: 'Team', knowledge: 'Kunnskap', history: 'Historikk', plan: 'Plan', menu: 'Panelmeny' },
+    shell: { back: 'Tilbake', home: 'Hjem', approvals: 'Godkjenninger', team: 'Team', knowledge: 'Kunnskap', history: 'Historikk', plan: 'Plan', menu: 'Panelmeny' },
     kpi: { pending: 'Til godkjenning', decidedWeek: 'Avgjort denne uken', ideas: 'Foreslåtte ideer', quota: 'Dagens kvote' },
     chart: { title: 'Aktivitet siste 7 dager', total: '{n} hendelser', none: 'Ingen kort ennå', statesTitle: 'Status for kortene dine' },
     team: { title: 'Teamet ditt', active: 'Aktiv', soon: 'Kommer snart' },

@@ -366,7 +366,7 @@ export const nl: Dictionary = {
         { title: 'Beoordeel en beslis', text: 'Alles wat je team voorbereidt wacht op jouw akkoord. Keur goed, vraag wijzigingen of wijs af.' },
       ],
     },
-    shell: { home: 'Start', approvals: 'Goedkeuringen', team: 'Team', knowledge: 'Kennis', history: 'Geschiedenis', plan: 'Abonnement', menu: 'Dashboardmenu' },
+    shell: { back: 'Terug', home: 'Start', approvals: 'Goedkeuringen', team: 'Team', knowledge: 'Kennis', history: 'Geschiedenis', plan: 'Abonnement', menu: 'Dashboardmenu' },
     kpi: { pending: 'Ter goedkeuring', decidedWeek: 'Deze week beslist', ideas: 'Voorgestelde ideeën', quota: 'Quotum van vandaag' },
     chart: { title: 'Activiteit laatste 7 dagen', total: '{n} gebeurtenissen', none: 'Nog geen kaarten', statesTitle: 'Status van je kaarten' },
     team: { title: 'Jouw team', active: 'Actief', soon: 'Binnenkort' },

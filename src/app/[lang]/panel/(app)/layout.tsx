@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { LogOut } from 'lucide-react'
 import Logo from '@/components/Logo'
 import PanelNav from '@/components/panel/PanelNav'
+import Atras from '@/components/Atras'
 import { cargarContexto } from '@/lib/panel/contexto'
 import { localizedPath } from '@/i18n/config'
 import { crearCuenta } from '../acciones'
@@ -82,6 +83,7 @@ export default async function PanelShell({
           <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
           {salir}
         </header>
+        <Atras label={t.shell.back} fallback={localizedPath(lang, '/panel')} ocultarEn={['/panel']} className="-ml-2 mb-2" />
         {children}
       </div>
 

@@ -366,7 +366,7 @@ export const fr: Dictionary = {
         { title: 'Relisez et décidez', text: 'Tout ce que prépare votre équipe attend votre accord. Validez, demandez des modifications ou refusez.' },
       ],
     },
-    shell: { home: 'Accueil', approvals: 'Validations', team: 'Équipe', knowledge: 'Connaissances', history: 'Historique', plan: 'Offre', menu: 'Menu du tableau de bord' },
+    shell: { back: 'Retour', home: 'Accueil', approvals: 'Validations', team: 'Équipe', knowledge: 'Connaissances', history: 'Historique', plan: 'Offre', menu: 'Menu du tableau de bord' },
     kpi: { pending: 'À valider', decidedWeek: 'Décidées cette semaine', ideas: 'Idées proposées', quota: 'Quota du jour' },
     chart: { title: 'Activité des 7 derniers jours', total: '{n} événements', none: 'Pas encore de cartes', statesTitle: 'État de vos cartes' },
     team: { title: 'Votre équipe', active: 'Actif', soon: 'Bientôt' },

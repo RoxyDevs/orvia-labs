@@ -366,7 +366,7 @@ export const sv: Dictionary = {
         { title: 'Granska och bestäm', text: 'Allt ditt team förbereder väntar på ditt godkännande. Godkänn, begär ändringar eller avvisa.' },
       ],
     },
-    shell: { home: 'Hem', approvals: 'Godkännanden', team: 'Team', knowledge: 'Kunskap', history: 'Historik', plan: 'Plan', menu: 'Panelmeny' },
+    shell: { back: 'Tillbaka', home: 'Hem', approvals: 'Godkännanden', team: 'Team', knowledge: 'Kunskap', history: 'Historik', plan: 'Plan', menu: 'Panelmeny' },
     kpi: { pending: 'Att godkänna', decidedWeek: 'Beslutade denna vecka', ideas: 'Föreslagna idéer', quota: 'Dagens kvot' },
     chart: { title: 'Aktivitet senaste 7 dagarna', total: '{n} händelser', none: 'Inga kort ännu', statesTitle: 'Status för dina kort' },
     team: { title: 'Ditt team', active: 'Aktiv', soon: 'Kommer snart' },
