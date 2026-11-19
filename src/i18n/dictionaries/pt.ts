@@ -132,6 +132,18 @@ export const pt: Dictionary = {
       'Lembretes de horários',
       'Respostas a avaliações do Google',
     ],
+    compare: {
+      title: 'O que você pagaria separadamente',
+      intro: 'Referências de mercado para resolver o mesmo sem a Orvia.',
+      rows: [
+        { label: 'Plataforma de atendimento com IA no WhatsApp', price: 'USD 99 a 259 por mês' },
+        { label: 'Agência ou boutique de automação', price: 'A partir de USD 800 por mês, mais um projeto inicial a partir de USD 1.200' },
+        { label: 'Community manager na Argentina', price: 'ARS 120.000 a 650.000 por mês' },
+      ],
+      orvia: 'Pack Pyme na Orvia: atendimento, conteúdo e automação em uma só mensalidade',
+      note: 'Referências públicas levantadas em novembro de 2026. Variam conforme o fornecedor e o escopo.',
+      more: 'Ver mais planos',
+    },
     comingSoon: 'Em breve',
     modulePrice: '+{price} por mês',
     custom: {

@@ -131,6 +131,18 @@ export const es = {
       'Recordatorios de turnos',
       'Respuestas a reseñas de Google',
     ],
+    compare: {
+      title: 'Lo que pagarías por separado',
+      intro: 'Referencias de mercado para resolver lo mismo sin Orvia.',
+      rows: [
+        { label: 'Plataforma de atención con IA por WhatsApp', price: 'USD 99 a 259 por mes' },
+        { label: 'Agencia o boutique de automatización', price: 'Desde USD 800 por mes, más un proyecto inicial desde USD 1.200' },
+        { label: 'Community manager en Argentina', price: 'ARS 120.000 a 650.000 por mes' },
+      ],
+      orvia: 'Pack Pyme en Orvia: atención, contenido y automatización en un solo abono',
+      note: 'Referencias públicas relevadas en noviembre de 2026. Varían según proveedor y alcance.',
+      more: 'Ver más planes',
+    },
     comingSoon: 'Próximamente',
     modulePrice: '+{price} por mes',
     custom: {

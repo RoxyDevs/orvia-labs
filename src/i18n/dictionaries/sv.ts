@@ -132,6 +132,18 @@ export const sv: Dictionary = {
       'Påminnelser om bokade tider',
       'Svar på Google-recensioner',
     ],
+    compare: {
+      title: 'Vad det skulle kosta var för sig',
+      intro: 'Marknadsreferenser för att få samma sak gjort utan Orvia.',
+      rows: [
+        { label: 'AI-plattform för kundchatt på WhatsApp', price: 'USD 99 till 259 per månad' },
+        { label: 'Automationsbyrå eller -boutique', price: 'Från USD 800 per månad, plus ett startprojekt från USD 1 200' },
+        { label: 'Community manager i Argentina', price: 'ARS 120 000 till 650 000 per månad' },
+      ],
+      orvia: 'Orvia Pack Pyme: kundtjänst, innehåll och automation i en avgift',
+      note: 'Offentliga referenser insamlade i november 2026. De varierar efter leverantör och omfattning.',
+      more: 'Visa fler planer',
+    },
     comingSoon: 'Kommer snart',
     modulePrice: '+{price} per månad',
     custom: {

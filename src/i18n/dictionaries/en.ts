@@ -132,6 +132,18 @@ export const en: Dictionary = {
       'Appointment reminders',
       'Replies to Google reviews',
     ],
+    compare: {
+      title: 'What you would pay separately',
+      intro: 'Market references for getting the same things done without Orvia.',
+      rows: [
+        { label: 'AI customer-chat platform for WhatsApp', price: 'USD 99 to 259 per month' },
+        { label: 'Automation agency or boutique', price: 'From USD 800 per month, plus a setup project from USD 1,200' },
+        { label: 'Community manager in Argentina', price: 'ARS 120,000 to 650,000 per month' },
+      ],
+      orvia: 'Orvia Pack Pyme: support, content and automation in one fee',
+      note: 'Public references collected in November 2026. They vary by provider and scope.',
+      more: 'See more plans',
+    },
     comingSoon: 'Coming soon',
     modulePrice: '+{price} per month',
     custom: {

@@ -132,6 +132,18 @@ export const fr: Dictionary = {
       'Rappels de rendez-vous',
       'Réponses aux avis Google',
     ],
+    compare: {
+      title: 'Ce que vous paieriez séparément',
+      intro: 'Références de marché pour obtenir la même chose sans Orvia.',
+      rows: [
+        { label: 'Plateforme de chat client par IA pour WhatsApp', price: 'De 99 à 259 USD par mois' },
+        { label: 'Agence ou boutique d’automatisation', price: 'À partir de 800 USD par mois, plus un projet de mise en place à partir de 1 200 USD' },
+        { label: 'Community manager en Argentine', price: 'De 120 000 à 650 000 ARS par mois' },
+      ],
+      orvia: 'Pack Pyme chez Orvia : accueil client, contenu et automatisation en un seul abonnement',
+      note: 'Références publiques relevées en novembre 2026. Elles varient selon le prestataire et le périmètre.',
+      more: 'Voir plus d’offres',
+    },
     comingSoon: 'Bientôt',
     modulePrice: '+{price} par mois',
     custom: {

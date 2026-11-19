@@ -39,3 +39,10 @@ de terceros que la reproducen) y medí el costo real con tus primeras 50 convers
   tope de conversaciones (por ejemplo, 50) para que la prueba no te cueste más de lo previsto.
 - Los datos de mercado de esta investigación son de Argentina. Antes de abrir otros países, relevá la
   competencia y la tarifa de Meta de cada uno.
+
+## Comparativa pública en la web
+
+La sección de planes muestra "Lo que pagarías por separado" con rangos de mercado sin nombrar empresas
+(plataformas de atención con IA, agencias de automatización, community manager en Argentina). Los números salen
+de la investigación de arriba (noviembre de 2026). Si cambian, se editan en `compare` de cada diccionario
+(`src/i18n/dictionaries/*.ts`). Regla: solo rangos que se puedan comprobar en páginas públicas, nunca inflados.

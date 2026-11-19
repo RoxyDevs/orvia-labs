@@ -132,6 +132,18 @@ export const is: Dictionary = {
       'Áminningar um tíma',
       'Svör við umsögnum á Google',
     ],
+    compare: {
+      title: 'Hvað þetta kostaði hvert í sínu lagi',
+      intro: 'Markaðsviðmið til að fá sama verk unnið án Orvia.',
+      rows: [
+        { label: 'Gervigreindar-spjallvettvangur fyrir WhatsApp', price: 'USD 99 til 259 á mánuði' },
+        { label: 'Sjálfvirknistofa eða sérhæft fyrirtæki', price: 'Frá USD 800 á mánuði, auk uppsetningarverkefnis frá USD 1.200' },
+        { label: 'Samfélagsmiðlastjóri í Argentínu', price: 'ARS 120.000 til 650.000 á mánuði' },
+      ],
+      orvia: 'Orvia Pack Pyme: þjónusta, efni og sjálfvirkni í einu gjaldi',
+      note: 'Opinber viðmið tekin saman í nóvember 2026. Þau eru breytileg eftir þjónustuaðila og umfangi.',
+      more: 'Sjá fleiri áskriftir',
+    },
     comingSoon: 'Væntanlegt',
     modulePrice: '+{price} á mánuði',
     custom: {

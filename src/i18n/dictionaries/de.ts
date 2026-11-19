@@ -132,6 +132,18 @@ export const de: Dictionary = {
       'Terminerinnerungen',
       'Antworten auf Google-Bewertungen',
     ],
+    compare: {
+      title: 'Was getrennt kosten würde',
+      intro: 'Marktreferenzen, um dasselbe ohne Orvia zu erledigen.',
+      rows: [
+        { label: 'KI-Kundenchat-Plattform für WhatsApp', price: 'USD 99 bis 259 pro Monat' },
+        { label: 'Automatisierungsagentur oder -boutique', price: 'Ab USD 800 pro Monat, plus ein Einrichtungsprojekt ab USD 1.200' },
+        { label: 'Community Manager in Argentinien', price: 'ARS 120.000 bis 650.000 pro Monat' },
+      ],
+      orvia: 'Orvia Pack Pyme: Kundenservice, Inhalte und Automatisierung in einem Preis',
+      note: 'Öffentliche Referenzen, erhoben im November 2026. Sie variieren je nach Anbieter und Umfang.',
+      more: 'Weitere Tarife ansehen',
+    },
     comingSoon: 'Demnächst',
     modulePrice: '+{price} pro Monat',
     custom: {

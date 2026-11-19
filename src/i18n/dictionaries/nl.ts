@@ -132,6 +132,18 @@ export const nl: Dictionary = {
       'Afspraakherinneringen',
       'Reacties op Google-recensies',
     ],
+    compare: {
+      title: 'Wat het los zou kosten',
+      intro: 'Marktreferenties om hetzelfde te regelen zonder Orvia.',
+      rows: [
+        { label: 'AI-klantchatplatform voor WhatsApp', price: 'USD 99 tot 259 per maand' },
+        { label: 'Automatiseringsbureau of -boutique', price: 'Vanaf USD 800 per maand, plus een opstartproject vanaf USD 1.200' },
+        { label: 'Community manager in Argentinië', price: 'ARS 120.000 tot 650.000 per maand' },
+      ],
+      orvia: 'Orvia Pack Pyme: klantenservice, content en automatisering in één bedrag',
+      note: 'Openbare referenties verzameld in november 2026. Ze verschillen per aanbieder en omvang.',
+      more: 'Meer abonnementen bekijken',
+    },
     comingSoon: 'Binnenkort',
     modulePrice: '+{price} per maand',
     custom: {
