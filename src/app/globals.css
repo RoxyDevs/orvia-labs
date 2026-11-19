@@ -322,3 +322,15 @@ section[id] {
     animation: none;
   }
 }
+
+/* Los campos de formulario heredan el color del sitio: sin esto, el texto escrito queda negro sobre fondo oscuro. */
+input,
+select,
+textarea {
+  color: inherit;
+  color-scheme: dark;
+}
+input::placeholder {
+  color: #9aa3b2;
+  opacity: 0.8;
+}
