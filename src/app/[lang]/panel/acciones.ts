@@ -115,3 +115,35 @@ export async function reabrir(formData: FormData) {
   await createClient().rpc('reabrir_aprobacion', { p_id: id })
   revalidatePath('/[lang]/panel', 'layout')
 }
+
+// ---------- Base de conocimiento ----------
+
+const volverConocimiento = (lang: ReturnType<typeof idioma>, msg: string) =>
+  redirect(`${localizedPath(lang, '/panel/conocimiento')}?msg=${msg}`)
+
+export async function agregarConocimiento(formData: FormData) {
+  const lang = idioma(formData)
+  const mia = await miCuenta()
+  if (!mia) return volverConocimiento(lang, 'error')
+  const titulo = recortar(formData.get('titulo'), 150)
+  const contenido = recortar(formData.get('contenido'), 20000)
+  if (titulo.length < 2 || contenido.length < 10) return volverConocimiento(lang, 'error')
+  const { error } = await mia.supabase.rpc('agregar_conocimiento', {
+    p_cuenta: mia.cuenta.id,
+    p_titulo: titulo,
+    p_contenido: contenido,
+  })
+  revalidatePath('/[lang]/panel', 'layout')
+  if (error) return volverConocimiento(lang, error.message.includes('Límite') ? 'limite' : 'error')
+  return volverConocimiento(lang, 'guardado')
+}
+
+export async function borrarConocimiento(formData: FormData) {
+  const lang = idioma(formData)
+  const id = String(formData.get('id') ?? '')
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+  if (!uuid.test(id)) return volverConocimiento(lang, 'error')
+  const { error } = await createClient().rpc('borrar_conocimiento', { p_id: id })
+  revalidatePath('/[lang]/panel', 'layout')
+  return volverConocimiento(lang, error ? 'error' : 'borrado')
+}

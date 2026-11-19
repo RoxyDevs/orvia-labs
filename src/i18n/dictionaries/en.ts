@@ -348,10 +348,16 @@ export const en: Dictionary = {
         { title: 'Review and decide', text: 'Everything your team prepares waits for your approval. Approve, request changes or reject.' },
       ],
     },
-    shell: { home: 'Home', approvals: 'Approvals', team: 'Team', history: 'History', menu: 'Dashboard menu' },
+    shell: { home: 'Home', approvals: 'Approvals', team: 'Team', knowledge: 'Knowledge', history: 'History', menu: 'Dashboard menu' },
     kpi: { pending: 'To approve', decidedWeek: 'Decided this week', ideas: 'Ideas proposed', quota: 'Today’s quota' },
     chart: { title: 'Activity, last 7 days', total: '{n} events', none: 'No cards yet', statesTitle: 'Status of your cards' },
     team: { title: 'Your team', active: 'Active', soon: 'Coming soon' },
+    kb: {
+      title: 'Knowledge base', intro: 'Add what your team needs to know about your business: prices, hours, policies, FAQs. Agents will answer only from this, without making things up.',
+      addTitle: 'Add a document', titleLabel: 'Title', contentLabel: 'Content', save: 'Add document',
+      empty: 'Nothing here yet. Start with your FAQs or your price list.', delete: 'Delete', count: '{n} of 50 documents',
+      saved: 'Document saved.', deleted: 'Document deleted.', limit: 'You reached the limit of 50 documents.',
+    },
     seeAll: 'See all ({n})',
     msg: {
       profileSaved: 'Profile saved.',
@@ -381,6 +387,8 @@ export const en: Dictionary = {
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Other' },
     actions: {
       aprobacion_reabierta: 'decision reopened',
+      conocimiento_agregado: 'document added to the knowledge base',
+      conocimiento_borrado: 'document deleted from the knowledge base',
       perfil_guardado: 'profile saved',
       agente_contenido_propuso: 'the Content agent proposed an idea',
       cuenta_creada: 'account created',

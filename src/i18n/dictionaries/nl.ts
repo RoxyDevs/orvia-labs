@@ -348,10 +348,16 @@ export const nl: Dictionary = {
         { title: 'Beoordeel en beslis', text: 'Alles wat je team voorbereidt wacht op jouw akkoord. Keur goed, vraag wijzigingen of wijs af.' },
       ],
     },
-    shell: { home: 'Start', approvals: 'Goedkeuringen', team: 'Team', history: 'Geschiedenis', menu: 'Dashboardmenu' },
+    shell: { home: 'Start', approvals: 'Goedkeuringen', team: 'Team', knowledge: 'Kennis', history: 'Geschiedenis', menu: 'Dashboardmenu' },
     kpi: { pending: 'Ter goedkeuring', decidedWeek: 'Deze week beslist', ideas: 'Voorgestelde ideeën', quota: 'Quotum van vandaag' },
     chart: { title: 'Activiteit laatste 7 dagen', total: '{n} gebeurtenissen', none: 'Nog geen kaarten', statesTitle: 'Status van je kaarten' },
     team: { title: 'Jouw team', active: 'Actief', soon: 'Binnenkort' },
+    kb: {
+      title: 'Kennisbank', intro: 'Voeg toe wat je team over je bedrijf moet weten: prijzen, openingstijden, regels, veelgestelde vragen. De agenten antwoorden alleen hiermee en verzinnen niets.',
+      addTitle: 'Een document toevoegen', titleLabel: 'Titel', contentLabel: 'Inhoud', save: 'Document toevoegen',
+      empty: 'Nog niets. Begin met je veelgestelde vragen of prijslijst.', delete: 'Verwijderen', count: '{n} van 50 documenten',
+      saved: 'Document opgeslagen.', deleted: 'Document verwijderd.', limit: 'Je hebt het maximum van 50 documenten bereikt.',
+    },
     seeAll: 'Alles bekijken ({n})',
     msg: {
       profileSaved: 'Profiel opgeslagen.',
@@ -381,6 +387,8 @@ export const nl: Dictionary = {
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Overig' },
     actions: {
       aprobacion_reabierta: 'beslissing heropend',
+      conocimiento_agregado: 'document toegevoegd aan de kennisbank',
+      conocimiento_borrado: 'document verwijderd uit de kennisbank',
       perfil_guardado: 'profiel opgeslagen',
       agente_contenido_propuso: 'de contentagent stelde een idee voor',
       cuenta_creada: 'account aangemaakt',

@@ -348,10 +348,16 @@ export const sv: Dictionary = {
         { title: 'Granska och bestäm', text: 'Allt ditt team förbereder väntar på ditt godkännande. Godkänn, begär ändringar eller avvisa.' },
       ],
     },
-    shell: { home: 'Hem', approvals: 'Godkännanden', team: 'Team', history: 'Historik', menu: 'Panelmeny' },
+    shell: { home: 'Hem', approvals: 'Godkännanden', team: 'Team', knowledge: 'Kunskap', history: 'Historik', menu: 'Panelmeny' },
     kpi: { pending: 'Att godkänna', decidedWeek: 'Beslutade denna vecka', ideas: 'Föreslagna idéer', quota: 'Dagens kvot' },
     chart: { title: 'Aktivitet senaste 7 dagarna', total: '{n} händelser', none: 'Inga kort ännu', statesTitle: 'Status för dina kort' },
     team: { title: 'Ditt team', active: 'Aktiv', soon: 'Kommer snart' },
+    kb: {
+      title: 'Kunskapsbas', intro: 'Lägg in det ditt team behöver veta om ditt företag: priser, öppettider, policyer, vanliga frågor. Agenterna svarar bara utifrån detta, utan att hitta på.',
+      addTitle: 'Lägg till ett dokument', titleLabel: 'Titel', contentLabel: 'Innehåll', save: 'Lägg till dokument',
+      empty: 'Inget här än. Börja med vanliga frågor eller din prislista.', delete: 'Ta bort', count: '{n} av 50 dokument',
+      saved: 'Dokumentet sparades.', deleted: 'Dokumentet togs bort.', limit: 'Du har nått gränsen på 50 dokument.',
+    },
     seeAll: 'Visa alla ({n})',
     msg: {
       profileSaved: 'Profilen sparades.',
@@ -381,6 +387,8 @@ export const sv: Dictionary = {
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Annat' },
     actions: {
       aprobacion_reabierta: 'beslut återöppnat',
+      conocimiento_agregado: 'dokument tillagt i kunskapsbasen',
+      conocimiento_borrado: 'dokument borttaget från kunskapsbasen',
       perfil_guardado: 'profil sparad',
       agente_contenido_propuso: 'innehållsagenten föreslog en idé',
       cuenta_creada: 'konto skapat',

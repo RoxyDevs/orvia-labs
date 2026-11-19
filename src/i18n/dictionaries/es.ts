@@ -350,10 +350,16 @@ export const es = {
         { title: 'Revisá y decidí', text: 'Todo lo que prepara tu equipo espera tu visto bueno. Aprobá, pedí cambios o rechazá.' },
       ],
     },
-    shell: { home: 'Inicio', approvals: 'Aprobaciones', team: 'Equipo', history: 'Historial', menu: 'Menú del panel' },
+    shell: { home: 'Inicio', approvals: 'Aprobaciones', team: 'Equipo', knowledge: 'Conocimiento', history: 'Historial', menu: 'Menú del panel' },
     kpi: { pending: 'Para aprobar', decidedWeek: 'Decididas esta semana', ideas: 'Ideas propuestas', quota: 'Cupo de hoy' },
     chart: { title: 'Movimientos de los últimos 7 días', total: '{n} movimientos', none: 'Todavía no hay tarjetas', statesTitle: 'Estado de tus tarjetas' },
     team: { title: 'Tu equipo', active: 'Activo', soon: 'Próximamente' },
+    kb: {
+      title: 'Base de conocimiento', intro: 'Cargá lo que tu equipo necesita saber de tu negocio: precios, horarios, políticas, preguntas frecuentes. Los agentes van a responder solo con esto, sin inventar.',
+      addTitle: 'Agregar un documento', titleLabel: 'Título', contentLabel: 'Contenido', save: 'Agregar documento',
+      empty: 'Todavía no cargaste nada. Empezá por tus preguntas frecuentes o tu lista de precios.', delete: 'Borrar', count: '{n} de 50 documentos',
+      saved: 'Documento guardado.', deleted: 'Documento borrado.', limit: 'Llegaste al máximo de 50 documentos.',
+    },
     seeAll: 'Ver todas ({n})',
     msg: {
       profileSaved: 'Perfil guardado.',
@@ -383,6 +389,8 @@ export const es = {
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Otro' },
     actions: {
       aprobacion_reabierta: 'decisión reabierta',
+      conocimiento_agregado: 'documento agregado a la base de conocimiento',
+      conocimiento_borrado: 'documento borrado de la base de conocimiento',
       perfil_guardado: 'perfil guardado',
       agente_contenido_propuso: 'el agente de Contenido propuso una idea',
       cuenta_creada: 'cuenta creada',

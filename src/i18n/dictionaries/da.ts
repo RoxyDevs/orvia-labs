@@ -348,10 +348,16 @@ export const da: Dictionary = {
         { title: 'Gennemgå og beslut', text: 'Alt, dit team forbereder, venter på din godkendelse. Godkend, bed om ændringer eller afvis.' },
       ],
     },
-    shell: { home: 'Hjem', approvals: 'Godkendelser', team: 'Team', history: 'Historik', menu: 'Panelmenu' },
+    shell: { home: 'Hjem', approvals: 'Godkendelser', team: 'Team', knowledge: 'Viden', history: 'Historik', menu: 'Panelmenu' },
     kpi: { pending: 'Til godkendelse', decidedWeek: 'Besluttet denne uge', ideas: 'Foreslåede ideer', quota: 'Dagens kvote' },
     chart: { title: 'Aktivitet seneste 7 dage', total: '{n} hændelser', none: 'Ingen kort endnu', statesTitle: 'Status for dine kort' },
     team: { title: 'Dit team', active: 'Aktiv', soon: 'Kommer snart' },
+    kb: {
+      title: 'Vidensbase', intro: 'Læg ind, hvad dit team skal vide om din virksomhed: priser, åbningstider, regler, ofte stillede spørgsmål. Agenterne svarer kun ud fra dette og finder ikke på noget.',
+      addTitle: 'Tilføj et dokument', titleLabel: 'Titel', contentLabel: 'Indhold', save: 'Tilføj dokument',
+      empty: 'Intet her endnu. Start med ofte stillede spørgsmål eller prislisten.', delete: 'Slet', count: '{n} af 50 dokumenter',
+      saved: 'Dokumentet blev gemt.', deleted: 'Dokumentet blev slettet.', limit: 'Du har nået grænsen på 50 dokumenter.',
+    },
     seeAll: 'Se alle ({n})',
     msg: {
       profileSaved: 'Profilen er gemt.',
@@ -381,6 +387,8 @@ export const da: Dictionary = {
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Andet' },
     actions: {
       aprobacion_reabierta: 'beslutning genåbnet',
+      conocimiento_agregado: 'dokument tilføjet til vidensbasen',
+      conocimiento_borrado: 'dokument slettet fra vidensbasen',
       perfil_guardado: 'profil gemt',
       agente_contenido_propuso: 'indholdsagenten foreslog en idé',
       cuenta_creada: 'konto oprettet',

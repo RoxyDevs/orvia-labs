@@ -348,10 +348,16 @@ export const pt: Dictionary = {
         { title: 'Revise e decida', text: 'Tudo o que sua equipe prepara espera a sua aprovação. Aprove, peça mudanças ou rejeite.' },
       ],
     },
-    shell: { home: 'Início', approvals: 'Aprovações', team: 'Equipe', history: 'Histórico', menu: 'Menu do painel' },
+    shell: { home: 'Início', approvals: 'Aprovações', team: 'Equipe', knowledge: 'Conhecimento', history: 'Histórico', menu: 'Menu do painel' },
     kpi: { pending: 'Para aprovar', decidedWeek: 'Decididas esta semana', ideas: 'Ideias propostas', quota: 'Cota de hoje' },
     chart: { title: 'Movimentos dos últimos 7 dias', total: '{n} movimentos', none: 'Ainda não há cartões', statesTitle: 'Status dos seus cartões' },
     team: { title: 'Sua equipe', active: 'Ativo', soon: 'Em breve' },
+    kb: {
+      title: 'Base de conhecimento', intro: 'Carregue o que sua equipe precisa saber sobre o seu negócio: preços, horários, políticas, perguntas frequentes. Os agentes responderão só com isso, sem inventar.',
+      addTitle: 'Adicionar um documento', titleLabel: 'Título', contentLabel: 'Conteúdo', save: 'Adicionar documento',
+      empty: 'Ainda não há nada. Comece pelas perguntas frequentes ou pela lista de preços.', delete: 'Apagar', count: '{n} de 50 documentos',
+      saved: 'Documento salvo.', deleted: 'Documento apagado.', limit: 'Você atingiu o máximo de 50 documentos.',
+    },
     seeAll: 'Ver todas ({n})',
     msg: {
       profileSaved: 'Perfil salvo.',
@@ -381,6 +387,8 @@ export const pt: Dictionary = {
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Outro' },
     actions: {
       aprobacion_reabierta: 'decisão reaberta',
+      conocimiento_agregado: 'documento adicionado à base de conhecimento',
+      conocimiento_borrado: 'documento apagado da base de conhecimento',
       perfil_guardado: 'perfil salvo',
       agente_contenido_propuso: 'o agente de Conteúdo propôs uma ideia',
       cuenta_creada: 'conta criada',

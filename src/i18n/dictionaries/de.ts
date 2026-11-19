@@ -348,10 +348,16 @@ export const de: Dictionary = {
         { title: 'Prüfen und entscheiden', text: 'Alles, was Ihr Team vorbereitet, wartet auf Ihre Freigabe. Freigeben, Änderungen anfragen oder ablehnen.' },
       ],
     },
-    shell: { home: 'Start', approvals: 'Freigaben', team: 'Team', history: 'Verlauf', menu: 'Dashboard-Menü' },
+    shell: { home: 'Start', approvals: 'Freigaben', team: 'Team', knowledge: 'Wissen', history: 'Verlauf', menu: 'Dashboard-Menü' },
     kpi: { pending: 'Zur Freigabe', decidedWeek: 'Diese Woche entschieden', ideas: 'Vorgeschlagene Ideen', quota: 'Heutiges Kontingent' },
     chart: { title: 'Aktivität der letzten 7 Tage', total: '{n} Ereignisse', none: 'Noch keine Karten', statesTitle: 'Status Ihrer Karten' },
     team: { title: 'Ihr Team', active: 'Aktiv', soon: 'Demnächst' },
+    kb: {
+      title: 'Wissensbasis', intro: 'Hinterlege, was dein Team über dein Unternehmen wissen muss: Preise, Zeiten, Richtlinien, häufige Fragen. Die Agenten antworten nur damit und erfinden nichts.',
+      addTitle: 'Dokument hinzufügen', titleLabel: 'Titel', contentLabel: 'Inhalt', save: 'Dokument hinzufügen',
+      empty: 'Noch nichts vorhanden. Beginne mit deinen häufigen Fragen oder der Preisliste.', delete: 'Löschen', count: '{n} von 50 Dokumenten',
+      saved: 'Dokument gespeichert.', deleted: 'Dokument gelöscht.', limit: 'Das Maximum von 50 Dokumenten ist erreicht.',
+    },
     seeAll: 'Alle ansehen ({n})',
     msg: {
       profileSaved: 'Profil gespeichert.',
@@ -381,6 +387,8 @@ export const de: Dictionary = {
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Andere' },
     actions: {
       aprobacion_reabierta: 'Entscheidung wieder geöffnet',
+      conocimiento_agregado: 'Dokument zur Wissensbasis hinzugefügt',
+      conocimiento_borrado: 'Dokument aus der Wissensbasis gelöscht',
       perfil_guardado: 'Profil gespeichert',
       agente_contenido_propuso: 'Content-Agent hat eine Idee vorgeschlagen',
       cuenta_creada: 'Konto erstellt',

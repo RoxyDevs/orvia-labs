@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { CheckCheck, History, LayoutDashboard, Users } from 'lucide-react'
+import { BookOpen, CheckCheck, History, LayoutDashboard, Users } from 'lucide-react'
 import { locales } from '@/i18n/config'
 import { cn } from '@/lib/utils'
 
@@ -10,29 +10,30 @@ export interface NavLabels {
   home: string
   approvals: string
   team: string
+  knowledge: string
   history: string
 }
 
 interface Props {
   variant: 'side' | 'bar'
-  /** Rutas ya con el prefijo de idioma, en este orden: inicio, aprobaciones, equipo, historial. */
-  hrefs: [string, string, string, string]
+  /** Rutas ya con el prefijo de idioma, en este orden: inicio, aprobaciones, equipo, conocimiento, historial. */
+  hrefs: [string, string, string, string, string]
   labels: NavLabels
   pending: number
   ariaLabel: string
 }
 
-const SUFIJOS = ['/panel', '/panel/aprobaciones', '/panel/equipo', '/panel/historial']
-const ICONOS = [LayoutDashboard, CheckCheck, Users, History]
+const SUFIJOS = ['/panel', '/panel/aprobaciones', '/panel/equipo', '/panel/conocimiento', '/panel/historial']
+const ICONOS = [LayoutDashboard, CheckCheck, Users, BookOpen, History]
 const PREFIJO = new RegExp(`^/(${locales.join('|')})(?=/|$)`)
 
 export default function PanelNav({ variant, hrefs, labels, pending, ariaLabel }: Props) {
   const visible = usePathname().replace(PREFIJO, '') || '/'
-  const textos = [labels.home, labels.approvals, labels.team, labels.history]
+  const textos = [labels.home, labels.approvals, labels.team, labels.knowledge, labels.history]
 
   return (
     <nav aria-label={ariaLabel} className={variant === 'side' ? '' : 'w-full'}>
-      <ul className={variant === 'side' ? 'flex flex-col gap-1' : 'grid grid-cols-4'}>
+      <ul className={variant === 'side' ? 'flex flex-col gap-1' : 'grid grid-cols-5'}>
         {SUFIJOS.map((sufijo, i) => {
           const activo = i === 0 ? visible === sufijo : visible.startsWith(sufijo)
           const Icono = ICONOS[i]

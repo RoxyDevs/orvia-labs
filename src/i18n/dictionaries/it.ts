@@ -348,10 +348,16 @@ export const it: Dictionary = {
         { title: 'Rivedi e decidi', text: 'Tutto ciò che prepara il tuo team attende la tua approvazione. Approva, chiedi modifiche o rifiuta.' },
       ],
     },
-    shell: { home: 'Home', approvals: 'Approvazioni', team: 'Team', history: 'Cronologia', menu: 'Menu del pannello' },
+    shell: { home: 'Home', approvals: 'Approvazioni', team: 'Team', knowledge: 'Conoscenza', history: 'Cronologia', menu: 'Menu del pannello' },
     kpi: { pending: 'Da approvare', decidedWeek: 'Decise questa settimana', ideas: 'Idee proposte', quota: 'Quota di oggi' },
     chart: { title: 'Attività degli ultimi 7 giorni', total: '{n} eventi', none: 'Ancora nessuna scheda', statesTitle: 'Stato delle tue schede' },
     team: { title: 'Il tuo team', active: 'Attivo', soon: 'In arrivo' },
+    kb: {
+      title: 'Base di conoscenza', intro: 'Carica ciò che il tuo team deve sapere sulla tua attività: prezzi, orari, regole, domande frequenti. Gli agenti risponderanno solo con questo, senza inventare.',
+      addTitle: 'Aggiungi un documento', titleLabel: 'Titolo', contentLabel: 'Contenuto', save: 'Aggiungi documento',
+      empty: 'Ancora niente. Inizia dalle domande frequenti o dal listino prezzi.', delete: 'Elimina', count: '{n} di 50 documenti',
+      saved: 'Documento salvato.', deleted: 'Documento eliminato.', limit: 'Hai raggiunto il massimo di 50 documenti.',
+    },
     seeAll: 'Vedi tutte ({n})',
     msg: {
       profileSaved: 'Profilo salvato.',
@@ -381,6 +387,8 @@ export const it: Dictionary = {
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Altro' },
     actions: {
       aprobacion_reabierta: 'decisione riaperta',
+      conocimiento_agregado: 'documento aggiunto alla base di conoscenza',
+      conocimiento_borrado: 'documento eliminato dalla base di conoscenza',
       perfil_guardado: 'profilo salvato',
       agente_contenido_propuso: 'l’agente Contenuti ha proposto un’idea',
       cuenta_creada: 'account creato',

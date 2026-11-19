@@ -348,10 +348,16 @@ export const fr: Dictionary = {
         { title: 'Relisez et décidez', text: 'Tout ce que prépare votre équipe attend votre accord. Validez, demandez des modifications ou refusez.' },
       ],
     },
-    shell: { home: 'Accueil', approvals: 'Validations', team: 'Équipe', history: 'Historique', menu: 'Menu du tableau de bord' },
+    shell: { home: 'Accueil', approvals: 'Validations', team: 'Équipe', knowledge: 'Connaissances', history: 'Historique', menu: 'Menu du tableau de bord' },
     kpi: { pending: 'À valider', decidedWeek: 'Décidées cette semaine', ideas: 'Idées proposées', quota: 'Quota du jour' },
     chart: { title: 'Activité des 7 derniers jours', total: '{n} événements', none: 'Pas encore de cartes', statesTitle: 'État de vos cartes' },
     team: { title: 'Votre équipe', active: 'Actif', soon: 'Bientôt' },
+    kb: {
+      title: 'Base de connaissances', intro: 'Ajoutez ce que votre équipe doit savoir sur votre activité : tarifs, horaires, règles, questions fréquentes. Les agents répondront uniquement à partir de cela, sans rien inventer.',
+      addTitle: 'Ajouter un document', titleLabel: 'Titre', contentLabel: 'Contenu', save: 'Ajouter le document',
+      empty: 'Rien pour l’instant. Commencez par vos questions fréquentes ou votre grille de prix.', delete: 'Supprimer', count: '{n} sur 50 documents',
+      saved: 'Document enregistré.', deleted: 'Document supprimé.', limit: 'Vous avez atteint le maximum de 50 documents.',
+    },
     seeAll: 'Tout voir ({n})',
     msg: {
       profileSaved: 'Profil enregistré.',
@@ -381,6 +387,8 @@ export const fr: Dictionary = {
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Autre' },
     actions: {
       aprobacion_reabierta: 'décision rouverte',
+      conocimiento_agregado: 'document ajouté à la base de connaissances',
+      conocimiento_borrado: 'document supprimé de la base de connaissances',
       perfil_guardado: 'profil enregistré',
       agente_contenido_propuso: 'l’agent de Contenu a proposé une idée',
       cuenta_creada: 'compte créé',

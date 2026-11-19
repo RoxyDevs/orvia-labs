@@ -348,10 +348,16 @@ export const is: Dictionary = {
         { title: 'Yfirfara og ákveða', text: 'Allt sem teymið þitt undirbýr bíður samþykkis þíns. Samþykktu, biddu um breytingar eða hafnaðu.' },
       ],
     },
-    shell: { home: 'Heim', approvals: 'Samþykktir', team: 'Teymi', history: 'Saga', menu: 'Valmynd stjórnborðs' },
+    shell: { home: 'Heim', approvals: 'Samþykktir', team: 'Teymi', knowledge: 'Þekking', history: 'Saga', menu: 'Valmynd stjórnborðs' },
     kpi: { pending: 'Til samþykktar', decidedWeek: 'Ákveðið þessa viku', ideas: 'Tillögur að hugmyndum', quota: 'Kvóti dagsins' },
     chart: { title: 'Virkni síðustu 7 daga', total: '{n} atburðir', none: 'Engin spjöld enn', statesTitle: 'Staða spjalda þinna' },
     team: { title: 'Teymið þitt', active: 'Virkt', soon: 'Væntanlegt' },
+    kb: {
+      title: 'Þekkingargrunnur', intro: 'Settu inn það sem teymið þitt þarf að vita um reksturinn: verð, opnunartíma, reglur, algengar spurningar. Aðstoðarmennirnir svara aðeins út frá þessu og búa ekkert til.',
+      addTitle: 'Bæta við skjali', titleLabel: 'Titill', contentLabel: 'Efni', save: 'Bæta við skjali',
+      empty: 'Ekkert hér enn. Byrjaðu á algengum spurningum eða verðskránni.', delete: 'Eyða', count: '{n} af 50 skjölum',
+      saved: 'Skjal vistað.', deleted: 'Skjali eytt.', limit: 'Þú hefur náð hámarki, 50 skjölum.',
+    },
     seeAll: 'Sjá allt ({n})',
     msg: {
       profileSaved: 'Prófíll vistaður.',
@@ -381,6 +387,8 @@ export const is: Dictionary = {
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Annað' },
     actions: {
       aprobacion_reabierta: 'ákvörðun enduropnuð',
+      conocimiento_agregado: 'skjali bætt við þekkingargrunninn',
+      conocimiento_borrado: 'skjali eytt úr þekkingargrunninum',
       perfil_guardado: 'prófíll vistaður',
       agente_contenido_propuso: 'efnisumboðsmaðurinn lagði til hugmynd',
       cuenta_creada: 'aðgangur stofnaður',
