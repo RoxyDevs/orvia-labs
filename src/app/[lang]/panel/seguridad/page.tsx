@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { isLocale } from '@/i18n/config'
+import Atras from '@/components/Atras'
+import { isLocale, localizedPath } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
 import Verificacion from './Verificacion'
 
@@ -13,7 +14,8 @@ export default function SeguridadPage({ params }: { params: { lang: string } }) 
   if (!isLocale(params.lang)) notFound()
   const t = getDictionary(params.lang).auth
   return (
-    <main className="mx-auto max-w-md px-4 py-16">
+    <main className="mx-auto max-w-md px-4 py-10">
+      <Atras label={t.backHome} fallback={localizedPath(params.lang, '/')} className="-ml-2 mb-4" />
       <div className="card p-8">
         <h1 className="text-2xl font-semibold tracking-tight">{t.mfaTitle}</h1>
         <p className="mt-2 text-sm text-mute">{t.mfaIntro}</p>

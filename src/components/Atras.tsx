@@ -12,18 +12,17 @@ interface Props {
   label: string
   /** A dónde ir si no hay página anterior dentro del sitio (por ejemplo, si abrió el enlace directo). */
   fallback: string
-  /** Rutas (sin idioma) donde la flecha no se muestra, como la pantalla de inicio del panel. */
-  ocultarEn?: string[]
+  /** Pantalla "raíz" (sin idioma) que siempre lleva a un destino fijo, sin usar el historial. Ej.: inicio del panel -> web. */
+  raiz?: { ruta: string; destino: string }
   className?: string
 }
 
 /** Flecha discreta para volver a la pantalla anterior. */
-export default function Atras({ label, fallback, ocultarEn = [], className }: Props) {
+export default function Atras({ label, fallback, raiz, className }: Props) {
   const router = useRouter()
   const visible = usePathname().replace(PREFIJO, '') || '/'
-  if (ocultarEn.includes(visible)) return null
-
   function volver() {
+    if (raiz && visible === raiz.ruta) return router.push(raiz.destino)
     const vieneDelSitio = document.referrer && new URL(document.referrer).origin === window.location.origin
     if (vieneDelSitio && window.history.length > 1) router.back()
     else router.push(fallback)

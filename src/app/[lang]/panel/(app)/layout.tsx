@@ -30,7 +30,10 @@ export default async function PanelShell({
     return (
       <main className="mx-auto max-w-xl px-4 py-10 sm:px-6">
         <header className="flex items-center justify-between">
-          <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
+          <div className="flex items-center gap-2">
+            <Atras label={t.shell.back} fallback={localizedPath(lang, '/')} className="-ml-2" />
+            <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
+          </div>
           {salir}
         </header>
         <section className="card mt-10 p-8">
@@ -83,7 +86,7 @@ export default async function PanelShell({
           <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
           {salir}
         </header>
-        <Atras label={t.shell.back} fallback={localizedPath(lang, '/panel')} ocultarEn={['/panel']} className="-ml-2 mb-2" />
+        <Atras label={t.shell.back} fallback={localizedPath(lang, '/panel')} raiz={{ ruta: '/panel', destino: localizedPath(lang, '/') }} className="-ml-2 mb-2" />
         {children}
       </div>
 

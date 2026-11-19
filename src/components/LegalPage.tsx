@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Logo from '@/components/Logo'
+import Atras from '@/components/Atras'
 import Footer from '@/components/Footer'
 import { localizedPath, type Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries/es'
@@ -18,9 +19,12 @@ export default function LegalPage({ lang, t, title, updated, children }: LegalPa
     <>
       <header className="border-b border-line">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4 sm:px-6">
-          <Link href={home} aria-label={t.nav.home}>
-            <Logo />
-          </Link>
+          <div className="flex items-center gap-2">
+            <Atras label={t.legal.back} fallback={home} className="-ml-2" />
+            <Link href={home} aria-label={t.nav.home}>
+              <Logo />
+            </Link>
+          </div>
           <Link href={home} className="text-sm text-mute hover:text-ink">
             {t.legal.back}
           </Link>
