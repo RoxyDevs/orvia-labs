@@ -4,9 +4,9 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/browser'
 
-export default function FormularioIngreso() {
+export default function FormularioIngreso({ modoInicial = 'ingresar' }: { modoInicial?: 'ingresar' | 'crear' }) {
   const router = useRouter()
-  const [modo, setModo] = useState<'ingresar' | 'crear'>('ingresar')
+  const [modo, setModo] = useState<'ingresar' | 'crear'>(modoInicial)
   const [email, setEmail] = useState('')
   const [clave, setClave] = useState('')
   const [error, setError] = useState('')

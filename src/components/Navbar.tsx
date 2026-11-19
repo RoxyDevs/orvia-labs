@@ -32,12 +32,17 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <a
-          href="#servicios"
-          className="hidden rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition-opacity hover:opacity-90 md:inline-block"
-        >
-          Ver planes
-        </a>
+        <div className="hidden items-center gap-3 md:flex">
+          <a href="/ingresar" className="text-sm text-mute transition-colors hover:text-ink">
+            Iniciar sesión
+          </a>
+          <a
+            href="/ingresar?modo=crear"
+            className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition-opacity hover:opacity-90"
+          >
+            Crear cuenta
+          </a>
+        </div>
 
         <button
           type="button"
@@ -66,13 +71,20 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <a
-            href="#servicios"
-            onClick={() => setOpen(false)}
-            className="block rounded-full bg-ink px-5 py-3 text-center text-sm font-semibold text-night"
-          >
-            Ver planes
-          </a>
+          <div className="flex flex-col gap-2">
+            <a
+              href="/ingresar?modo=crear"
+              className="block rounded-full bg-ink px-5 py-3 text-center text-sm font-semibold text-night"
+            >
+              Crear cuenta
+            </a>
+            <a
+              href="/ingresar"
+              className="block rounded-full border border-line px-5 py-3 text-center text-sm font-semibold"
+            >
+              Iniciar sesión
+            </a>
+          </div>
         </div>
       )}
     </header>
