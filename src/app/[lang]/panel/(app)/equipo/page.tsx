@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { ChevronDown } from 'lucide-react'
 import { cargarContexto } from '@/lib/panel/contexto'
-import { generarContenido, guardarPerfil } from '../../acciones'
+import { generarContenido, guardarPerfil, probarRecepcion } from '../../acciones'
 import { agenteContenidoActivo } from '@/lib/agentes/contenido'
 import { isLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
@@ -17,6 +17,8 @@ const MENSAJES = {
   off: 'off',
   limite: 'limit',
   perfil: 'needProfile',
+  'recepcion-ok': 'receptionDone',
+  'recepcion-derivada': 'receptionHandoff',
 } as const
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
@@ -31,7 +33,7 @@ export default async function EquipoPage({
   params: { lang: string }
   searchParams: { msg?: string }
 }) {
-  const { lang, dict, t, supabase, cuenta, puedeDecidir } = await cargarContexto(params.lang)
+  const { lang, t, supabase, cuenta, puedeDecidir } = await cargarContexto(params.lang)
   if (!cuenta) return null
 
   const { data: perfil } = await supabase
@@ -68,11 +70,35 @@ export default async function EquipoPage({
         )}
       </section>
 
-      <section className="card p-5 opacity-80 sm:p-6" aria-label={dict.services.plans['whatsapp-base'].name}>
+      <section id="t-recepcion" className="card scroll-mt-6 p-5 sm:p-6" aria-labelledby="t-recep-h">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold">{dict.services.plans['whatsapp-base'].name}</h2>
-            <p className="mt-1 text-sm text-mute">{dict.services.plans['whatsapp-base'].tagline}</p>
+            <h2 id="t-recep-h" className="text-lg font-semibold">{t.reception.title}</h2>
+            <p className="mt-1 text-sm text-mute">{t.reception.text}</p>
+          </div>
+          <span className={'shrink-0 rounded-full px-2.5 py-1 text-xs ' + (activo ? 'bg-raised text-aurora-teal' : 'bg-raised text-mute')}>
+            {activo ? t.team.active : t.team.soon}
+          </span>
+        </div>
+        {puedeDecidir && (
+          <form action={probarRecepcion} className="mt-4 space-y-3">
+            <input type="hidden" name="lang" value={lang} />
+            <label htmlFor="r-consulta" className="block text-sm text-mute">{t.reception.label}</label>
+            <textarea
+              id="r-consulta" name="consulta" required minLength={3} maxLength={500} rows={2}
+              placeholder={t.reception.placeholder}
+              className="w-full rounded-xl border border-line bg-night/60 px-4 py-3 text-sm outline-none focus:border-aurora-teal"
+            />
+            <button className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-night hover:opacity-90">{t.reception.button}</button>
+          </form>
+        )}
+      </section>
+
+      <section className="card p-5 opacity-80 sm:p-6" aria-label="WhatsApp">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold">WhatsApp</h2>
+            <p className="mt-1 text-sm text-mute">{t.reception.channelSoon}</p>
           </div>
           <span className="shrink-0 rounded-full bg-raised px-2.5 py-1 text-xs text-mute">{t.team.soon}</span>
         </div>

@@ -354,6 +354,9 @@ export const es = {
     kpi: { pending: 'Para aprobar', decidedWeek: 'Decididas esta semana', ideas: 'Ideas propuestas', quota: 'Cupo de hoy' },
     chart: { title: 'Movimientos de los últimos 7 días', total: '{n} movimientos', none: 'Todavía no hay tarjetas', statesTitle: 'Estado de tus tarjetas' },
     team: { title: 'Tu equipo', active: 'Activo', soon: 'Próximamente' },
+    reception: {
+      title: 'Recepción', text: 'Responde consultas de clientes usando solo tu Base de conocimiento. Si no sabe, deriva a una persona. Nada se envía sin tu aprobación.', label: 'Probá con una consulta de un cliente', placeholder: 'Ej.: ¿Hasta qué hora atienden los sábados?', button: 'Preparar respuesta', client: 'Cliente', proposal: 'Respuesta propuesta', sources: 'Fuentes', handoffNote: 'Atención: requiere que una persona la revise antes de responder.', noInfo: 'No hay información sobre esto en la Base de conocimiento. Conviene que responda una persona.', titlePrefix: 'Consulta', channelSoon: 'Conexión con WhatsApp oficial en preparación.',
+    },
     kb: {
       title: 'Base de conocimiento', intro: 'Cargá lo que tu equipo necesita saber de tu negocio: precios, horarios, políticas, preguntas frecuentes. Los agentes van a responder solo con esto, sin inventar.',
       addTitle: 'Agregar un documento', titleLabel: 'Título', contentLabel: 'Contenido', save: 'Agregar documento',
@@ -363,6 +366,8 @@ export const es = {
     seeAll: 'Ver todas ({n})',
     msg: {
       profileSaved: 'Perfil guardado.',
+      receptionDone: 'Listo: hay una respuesta propuesta esperando tu aprobación.',
+      receptionHandoff: 'Preparada. La consulta necesita una persona: revisá la tarjeta en Aprobaciones.',
       contentDone: 'Listo: hay 5 ideas nuevas esperando tu aprobación.',
       error: 'No pudimos completar la acción. Probá de nuevo en unos minutos.',
       off: 'El agente todavía no está activado en este entorno.',
@@ -391,6 +396,7 @@ export const es = {
       aprobacion_reabierta: 'decisión reabierta',
       conocimiento_agregado: 'documento agregado a la base de conocimiento',
       conocimiento_borrado: 'documento borrado de la base de conocimiento',
+      agente_recepcion_propuso: 'el agente de Recepción propuso una respuesta',
       perfil_guardado: 'perfil guardado',
       agente_contenido_propuso: 'el agente de Contenido propuso una idea',
       cuenta_creada: 'cuenta creada',

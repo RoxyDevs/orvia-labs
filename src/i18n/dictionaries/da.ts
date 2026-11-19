@@ -352,6 +352,9 @@ export const da: Dictionary = {
     kpi: { pending: 'Til godkendelse', decidedWeek: 'Besluttet denne uge', ideas: 'Foreslåede ideer', quota: 'Dagens kvote' },
     chart: { title: 'Aktivitet seneste 7 dage', total: '{n} hændelser', none: 'Ingen kort endnu', statesTitle: 'Status for dine kort' },
     team: { title: 'Dit team', active: 'Aktiv', soon: 'Kommer snart' },
+    reception: {
+      title: 'Reception', text: 'Svarer på kundehenvendelser med kun din vidensbase. Ved den det ikke, giver den videre til en person. Intet sendes uden din godkendelse.', label: 'Prøv med en kundehenvendelse', placeholder: 'F.eks.: Hvor længe har I åbent om lørdagen?', button: 'Forbered svar', client: 'Kunde', proposal: 'Foreslået svar', sources: 'Kilder', handoffNote: 'Bemærk: en person bør gennemgå dette før svar.', noInfo: 'Der er ingen information om dette i vidensbasen. En person bør svare.', titlePrefix: 'Henvendelse', channelSoon: 'Officiel WhatsApp-forbindelse under forberedelse.',
+    },
     kb: {
       title: 'Vidensbase', intro: 'Læg ind, hvad dit team skal vide om din virksomhed: priser, åbningstider, regler, ofte stillede spørgsmål. Agenterne svarer kun ud fra dette og finder ikke på noget.',
       addTitle: 'Tilføj et dokument', titleLabel: 'Titel', contentLabel: 'Indhold', save: 'Tilføj dokument',
@@ -361,6 +364,8 @@ export const da: Dictionary = {
     seeAll: 'Se alle ({n})',
     msg: {
       profileSaved: 'Profilen er gemt.',
+      receptionDone: 'Færdig: et foreslået svar venter på din godkendelse.',
+      receptionHandoff: 'Forberedt. Henvendelsen kræver en person: se kortet under Godkendelser.',
       contentDone: 'Færdig: 5 nye ideer venter på din godkendelse.',
       error: 'Vi kunne ikke gennemføre handlingen. Prøv igen om nogle minutter.',
       off: 'Agenten er ikke aktiveret i dette miljø endnu.',
@@ -389,6 +394,7 @@ export const da: Dictionary = {
       aprobacion_reabierta: 'beslutning genåbnet',
       conocimiento_agregado: 'dokument tilføjet til vidensbasen',
       conocimiento_borrado: 'dokument slettet fra vidensbasen',
+      agente_recepcion_propuso: 'receptionsagenten foreslog et svar',
       perfil_guardado: 'profil gemt',
       agente_contenido_propuso: 'indholdsagenten foreslog en idé',
       cuenta_creada: 'konto oprettet',

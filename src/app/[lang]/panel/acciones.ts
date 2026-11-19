@@ -5,6 +5,8 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { defaultLocale, isLocale, localizedPath } from '@/i18n/config'
 import { agenteContenidoActivo, generarIdeasDeContenido } from '@/lib/agentes/contenido'
+import { agenteRecepcionActivo, responderConsulta } from '@/lib/agentes/recepcion'
+import { getDictionary } from '@/i18n'
 
 /** Toda la autorización vive en la base (RLS + funciones): acá solo se valida la forma de los datos. */
 export async function crearCuenta(formData: FormData) {
@@ -146,4 +148,65 @@ export async function borrarConocimiento(formData: FormData) {
   const { error } = await createClient().rpc('borrar_conocimiento', { p_id: id })
   revalidatePath('/[lang]/panel', 'layout')
   return volverConocimiento(lang, error ? 'error' : 'borrado')
+}
+
+// ---------- Agente de Recepción (probador) ----------
+
+export async function probarRecepcion(formData: FormData) {
+  const lang = idioma(formData)
+  if (!agenteRecepcionActivo()) return volver(lang, 'off')
+  const mia = await miCuenta()
+  if (!mia) return volver(lang, 'error')
+  const consulta = recortar(formData.get('consulta'), 500)
+  if (consulta.length < 3) return volver(lang, 'error')
+  const r = getDictionary(lang).panel.reception
+
+  // 1) Buscar en la base de conocimiento de esta cuenta (la RLS limita a los documentos propios).
+  const { data: encontrados, error: eBusca } = await mia.supabase.rpc('buscar_conocimiento', {
+    p_cuenta: mia.cuenta.id,
+    p_consulta: consulta,
+    p_limite: 4,
+  })
+  if (eBusca) return volver(lang, 'error')
+  const docs = (encontrados ?? []) as { titulo: string; contenido: string }[]
+
+  const titulo = `${r.titlePrefix}: ${consulta.slice(0, 70)}`
+  let resultado = 'recepcion-ok'
+  try {
+    if (docs.length === 0) {
+      // Sin documentos relacionados no se llama al modelo (no se gasta): se deriva a una persona.
+      const { error } = await mia.supabase.rpc('proponer_respuesta', {
+        p_cuenta: mia.cuenta.id, p_titulo: titulo, p_derivar: true,
+        p_contenido: `${r.client}: ${consulta}\n\n${r.noInfo}`,
+      })
+      if (error) throw error
+      resultado = 'recepcion-derivada'
+    } else {
+      // 2) El cupo se reserva antes de gastar en el modelo.
+      const { data: hayCupo, error: eCupo } = await mia.supabase.rpc('reservar_generacion', {
+        p_cuenta: mia.cuenta.id, p_agente: 'recepcion', p_limite: 20,
+      })
+      if (eCupo) throw eCupo
+      if (!hayCupo) return volver(lang, 'limite')
+
+      const { data: perfil } = await mia.supabase.from('perfiles').select('tono').eq('cuenta_id', mia.cuenta.id).maybeSingle()
+      const out = await responderConsulta(consulta, docs, mia.cuenta.nombre, perfil?.tono ?? '', lang)
+      const citadas = out.fuentes.map((i) => docs[i].titulo).join(', ')
+      const cuerpo = [
+        `${r.client}: ${consulta}`,
+        `${r.proposal}: ${out.respuesta}`,
+        out.fuentes.length ? `${r.sources}: ${citadas}` : '',
+        out.derivar ? r.handoffNote : '',
+      ].filter(Boolean).join('\n\n')
+      const { error } = await mia.supabase.rpc('proponer_respuesta', {
+        p_cuenta: mia.cuenta.id, p_titulo: titulo, p_contenido: cuerpo, p_derivar: out.derivar,
+      })
+      if (error) throw error
+      resultado = out.derivar ? 'recepcion-derivada' : 'recepcion-ok'
+    }
+  } catch {
+    resultado = 'error'
+  }
+  revalidatePath('/[lang]/panel', 'layout')
+  return volver(lang, resultado)
 }

@@ -352,6 +352,9 @@ export const no: Dictionary = {
     kpi: { pending: 'Til godkjenning', decidedWeek: 'Avgjort denne uken', ideas: 'Foreslåtte ideer', quota: 'Dagens kvote' },
     chart: { title: 'Aktivitet siste 7 dager', total: '{n} hendelser', none: 'Ingen kort ennå', statesTitle: 'Status for kortene dine' },
     team: { title: 'Teamet ditt', active: 'Aktiv', soon: 'Kommer snart' },
+    reception: {
+      title: 'Resepsjon', text: 'Svarer på kundehenvendelser med bare kunnskapsbasen din. Vet den ikke, sender den videre til en person. Ingenting sendes uten din godkjenning.', label: 'Prøv med en kundehenvendelse', placeholder: 'F.eks.: Hvor lenge har dere åpent på lørdager?', button: 'Forbered svar', client: 'Kunde', proposal: 'Foreslått svar', sources: 'Kilder', handoffNote: 'Merk: en person bør se over dette før svar.', noInfo: 'Det finnes ingen informasjon om dette i kunnskapsbasen. En person bør svare.', titlePrefix: 'Henvendelse', channelSoon: 'Offisiell WhatsApp-tilkobling under forberedelse.',
+    },
     kb: {
       title: 'Kunnskapsbase', intro: 'Legg inn det teamet ditt trenger å vite om virksomheten: priser, åpningstider, retningslinjer, vanlige spørsmål. Agentene svarer bare ut fra dette, uten å finne på noe.',
       addTitle: 'Legg til et dokument', titleLabel: 'Tittel', contentLabel: 'Innhold', save: 'Legg til dokument',
@@ -361,6 +364,8 @@ export const no: Dictionary = {
     seeAll: 'Se alle ({n})',
     msg: {
       profileSaved: 'Profilen er lagret.',
+      receptionDone: 'Ferdig: et foreslått svar venter på godkjenningen din.',
+      receptionHandoff: 'Forberedt. Henvendelsen trenger en person: se kortet under Godkjenninger.',
       contentDone: 'Ferdig: 5 nye ideer venter på godkjenningen din.',
       error: 'Vi kunne ikke fullføre handlingen. Prøv igjen om noen minutter.',
       off: 'Agenten er ikke aktivert i dette miljøet ennå.',
@@ -389,6 +394,7 @@ export const no: Dictionary = {
       aprobacion_reabierta: 'avgjørelse gjenåpnet',
       conocimiento_agregado: 'dokument lagt til i kunnskapsbasen',
       conocimiento_borrado: 'dokument slettet fra kunnskapsbasen',
+      agente_recepcion_propuso: 'resepsjonsagenten foreslo et svar',
       perfil_guardado: 'profil lagret',
       agente_contenido_propuso: 'innholdsagenten foreslo en idé',
       cuenta_creada: 'konto opprettet',

@@ -352,6 +352,9 @@ export const nl: Dictionary = {
     kpi: { pending: 'Ter goedkeuring', decidedWeek: 'Deze week beslist', ideas: 'Voorgestelde ideeën', quota: 'Quotum van vandaag' },
     chart: { title: 'Activiteit laatste 7 dagen', total: '{n} gebeurtenissen', none: 'Nog geen kaarten', statesTitle: 'Status van je kaarten' },
     team: { title: 'Jouw team', active: 'Actief', soon: 'Binnenkort' },
+    reception: {
+      title: 'Receptie', text: 'Beantwoordt klantvragen met alleen je kennisbank. Weet hij het niet, dan draagt hij over aan een persoon. Zonder jouw goedkeuring wordt niets verzonden.', label: 'Probeer met een klantvraag', placeholder: 'Bijv.: Tot hoe laat zijn jullie zaterdag open?', button: 'Antwoord voorbereiden', client: 'Klant', proposal: 'Voorgesteld antwoord', sources: 'Bronnen', handoffNote: 'Let op: een persoon moet dit nakijken voordat er geantwoord wordt.', noInfo: 'Hierover staat niets in de kennisbank. Een persoon moet antwoorden.', titlePrefix: 'Vraag', channelSoon: 'Officiële WhatsApp-koppeling in voorbereiding.',
+    },
     kb: {
       title: 'Kennisbank', intro: 'Voeg toe wat je team over je bedrijf moet weten: prijzen, openingstijden, regels, veelgestelde vragen. De agenten antwoorden alleen hiermee en verzinnen niets.',
       addTitle: 'Een document toevoegen', titleLabel: 'Titel', contentLabel: 'Inhoud', save: 'Document toevoegen',
@@ -361,6 +364,8 @@ export const nl: Dictionary = {
     seeAll: 'Alles bekijken ({n})',
     msg: {
       profileSaved: 'Profiel opgeslagen.',
+      receptionDone: 'Klaar: een voorgesteld antwoord wacht op je goedkeuring.',
+      receptionHandoff: 'Voorbereid. De vraag heeft een persoon nodig: bekijk de kaart bij Goedkeuringen.',
       contentDone: 'Klaar: 5 nieuwe ideeën wachten op je goedkeuring.',
       error: 'We konden de actie niet voltooien. Probeer het over een paar minuten opnieuw.',
       off: 'De agent is in deze omgeving nog niet geactiveerd.',
@@ -389,6 +394,7 @@ export const nl: Dictionary = {
       aprobacion_reabierta: 'beslissing heropend',
       conocimiento_agregado: 'document toegevoegd aan de kennisbank',
       conocimiento_borrado: 'document verwijderd uit de kennisbank',
+      agente_recepcion_propuso: 'de receptie-agent stelde een antwoord voor',
       perfil_guardado: 'profiel opgeslagen',
       agente_contenido_propuso: 'de contentagent stelde een idee voor',
       cuenta_creada: 'account aangemaakt',

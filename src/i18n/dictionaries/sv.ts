@@ -352,6 +352,9 @@ export const sv: Dictionary = {
     kpi: { pending: 'Att godkänna', decidedWeek: 'Beslutade denna vecka', ideas: 'Föreslagna idéer', quota: 'Dagens kvot' },
     chart: { title: 'Aktivitet senaste 7 dagarna', total: '{n} händelser', none: 'Inga kort ännu', statesTitle: 'Status för dina kort' },
     team: { title: 'Ditt team', active: 'Aktiv', soon: 'Kommer snart' },
+    reception: {
+      title: 'Reception', text: 'Svarar på kundfrågor med enbart din kunskapsbas. Vet den inte, lämnar den över till en person. Inget skickas utan ditt godkännande.', label: 'Testa med en kundfråga', placeholder: 'T.ex.: Hur länge har ni öppet på lördagar?', button: 'Förbered svar', client: 'Kund', proposal: 'Föreslaget svar', sources: 'Källor', handoffNote: 'Obs: en person bör granska detta innan svar.', noInfo: 'Det finns ingen information om detta i kunskapsbasen. En person bör svara.', titlePrefix: 'Förfrågan', channelSoon: 'Officiell WhatsApp-koppling under förberedelse.',
+    },
     kb: {
       title: 'Kunskapsbas', intro: 'Lägg in det ditt team behöver veta om ditt företag: priser, öppettider, policyer, vanliga frågor. Agenterna svarar bara utifrån detta, utan att hitta på.',
       addTitle: 'Lägg till ett dokument', titleLabel: 'Titel', contentLabel: 'Innehåll', save: 'Lägg till dokument',
@@ -361,6 +364,8 @@ export const sv: Dictionary = {
     seeAll: 'Visa alla ({n})',
     msg: {
       profileSaved: 'Profilen sparades.',
+      receptionDone: 'Klart: ett föreslaget svar väntar på ditt godkännande.',
+      receptionHandoff: 'Förberett. Förfrågan behöver en person: se kortet under Godkännanden.',
       contentDone: 'Klart: 5 nya idéer väntar på ditt godkännande.',
       error: 'Vi kunde inte slutföra åtgärden. Försök igen om några minuter.',
       off: 'Agenten är inte aktiverad i den här miljön ännu.',
@@ -389,6 +394,7 @@ export const sv: Dictionary = {
       aprobacion_reabierta: 'beslut återöppnat',
       conocimiento_agregado: 'dokument tillagt i kunskapsbasen',
       conocimiento_borrado: 'dokument borttaget från kunskapsbasen',
+      agente_recepcion_propuso: 'receptionsagenten föreslog ett svar',
       perfil_guardado: 'profil sparad',
       agente_contenido_propuso: 'innehållsagenten föreslog en idé',
       cuenta_creada: 'konto skapat',

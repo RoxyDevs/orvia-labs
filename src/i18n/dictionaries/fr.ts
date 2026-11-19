@@ -352,6 +352,9 @@ export const fr: Dictionary = {
     kpi: { pending: 'À valider', decidedWeek: 'Décidées cette semaine', ideas: 'Idées proposées', quota: 'Quota du jour' },
     chart: { title: 'Activité des 7 derniers jours', total: '{n} événements', none: 'Pas encore de cartes', statesTitle: 'État de vos cartes' },
     team: { title: 'Votre équipe', active: 'Actif', soon: 'Bientôt' },
+    reception: {
+      title: 'Accueil', text: 'Répond aux demandes des clients en utilisant uniquement votre base de connaissances. S’il ne sait pas, il passe la main à une personne. Rien n’est envoyé sans votre accord.', label: 'Essayez avec une demande de client', placeholder: 'Ex. : Jusqu’à quelle heure êtes-vous ouverts le samedi ?', button: 'Préparer la réponse', client: 'Client', proposal: 'Réponse proposée', sources: 'Sources', handoffNote: 'Attention : une personne doit relire avant de répondre.', noInfo: 'Aucune information à ce sujet dans la base de connaissances. Une personne devrait répondre.', titlePrefix: 'Demande', channelSoon: 'Connexion WhatsApp officielle en préparation.',
+    },
     kb: {
       title: 'Base de connaissances', intro: 'Ajoutez ce que votre équipe doit savoir sur votre activité : tarifs, horaires, règles, questions fréquentes. Les agents répondront uniquement à partir de cela, sans rien inventer.',
       addTitle: 'Ajouter un document', titleLabel: 'Titre', contentLabel: 'Contenu', save: 'Ajouter le document',
@@ -361,6 +364,8 @@ export const fr: Dictionary = {
     seeAll: 'Tout voir ({n})',
     msg: {
       profileSaved: 'Profil enregistré.',
+      receptionDone: 'Terminé : une réponse proposée attend votre accord.',
+      receptionHandoff: 'Préparée. La demande nécessite une personne : voyez la carte dans Approbations.',
       contentDone: 'Terminé : 5 nouvelles idées attendent votre validation.',
       error: 'Nous n’avons pas pu terminer l’action. Réessayez dans quelques minutes.',
       off: 'L’agent n’est pas encore activé dans cet environnement.',
@@ -389,6 +394,7 @@ export const fr: Dictionary = {
       aprobacion_reabierta: 'décision rouverte',
       conocimiento_agregado: 'document ajouté à la base de connaissances',
       conocimiento_borrado: 'document supprimé de la base de connaissances',
+      agente_recepcion_propuso: 'l’agent d’Accueil a proposé une réponse',
       perfil_guardado: 'profil enregistré',
       agente_contenido_propuso: 'l’agent de Contenu a proposé une idée',
       cuenta_creada: 'compte créé',

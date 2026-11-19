@@ -352,6 +352,9 @@ export const it: Dictionary = {
     kpi: { pending: 'Da approvare', decidedWeek: 'Decise questa settimana', ideas: 'Idee proposte', quota: 'Quota di oggi' },
     chart: { title: 'Attività degli ultimi 7 giorni', total: '{n} eventi', none: 'Ancora nessuna scheda', statesTitle: 'Stato delle tue schede' },
     team: { title: 'Il tuo team', active: 'Attivo', soon: 'In arrivo' },
+    reception: {
+      title: 'Accoglienza', text: 'Risponde alle richieste dei clienti usando solo la tua base di conoscenza. Se non sa, passa a una persona. Nulla viene inviato senza la tua approvazione.', label: 'Prova con una richiesta di un cliente', placeholder: 'Es.: Fino a che ora siete aperti il sabato?', button: 'Prepara risposta', client: 'Cliente', proposal: 'Risposta proposta', sources: 'Fonti', handoffNote: 'Attenzione: una persona dovrebbe rivederla prima di rispondere.', noInfo: 'Non ci sono informazioni su questo nella base di conoscenza. Dovrebbe rispondere una persona.', titlePrefix: 'Richiesta', channelSoon: 'Collegamento WhatsApp ufficiale in preparazione.',
+    },
     kb: {
       title: 'Base di conoscenza', intro: 'Carica ciò che il tuo team deve sapere sulla tua attività: prezzi, orari, regole, domande frequenti. Gli agenti risponderanno solo con questo, senza inventare.',
       addTitle: 'Aggiungi un documento', titleLabel: 'Titolo', contentLabel: 'Contenuto', save: 'Aggiungi documento',
@@ -361,6 +364,8 @@ export const it: Dictionary = {
     seeAll: 'Vedi tutte ({n})',
     msg: {
       profileSaved: 'Profilo salvato.',
+      receptionDone: 'Fatto: una risposta proposta attende la tua approvazione.',
+      receptionHandoff: 'Preparata. La richiesta ha bisogno di una persona: guarda la scheda in Approvazioni.',
       contentDone: 'Fatto: 5 nuove idee attendono la tua approvazione.',
       error: 'Non siamo riusciti a completare l’azione. Riprova tra qualche minuto.',
       off: 'L’agente non è ancora attivo in questo ambiente.',
@@ -389,6 +394,7 @@ export const it: Dictionary = {
       aprobacion_reabierta: 'decisione riaperta',
       conocimiento_agregado: 'documento aggiunto alla base di conoscenza',
       conocimiento_borrado: 'documento eliminato dalla base di conoscenza',
+      agente_recepcion_propuso: 'l’agente di Accoglienza ha proposto una risposta',
       perfil_guardado: 'profilo salvato',
       agente_contenido_propuso: 'l’agente Contenuti ha proposto un’idea',
       cuenta_creada: 'account creato',

@@ -41,3 +41,9 @@ Cómo está protegido:
 - Las propuestas siempre quedan "pendientes" hasta que una persona las aprueba.
 - Cupo de 5 generaciones por cuenta cada 24 h, reservado ANTES de llamar al modelo (tabla `uso_agentes`).
 - La respuesta del modelo se valida (forma, canal, largos) antes de guardarse, y el perfil se trata como dato, no como instrucción.
+
+## Base de conocimiento y agente de Recepción
+- Migraciones `0004_base_de_conocimiento.sql` y `0005_agente_recepcion.sql` (correr en orden en el SQL Editor).
+- Recepción: busca en `conocimiento` (texto completo en español, `buscar_conocimiento`), y si hay documentos relacionados le pide al modelo una respuesta usando solo esos documentos. Si no hay documentos, no llama al modelo y deriva a una persona. Siempre queda "pendiente" en Aprobaciones.
+- Cupo: 20 consultas por cuenta cada 24 h (se reserva antes de llamar al modelo). Usa la misma `ANTHROPIC_API_KEY`.
+- El mensaje del cliente y los documentos se tratan como datos, nunca como instrucciones.

@@ -352,6 +352,9 @@ export const pt: Dictionary = {
     kpi: { pending: 'Para aprovar', decidedWeek: 'Decididas esta semana', ideas: 'Ideias propostas', quota: 'Cota de hoje' },
     chart: { title: 'Movimentos dos últimos 7 dias', total: '{n} movimentos', none: 'Ainda não há cartões', statesTitle: 'Status dos seus cartões' },
     team: { title: 'Sua equipe', active: 'Ativo', soon: 'Em breve' },
+    reception: {
+      title: 'Recepção', text: 'Responde consultas de clientes usando apenas sua Base de conhecimento. Se não souber, encaminha a uma pessoa. Nada é enviado sem a sua aprovação.', label: 'Teste com uma consulta de cliente', placeholder: 'Ex.: Até que horas vocês atendem aos sábados?', button: 'Preparar resposta', client: 'Cliente', proposal: 'Resposta sugerida', sources: 'Fontes', handoffNote: 'Atenção: uma pessoa deve revisar antes de responder.', noInfo: 'Não há informação sobre isso na Base de conhecimento. Convém que uma pessoa responda.', titlePrefix: 'Consulta', channelSoon: 'Conexão com o WhatsApp oficial em preparação.',
+    },
     kb: {
       title: 'Base de conhecimento', intro: 'Carregue o que sua equipe precisa saber sobre o seu negócio: preços, horários, políticas, perguntas frequentes. Os agentes responderão só com isso, sem inventar.',
       addTitle: 'Adicionar um documento', titleLabel: 'Título', contentLabel: 'Conteúdo', save: 'Adicionar documento',
@@ -361,6 +364,8 @@ export const pt: Dictionary = {
     seeAll: 'Ver todas ({n})',
     msg: {
       profileSaved: 'Perfil salvo.',
+      receptionDone: 'Pronto: há uma resposta sugerida aguardando sua aprovação.',
+      receptionHandoff: 'Preparada. A consulta precisa de uma pessoa: veja o cartão em Aprovações.',
       contentDone: 'Pronto: há 5 ideias novas esperando sua aprovação.',
       error: 'Não conseguimos concluir a ação. Tente de novo em alguns minutos.',
       off: 'O agente ainda não está ativado neste ambiente.',
@@ -389,6 +394,7 @@ export const pt: Dictionary = {
       aprobacion_reabierta: 'decisão reaberta',
       conocimiento_agregado: 'documento adicionado à base de conhecimento',
       conocimiento_borrado: 'documento apagado da base de conhecimento',
+      agente_recepcion_propuso: 'o agente de Recepção sugeriu uma resposta',
       perfil_guardado: 'perfil salvo',
       agente_contenido_propuso: 'o agente de Conteúdo propôs uma ideia',
       cuenta_creada: 'conta criada',

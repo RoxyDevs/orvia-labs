@@ -352,6 +352,9 @@ export const en: Dictionary = {
     kpi: { pending: 'To approve', decidedWeek: 'Decided this week', ideas: 'Ideas proposed', quota: 'Today’s quota' },
     chart: { title: 'Activity, last 7 days', total: '{n} events', none: 'No cards yet', statesTitle: 'Status of your cards' },
     team: { title: 'Your team', active: 'Active', soon: 'Coming soon' },
+    reception: {
+      title: 'Reception', text: 'Answers customer questions using only your Knowledge base. If it doesn’t know, it hands off to a person. Nothing is sent without your approval.', label: 'Try a customer question', placeholder: 'E.g.: What time are you open on Saturdays?', button: 'Prepare reply', client: 'Customer', proposal: 'Suggested reply', sources: 'Sources', handoffNote: 'Note: a person should review this before replying.', noInfo: 'There is no information about this in the Knowledge base. A person should reply.', titlePrefix: 'Inquiry', channelSoon: 'Official WhatsApp connection coming soon.',
+    },
     kb: {
       title: 'Knowledge base', intro: 'Add what your team needs to know about your business: prices, hours, policies, FAQs. Agents will answer only from this, without making things up.',
       addTitle: 'Add a document', titleLabel: 'Title', contentLabel: 'Content', save: 'Add document',
@@ -361,6 +364,8 @@ export const en: Dictionary = {
     seeAll: 'See all ({n})',
     msg: {
       profileSaved: 'Profile saved.',
+      receptionDone: 'Done: a suggested reply is waiting for your approval.',
+      receptionHandoff: 'Prepared. This inquiry needs a person: check the card in Approvals.',
       contentDone: 'Done: 5 new ideas are waiting for your approval.',
       error: 'We could not complete the action. Try again in a few minutes.',
       off: 'The agent is not yet enabled in this environment.',
@@ -389,6 +394,7 @@ export const en: Dictionary = {
       aprobacion_reabierta: 'decision reopened',
       conocimiento_agregado: 'document added to the knowledge base',
       conocimiento_borrado: 'document deleted from the knowledge base',
+      agente_recepcion_propuso: 'the Reception agent suggested a reply',
       perfil_guardado: 'profile saved',
       agente_contenido_propuso: 'the Content agent proposed an idea',
       cuenta_creada: 'account created',

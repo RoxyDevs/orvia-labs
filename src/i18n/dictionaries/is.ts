@@ -352,6 +352,9 @@ export const is: Dictionary = {
     kpi: { pending: 'Til samþykktar', decidedWeek: 'Ákveðið þessa viku', ideas: 'Tillögur að hugmyndum', quota: 'Kvóti dagsins' },
     chart: { title: 'Virkni síðustu 7 daga', total: '{n} atburðir', none: 'Engin spjöld enn', statesTitle: 'Staða spjalda þinna' },
     team: { title: 'Teymið þitt', active: 'Virkt', soon: 'Væntanlegt' },
+    reception: {
+      title: 'Móttaka', text: 'Svarar fyrirspurnum viðskiptavina eingöngu út frá þekkingargrunninum þínum. Ef hún veit ekki svarið vísar hún til manneskju. Ekkert er sent án samþykkis þíns.', label: 'Prófaðu með fyrirspurn viðskiptavinar', placeholder: 'T.d.: Hvenær lokar hjá ykkur á laugardögum?', button: 'Undirbúa svar', client: 'Viðskiptavinur', proposal: 'Tillaga að svari', sources: 'Heimildir', handoffNote: 'Athugið: manneskja ætti að fara yfir þetta áður en svarað er.', noInfo: 'Engar upplýsingar um þetta eru í þekkingargrunninum. Manneskja ætti að svara.', titlePrefix: 'Fyrirspurn', channelSoon: 'Opinber WhatsApp-tenging í undirbúningi.',
+    },
     kb: {
       title: 'Þekkingargrunnur', intro: 'Settu inn það sem teymið þitt þarf að vita um reksturinn: verð, opnunartíma, reglur, algengar spurningar. Aðstoðarmennirnir svara aðeins út frá þessu og búa ekkert til.',
       addTitle: 'Bæta við skjali', titleLabel: 'Titill', contentLabel: 'Efni', save: 'Bæta við skjali',
@@ -361,6 +364,8 @@ export const is: Dictionary = {
     seeAll: 'Sjá allt ({n})',
     msg: {
       profileSaved: 'Prófíll vistaður.',
+      receptionDone: 'Tilbúið: tillaga að svari bíður samþykkis þíns.',
+      receptionHandoff: 'Undirbúið. Fyrirspurnin þarf manneskju: skoðaðu spjaldið undir Samþykktir.',
       contentDone: 'Tilbúið: 5 nýjar hugmyndir bíða samþykkis þíns.',
       error: 'Ekki tókst að ljúka aðgerðinni. Reyndu aftur eftir nokkrar mínútur.',
       off: 'Umboðsmaðurinn er ekki virkur í þessu umhverfi enn.',
@@ -389,6 +394,7 @@ export const is: Dictionary = {
       aprobacion_reabierta: 'ákvörðun enduropnuð',
       conocimiento_agregado: 'skjali bætt við þekkingargrunninn',
       conocimiento_borrado: 'skjali eytt úr þekkingargrunninum',
+      agente_recepcion_propuso: 'móttökuaðstoðarmaðurinn lagði til svar',
       perfil_guardado: 'prófíll vistaður',
       agente_contenido_propuso: 'efnisumboðsmaðurinn lagði til hugmynd',
       cuenta_creada: 'aðgangur stofnaður',

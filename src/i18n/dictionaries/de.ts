@@ -352,6 +352,9 @@ export const de: Dictionary = {
     kpi: { pending: 'Zur Freigabe', decidedWeek: 'Diese Woche entschieden', ideas: 'Vorgeschlagene Ideen', quota: 'Heutiges Kontingent' },
     chart: { title: 'Aktivität der letzten 7 Tage', total: '{n} Ereignisse', none: 'Noch keine Karten', statesTitle: 'Status Ihrer Karten' },
     team: { title: 'Ihr Team', active: 'Aktiv', soon: 'Demnächst' },
+    reception: {
+      title: 'Empfang', text: 'Beantwortet Kundenanfragen ausschließlich mit deiner Wissensbasis. Weiß er es nicht, übergibt er an eine Person. Ohne deine Freigabe wird nichts gesendet.', label: 'Teste mit einer Kundenanfrage', placeholder: 'z. B.: Bis wann habt ihr samstags geöffnet?', button: 'Antwort vorbereiten', client: 'Kunde', proposal: 'Antwortvorschlag', sources: 'Quellen', handoffNote: 'Hinweis: Eine Person sollte dies vor der Antwort prüfen.', noInfo: 'Dazu gibt es keine Information in der Wissensbasis. Eine Person sollte antworten.', titlePrefix: 'Anfrage', channelSoon: 'Offizielle WhatsApp-Anbindung in Vorbereitung.',
+    },
     kb: {
       title: 'Wissensbasis', intro: 'Hinterlege, was dein Team über dein Unternehmen wissen muss: Preise, Zeiten, Richtlinien, häufige Fragen. Die Agenten antworten nur damit und erfinden nichts.',
       addTitle: 'Dokument hinzufügen', titleLabel: 'Titel', contentLabel: 'Inhalt', save: 'Dokument hinzufügen',
@@ -361,6 +364,8 @@ export const de: Dictionary = {
     seeAll: 'Alle ansehen ({n})',
     msg: {
       profileSaved: 'Profil gespeichert.',
+      receptionDone: 'Fertig: Ein Antwortvorschlag wartet auf deine Freigabe.',
+      receptionHandoff: 'Vorbereitet. Die Anfrage braucht eine Person: Prüfe die Karte unter Freigaben.',
       contentDone: 'Fertig: 5 neue Ideen warten auf Ihre Freigabe.',
       error: 'Die Aktion konnte nicht abgeschlossen werden. Versuchen Sie es in ein paar Minuten erneut.',
       off: 'Der Agent ist in dieser Umgebung noch nicht aktiviert.',
@@ -389,6 +394,7 @@ export const de: Dictionary = {
       aprobacion_reabierta: 'Entscheidung wieder geöffnet',
       conocimiento_agregado: 'Dokument zur Wissensbasis hinzugefügt',
       conocimiento_borrado: 'Dokument aus der Wissensbasis gelöscht',
+      agente_recepcion_propuso: 'der Empfangs-Agent hat eine Antwort vorgeschlagen',
       perfil_guardado: 'Profil gespeichert',
       agente_contenido_propuso: 'Content-Agent hat eine Idee vorgeschlagen',
       cuenta_creada: 'Konto erstellt',
