@@ -14,6 +14,7 @@ export const sv: Dictionary = {
     faq: 'Frågor',
     login: 'Logga in',
     signup: 'Skapa konto',
+    myPanel: 'Min panel',
     main: 'Huvudmeny',
     home: 'Orvia, startsida',
     openMenu: 'Öppna menyn',

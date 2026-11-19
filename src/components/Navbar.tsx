@@ -1,9 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { Globe, Menu, X } from 'lucide-react'
 import Logo from '@/components/Logo'
+import { createClient } from '@/lib/supabase/browser'
+import { authConfigurada } from '@/lib/supabase/config'
 import { defaultLocale, isLocale, localeInfo, localizedPath, locales, type Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries/es'
 
@@ -51,6 +53,17 @@ function LanguageSwitcher({ lang, label, className }: { lang: Locale; label: str
 
 export default function Navbar({ lang, t }: NavbarProps) {
   const [open, setOpen] = useState(false)
+  const [signedIn, setSignedIn] = useState(false)
+
+  // Solo cambia lo que se muestra: el acceso real al panel lo protege el servidor.
+  useEffect(() => {
+    if (!authConfigurada) return
+    const supabase = createClient()
+    supabase.auth.getSession().then(({ data }) => setSignedIn(Boolean(data.session)))
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => setSignedIn(Boolean(session)))
+    return () => sub.subscription.unsubscribe()
+  }, [])
+
   const links = [
     { href: '#servicios', label: t.services },
     { href: '#equipo', label: t.team },
@@ -60,6 +73,7 @@ export default function Navbar({ lang, t }: NavbarProps) {
   ]
   const login = localizedPath(lang, '/ingresar')
   const signup = `${login}?modo=crear`
+  const panel = localizedPath(lang, '/panel')
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-night/80 backdrop-blur">
@@ -80,15 +94,26 @@ export default function Navbar({ lang, t }: NavbarProps) {
 
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher lang={lang} label={t.language} />
-          <a href={login} className="text-sm text-mute transition-colors hover:text-ink">
-            {t.login}
-          </a>
-          <a
-            href={signup}
-            className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition-opacity hover:opacity-90"
-          >
-            {t.signup}
-          </a>
+          {signedIn ? (
+            <a
+              href={panel}
+              className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition-opacity hover:opacity-90"
+            >
+              {t.myPanel}
+            </a>
+          ) : (
+            <>
+              <a href={login} className="text-sm text-mute transition-colors hover:text-ink">
+                {t.login}
+              </a>
+              <a
+                href={signup}
+                className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition-opacity hover:opacity-90"
+              >
+                {t.signup}
+              </a>
+            </>
+          )}
         </div>
 
         <button
@@ -115,15 +140,23 @@ export default function Navbar({ lang, t }: NavbarProps) {
             ))}
           </ul>
           <div className="flex flex-col gap-2">
-            <a
-              href={signup}
-              className="block rounded-full bg-ink px-5 py-3 text-center text-sm font-semibold text-night"
-            >
-              {t.signup}
-            </a>
-            <a href={login} className="block rounded-full border border-line px-5 py-3 text-center text-sm font-semibold">
-              {t.login}
-            </a>
+            {signedIn ? (
+              <a href={panel} className="block rounded-full bg-ink px-5 py-3 text-center text-sm font-semibold text-night">
+                {t.myPanel}
+              </a>
+            ) : (
+              <>
+                <a
+                  href={signup}
+                  className="block rounded-full bg-ink px-5 py-3 text-center text-sm font-semibold text-night"
+                >
+                  {t.signup}
+                </a>
+                <a href={login} className="block rounded-full border border-line px-5 py-3 text-center text-sm font-semibold">
+                  {t.login}
+                </a>
+              </>
+            )}
             <LanguageSwitcher lang={lang} label={t.language} className="mt-2 self-start" />
           </div>
         </div>

@@ -13,6 +13,7 @@ export const es = {
     faq: 'Preguntas',
     login: 'Iniciar sesión',
     signup: 'Crear cuenta',
+    myPanel: 'Mi panel',
     main: 'Principal',
     home: 'Orvia, inicio',
     openMenu: 'Abrir menú',

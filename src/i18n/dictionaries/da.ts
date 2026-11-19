@@ -14,6 +14,7 @@ export const da: Dictionary = {
     faq: 'Spørgsmål',
     login: 'Log ind',
     signup: 'Opret konto',
+    myPanel: 'Mit panel',
     main: 'Hovedmenu',
     home: 'Orvia, forside',
     openMenu: 'Åbn menu',

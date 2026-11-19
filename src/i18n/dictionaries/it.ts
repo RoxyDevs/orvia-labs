@@ -14,6 +14,7 @@ export const it: Dictionary = {
     faq: 'Domande',
     login: 'Accedi',
     signup: 'Crea un account',
+    myPanel: 'Il mio pannello',
     main: 'Principale',
     home: 'Orvia, home',
     openMenu: 'Apri il menu',

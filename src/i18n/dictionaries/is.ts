@@ -14,6 +14,7 @@ export const is: Dictionary = {
     faq: 'Spurningar',
     login: 'Skrá inn',
     signup: 'Stofna aðgang',
+    myPanel: 'Mitt stjórnborð',
     main: 'Aðalvalmynd',
     home: 'Orvia, forsíða',
     openMenu: 'Opna valmynd',
