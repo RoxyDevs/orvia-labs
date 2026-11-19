@@ -341,3 +341,26 @@ input::placeholder {
 .bn-overlay { animation: bn-fade 180ms ease-out both }
 @keyframes bn-fade { from { opacity: 0 } to { opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .bn-card, .bn-overlay { animation: none } }
+
+/* ---- Versión sobria (vista previa): tema claro por variables, sin tocar el sitio actual ---- */
+[data-tema='claro'] {
+  --night: #f8fafb;
+  --panel: #ffffff;
+  --raised: #eef2f5;
+  --line: rgba(11, 27, 43, 0.12);
+  --ink: #0b1b2b;
+  --mute: #4f6070;
+  --aurora-teal: #0b7a70;
+  --aurora-violet: #4b3fd1;
+  background: var(--night);
+  color: var(--ink);
+  min-height: 100vh;
+}
+[data-tema='claro'] .bg-aurora { background: var(--aurora-teal); }
+[data-tema='claro'] .text-aurora { background: none; -webkit-text-fill-color: currentColor; color: var(--aurora-teal); }
+[data-tema='claro'] .card { box-shadow: 0 1px 2px rgba(11, 27, 43, 0.05), 0 8px 24px -12px rgba(11, 27, 43, 0.12); }
+body:has([data-tema='claro']) { background: #f8fafb; }
+body:has([data-tema='claro']) .fondo-animado { display: none; }
+[data-tema='claro'] ::selection { background: rgba(11, 122, 112, 0.25); color: var(--ink); }
+/* El logo tiene letras blancas: en el tema claro se invierte la luminosidad y se conserva el color del arco. */
+[data-tema='claro'] img[src*='orvia-logo'] { filter: invert(1) hue-rotate(180deg) saturate(1.3); }
