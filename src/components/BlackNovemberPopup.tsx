@@ -9,7 +9,8 @@ import type { Dictionary } from '@/i18n/dictionaries/es'
 
 // Colores propios del evento: a propósito fuera de la paleta de la marca para que se note.
 const NEGRO = '#0A0A0A'
-const AMARILLO = '#FFD60A'
+const AMARILLO = '#FF2D3A' // rojo del evento (el nombre de la constante es histórico)
+const BOTON = '#E11D2A'
 
 const OCULTO_MS = 3 * 24 * 3600 * 1000 // si la cierran, no vuelve a aparecer por 3 días
 const KEY_OCULTO = 'orvia-bn-oculto'
@@ -129,10 +130,10 @@ export default function BlackNovemberPopup({ t, intl, ctaHref }: { t: Dictionary
         aria-modal="true"
         aria-labelledby="bn-titulo"
         className="bn-card relative w-full max-w-[460px] overflow-hidden rounded-3xl"
-        style={{ background: NEGRO, color: '#fff', boxShadow: '0 0 0 2px rgba(255,214,10,.6), 0 40px 90px -20px rgba(0,0,0,.8)' }}
+        style={{ background: NEGRO, color: '#fff', boxShadow: '0 0 0 2px rgba(225,29,42,.7), 0 40px 90px -20px rgba(0,0,0,.8)' }}
       >
         <div className="flex items-center justify-between px-6 pt-5">
-          <span className="rounded-full px-3.5 py-1.5 text-sm font-semibold" style={{ border: `2px solid ${AMARILLO}`, color: AMARILLO }}>
+          <span className="rounded-full px-3.5 py-1.5 text-sm font-semibold" style={{ border: `2px solid ${AMARILLO}`, color: "#fff", background: BOTON }}>
             {fmt(t.until, { date: fecha })}
           </span>
           <div className="flex items-center gap-1">
@@ -161,8 +162,10 @@ export default function BlackNovemberPopup({ t, intl, ctaHref }: { t: Dictionary
         </div>
 
         <div className="px-6 pb-6 pt-4">
-          <p className="text-[56px] font-extrabold leading-[0.95] tracking-[-0.045em]" style={{ color: AMARILLO }} aria-hidden="true">
-            Black<br />November
+          <p className="text-[56px] font-black leading-[0.95] tracking-[-0.03em]" aria-hidden="true">
+            <span style={{ color: '#fff', textShadow: '1px 1px 0 #8b919a, 2px 2px 0 #8b919a, 3px 3px 0 #8b919a, 4px 4px 0 #8b919a' }}>Black</span>
+            <br />
+            <span style={{ color: AMARILLO, textShadow: '1px 1px 0 #7a0710, 2px 2px 0 #7a0710, 3px 3px 0 #7a0710, 4px 4px 0 #7a0710' }}>November</span>
           </p>
           <h2 id="bn-titulo" className="mt-4 text-xl font-semibold leading-snug tracking-tight">{t.title}</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-white/75">{fmt(t.body, { slots: launch.slots })}</p>
@@ -201,7 +204,7 @@ export default function BlackNovemberPopup({ t, intl, ctaHref }: { t: Dictionary
             data-foco
             onClick={() => cerrar(true)}
             className="mt-5 block rounded-xl py-3.5 text-center text-base font-bold"
-            style={{ background: AMARILLO, color: NEGRO }}
+            style={{ background: BOTON, color: '#fff' }}
           >
             {t.cta}
           </a>

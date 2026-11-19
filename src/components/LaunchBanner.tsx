@@ -31,7 +31,7 @@ export default function LaunchBanner({ t }: { t: Dictionary['banner'] }) {
 
   return (
     <div className="px-4 py-2 text-center text-sm font-medium"
-      style={{ background: '#FFD60A', color: '#0A0A0A' }}>
+      style={{ background: '#E11D2A', color: '#fff' }}>
       <span className="font-semibold">{t.label}.</span> {fmt(t.detail, { slots: launch.slots })}{' '}
       {launch.showSlots && (
         <span className="font-semibold">{fmt(t.slotsLeft, { left: slotsLeft(), total: launch.slots })}</span>
