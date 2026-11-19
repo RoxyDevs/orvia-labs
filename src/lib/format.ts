@@ -1,11 +1,15 @@
-const usd = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 })
+import { localeInfo, type Locale } from '@/i18n/config'
+
 const ars = new Intl.NumberFormat('es-AR', {
   style: 'currency',
   currency: 'ARS',
   maximumFractionDigits: 0,
 })
 
-export const formatUsd = (value: number) => `USD ${usd.format(value)}`
+export const formatNumber = (value: number, lang: Locale, maxFractionDigits = 0) =>
+  new Intl.NumberFormat(localeInfo[lang].intl, { maximumFractionDigits: maxFractionDigits }).format(value)
+
+export const formatUsd = (value: number, lang: Locale) => `USD ${formatNumber(value, lang)}`
 
 /** Valor de referencia del dólar en pesos. Si no está configurado, no se muestran pesos. */
 const USD_ARS = Number(process.env.NEXT_PUBLIC_USD_ARS ?? '')

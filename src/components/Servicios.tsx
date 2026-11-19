@@ -2,33 +2,33 @@
 
 import { useState } from 'react'
 import { Check, Clock } from 'lucide-react'
-import { annualUsd, custom, modules, plans, trial, type Cycle } from '@/config/services'
+import { annualUsd, modules, plans, trial, type Cycle } from '@/config/services'
 import { contactHref } from '@/config/brand'
 import { checkoutLinks } from '@/lib/checkout'
 import { formatArsApprox, formatUsd } from '@/lib/format'
+import { fmt, showsArs, type Locale } from '@/i18n/config'
+import type { Dictionary } from '@/i18n/dictionaries/es'
 import { cn } from '@/lib/utils'
 
-const cycles: { id: Cycle; label: string }[] = [
-  { id: 'mensual', label: 'Mensual' },
-  { id: 'anual', label: 'Anual · 2 meses gratis' },
-]
-
-export default function Servicios() {
+export default function Servicios({ lang, t }: { lang: Locale; t: Dictionary['services'] }) {
   const [cycle, setCycle] = useState<Cycle>('mensual')
+  const cycles: { id: Cycle; label: string }[] = [
+    { id: 'mensual', label: t.monthly },
+    { id: 'anual', label: t.annual },
+  ]
 
   return (
     <section id="servicios" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
       <div className="max-w-2xl">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Elegí lo que necesita tu negocio o tu marca.</h2>
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t.title}</h2>
         <p className="mt-4 text-lg text-mute">
-          Suscripciones simples, sin costo de alta durante el lanzamiento. Los precios son de referencia en
-          dólares. Probá cualquier plan {trial.days} días gratis y pagá con el medio disponible en tu país.
+          {fmt(t.intro, { days: trial.days })}
         </p>
       </div>
 
       <div
         role="group"
-        aria-label="Ciclo de facturación"
+        aria-label={t.cycleLabel}
         className="mt-8 inline-flex rounded-full border border-line bg-panel p-1"
       >
         {cycles.map((c) => (
@@ -49,6 +49,7 @@ export default function Servicios() {
 
       <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {plans.map((plan) => {
+          const text = t.plans[plan.id]
           const price = cycle === 'mensual' ? plan.monthlyUsd : annualUsd(plan.monthlyUsd)
           const listPrice =
             plan.listMonthlyUsd === undefined
@@ -56,8 +57,13 @@ export default function Servicios() {
               : cycle === 'mensual'
                 ? plan.listMonthlyUsd
                 : annualUsd(plan.listMonthlyUsd)
-          const ars = formatArsApprox(price)
-          const links = checkoutLinks(plan.id, plan.name, cycle)
+          const ars = showsArs(lang) ? formatArsApprox(price) : null
+          const links = checkoutLinks(
+            plan.id,
+            cycle,
+            lang,
+            fmt(t.waPlan, { plan: text.name, cycle: t.cycleWord[cycle] }),
+          )
 
           return (
             <li
@@ -68,33 +74,33 @@ export default function Servicios() {
               )}
             >
               <div className="flex items-start justify-between gap-3">
-                <h3 className="text-lg font-semibold">{plan.name}</h3>
-                {plan.badge && (
+                <h3 className="text-lg font-semibold">{text.name}</h3>
+                {text.badge && (
                   <span className="shrink-0 rounded-full bg-aurora px-2.5 py-1 text-xs font-semibold text-night">
-                    {plan.badge}
+                    {text.badge}
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-sm text-mute">{plan.tagline}</p>
+              <p className="mt-1 text-sm text-mute">{text.tagline}</p>
 
               <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-                <span className="text-3xl font-semibold tracking-tight">{formatUsd(price)}</span>
-                <span className="text-sm text-mute">{cycle === 'mensual' ? 'por mes' : 'por año'}</span>
+                <span className="text-3xl font-semibold tracking-tight">{formatUsd(price, lang)}</span>
+                <span className="text-sm text-mute">{cycle === 'mensual' ? t.perMonth : t.perYear}</span>
                 {listPrice !== null && (
-                  <span className="text-sm text-mute line-through">{formatUsd(listPrice)}</span>
+                  <span className="text-sm text-mute line-through">{formatUsd(listPrice, lang)}</span>
                 )}
               </p>
-              {ars && <p className="text-xs text-mute">Aprox. {ars} en pesos</p>}
+              {ars && <p className="text-xs text-mute">{fmt(t.approxArs, { ars })}</p>}
 
               <ul className="mt-6 space-y-2.5 text-sm">
-                {plan.highlights.map((h) => (
+                {text.highlights.map((h) => (
                   <li key={h} className="flex gap-2.5">
                     <Check size={16} className="mt-0.5 shrink-0 text-aurora-teal" aria-hidden="true" />
                     <span>{h}</span>
                   </li>
                 ))}
               </ul>
-              {plan.note && <p className="mt-4 text-xs text-mute">{plan.note}</p>}
+              {text.note && <p className="mt-4 text-xs text-mute">{text.note}</p>}
 
               <div className="mt-auto flex flex-col gap-2 pt-6">
                 {links.mercadoPago ? (
@@ -102,14 +108,14 @@ export default function Servicios() {
                     href={links.mercadoPago}
                     className="rounded-full bg-ink px-5 py-3 text-center text-sm font-semibold text-night transition-opacity hover:opacity-90"
                   >
-                    Probar gratis con Mercado Pago
+                    {t.tryMp}
                   </a>
                 ) : (
                   <a
                     href={links.consult}
                     className="rounded-full bg-ink px-5 py-3 text-center text-sm font-semibold text-night transition-opacity hover:opacity-90"
                   >
-                    Quiero probarlo gratis
+                    {t.tryConsult}
                   </a>
                 )}
                 {links.paypal && (
@@ -117,11 +123,11 @@ export default function Servicios() {
                     href={links.paypal}
                     className="rounded-full border border-line px-5 py-3 text-center text-sm font-semibold transition-colors hover:bg-raised"
                   >
-                    Probar gratis con PayPal
+                    {t.tryPaypal}
                   </a>
                 )}
                 <p className="text-center text-xs text-mute">
-                  {trial.days} días gratis. Si cancelás antes, no pagás.
+                  {fmt(t.trialNote, { days: trial.days })}
                 </p>
               </div>
             </li>
@@ -129,38 +135,38 @@ export default function Servicios() {
         })}
 
         <li className="card flex flex-col border-dashed p-6">
-          <h3 className="text-lg font-semibold">{custom.name}</h3>
-          <p className="mt-1 text-sm text-mute">{custom.tagline}</p>
-          <p className="mt-6 text-3xl font-semibold tracking-tight">Consultar</p>
-          <p className="mt-6 text-sm text-mute">{custom.detail}</p>
+          <h3 className="text-lg font-semibold">{t.custom.name}</h3>
+          <p className="mt-1 text-sm text-mute">{t.custom.tagline}</p>
+          <p className="mt-6 text-3xl font-semibold tracking-tight">{t.custom.price}</p>
+          <p className="mt-6 text-sm text-mute">{t.custom.detail}</p>
           <div className="mt-auto pt-6">
             <a
-              href={contactHref('Hola, quiero una solución a medida con Orvia.')}
+              href={contactHref(t.custom.wa)}
               className="block rounded-full border border-line px-5 py-3 text-center text-sm font-semibold transition-colors hover:bg-raised"
             >
-              Contame tu caso
+              {t.custom.cta}
             </a>
           </div>
         </li>
       </ul>
 
       <div className="card mt-10 p-6 sm:p-8">
-        <h3 className="text-lg font-semibold">Sumá módulos al Asistente de WhatsApp</h3>
+        <h3 className="text-lg font-semibold">{t.modulesTitle}</h3>
         <p className="mt-1 text-sm text-mute">
-          Si no necesitás todo el Asistente Completo, armalo a tu medida sobre el Asistente base.
+          {t.modulesIntro}
         </p>
         <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-          {modules.map((m) => (
-            <li key={m.name} className="flex items-center justify-between gap-4 border-b border-line pb-3 text-sm">
+          {modules.map((m, i) => (
+            <li key={i} className="flex items-center justify-between gap-4 border-b border-line pb-3 text-sm">
               <span className={cn(!m.available && 'text-mute')}>
-                {m.name}
+                {t.modules[i]}
                 {!m.available && (
                   <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-raised px-2 py-0.5 text-xs text-mute">
-                    <Clock size={12} aria-hidden="true" /> Próximamente
+                    <Clock size={12} aria-hidden="true" /> {t.comingSoon}
                   </span>
                 )}
               </span>
-              <span className="shrink-0 font-medium">+{formatUsd(m.monthlyUsd)} por mes</span>
+              <span className="shrink-0 font-medium">{fmt(t.modulePrice, { price: formatUsd(m.monthlyUsd, lang) })}</span>
             </li>
           ))}
         </ul>

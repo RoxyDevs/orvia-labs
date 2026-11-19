@@ -1,4 +1,5 @@
 import { contactHref } from '@/config/brand'
+import { showsMercadoPago, type Locale } from '@/i18n/config'
 import type { Cycle } from '@/config/services'
 
 /**
@@ -44,11 +45,12 @@ export interface CheckoutLinks {
   consult: string
 }
 
-export function checkoutLinks(planId: string, planName: string, cycle: Cycle): CheckoutLinks {
+/** Mercado Pago solo se ofrece en español y portugués (Latinoamérica); PayPal, si está habilitado, en todos. */
+export function checkoutLinks(planId: string, cycle: Cycle, lang: Locale, consultMessage: string): CheckoutLinks {
   const key = `${planId}:${cycle}`
   return {
-    mercadoPago: MERCADO_PAGO[key] || null,
+    mercadoPago: showsMercadoPago(lang) ? MERCADO_PAGO[key] || null : null,
     paypal: PAYPAL_ENABLED ? PAYPAL[key] || null : null,
-    consult: contactHref(`Hola, quiero contratar ${planName} (${cycle}).`),
+    consult: contactHref(consultMessage),
   }
 }

@@ -8,13 +8,11 @@
 export const launch = {
   /** Último instante de la oferta, hora de Argentina (UTC-3). */
   endsAt: '2026-11-30T23:59:59-03:00',
-  label: 'Black November',
   /** Cupos totales de la oferta. */
   slots: 10,
   /** Cupos ya asignados. Actualizar a mano. */
   slotsTaken: 0,
   showSlots: true,
-  detail: 'Puesta en marcha sin costo y precio congelado por 12 meses para los primeros 10 clientes.',
 } as const
 
 export function slotsLeft(): number {

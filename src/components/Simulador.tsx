@@ -2,12 +2,22 @@
 
 import { useId, useState } from 'react'
 import { plans } from '@/config/services'
+import { formatNumber } from '@/lib/format'
+import { fmt, type Locale } from '@/i18n/config'
+import type { Dictionary } from '@/i18n/dictionaries/es'
 
 const plan = plans.find((p) => p.id === 'whatsapp-base')!
-const num = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 })
-const usd = (v: number) => `USD ${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 }).format(Math.round(v))}`
+
+/** Formateadores según el idioma activo. */
+function formatters(lang: Locale) {
+  return {
+    num: { format: (v: number) => formatNumber(v, lang, 1) },
+    usd: (v: number) => `USD ${formatNumber(Math.round(v), lang)}`,
+  }
+}
 
 interface SliderProps {
+  lang: Locale
   label: string
   value: number
   min: number
@@ -17,8 +27,9 @@ interface SliderProps {
   onChange: (v: number) => void
 }
 
-function Slider({ label, value, min, max, step = 1, suffix = '', onChange }: SliderProps) {
+function Slider({ lang, label, value, min, max, step = 1, suffix = '', onChange }: SliderProps) {
   const id = useId()
+  const { num } = formatters(lang)
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3 text-sm">
@@ -55,7 +66,8 @@ function Kpi({ label, value, hint }: { label: string; value: string; hint?: stri
 }
 
 /** Gráfico de barras: horas al mes dedicadas a responder, hoy vs con Orvia. */
-function GraficoHoras({ hoy, con }: { hoy: number; con: number }) {
+function GraficoHoras({ lang, t, hoy, con }: { lang: Locale; t: Dictionary['sim']; hoy: number; con: number }) {
+  const { num } = formatters(lang)
   const W = 240
   const H = 240
   const base = H - 34
@@ -63,15 +75,15 @@ function GraficoHoras({ hoy, con }: { hoy: number; con: number }) {
   const max = Math.max(hoy, 1)
   const bar = (v: number) => Math.max(2, ((base - top) * v) / max)
   const items = [
-    { label: 'Hoy', v: hoy, x: 28, fill: 'rgba(154,163,178,0.55)' },
-    { label: 'Con Orvia', v: con, x: 132, fill: 'url(#g-horas)' },
+    { label: t.today, v: hoy, x: 28, fill: 'rgba(154,163,178,0.55)' },
+    { label: t.withOrvia, v: con, x: 132, fill: 'url(#g-horas)' },
   ]
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
       className="w-full"
       role="img"
-      aria-label={`Horas al mes dedicadas a responder consultas: hoy ${num.format(hoy)}, con Orvia ${num.format(con)}`}
+      aria-label={fmt(t.chartHoursAria, { today: num.format(hoy), with: num.format(con) })}
     >
       <defs>
         <linearGradient id="g-horas" x1="0" y1="1" x2="0" y2="0">
@@ -92,7 +104,7 @@ function GraficoHoras({ hoy, con }: { hoy: number; con: number }) {
             style={{ transition: 'all 0.4s ease' }}
           />
           <text x={it.x + 40} y={base - bar(it.v) - 8} textAnchor="middle" fontSize="14" fontWeight="600" fill="#f4f6fa">
-            {num.format(it.v)} h
+            {num.format(it.v)} {t.hourUnit}
           </text>
           <text x={it.x + 40} y={H - 10} textAnchor="middle" fontSize="12" fill="#9aa3b2">
             {it.label}
@@ -104,7 +116,8 @@ function GraficoHoras({ hoy, con }: { hoy: number; con: number }) {
 }
 
 /** Gráfico de líneas: ingresos potenciales acumulados vs costo acumulado del plan, a 6 meses. */
-function GraficoIngresos({ ingresoMes, costoMes }: { ingresoMes: number; costoMes: number }) {
+function GraficoIngresos({ lang, t, ingresoMes, costoMes }: { lang: Locale; t: Dictionary['sim']; ingresoMes: number; costoMes: number }) {
+  const { usd } = formatters(lang)
   const W = 380
   const H = 250
   const L = 70
@@ -123,7 +136,7 @@ function GraficoIngresos({ ingresoMes, costoMes }: { ingresoMes: number; costoMe
       viewBox={`0 0 ${W} ${H}`}
       className="w-full"
       role="img"
-      aria-label={`Ingresos potenciales acumulados a 6 meses: ${usd(ingresoMes * 6)}, frente a un costo del plan de ${usd(costoMes * 6)}`}
+      aria-label={fmt(t.chartIncomeAria, { income: usd(ingresoMes * 6), cost: usd(costoMes * 6) })}
     >
       <defs>
         <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1">
@@ -141,7 +154,7 @@ function GraficoIngresos({ ingresoMes, costoMes }: { ingresoMes: number; costoMe
       ))}
       {months.map((m) => (
         <text key={m} x={x(m)} y={H - 12} textAnchor="middle" fontSize="12" fill="#9aa3b2">
-          {m === 0 ? '' : `Mes ${m}`}
+          {m === 0 ? '' : fmt(t.monthN, { n: m })}
         </text>
       ))}
       <path d={area} fill="url(#g-area)" style={{ transition: 'd 0.4s ease' }} />
@@ -157,7 +170,8 @@ function GraficoIngresos({ ingresoMes, costoMes }: { ingresoMes: number; costoMe
  * Simulador. No muestra resultados de clientes: calcula una estimación con los datos y supuestos que
  * pone cada persona. Las fórmulas están a la vista y se aclara que no es una promesa de resultados.
  */
-export default function Simulador() {
+export default function Simulador({ lang, t, planName }: { lang: Locale; t: Dictionary['sim']; planName: string }) {
+  const { num, usd } = formatters(lang)
   const [consultas, setConsultas] = useState(300)
   const [minutos, setMinutos] = useState(4)
   const [ticket, setTicket] = useState(40)
@@ -176,86 +190,62 @@ export default function Simulador() {
   return (
     <section id="simulador" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
       <div className="max-w-2xl">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Calculá cuánto podrías recuperar.</h2>
-        <p className="mt-4 text-lg text-mute">
-          Poné los números de tu negocio y mirá una estimación del tiempo y de las ventas que hoy se escapan.
-          Los valores iniciales son de ejemplo: cambialos por los tuyos.
-        </p>
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t.title}</h2>
+        <p className="mt-4 text-lg text-mute">{t.intro}</p>
       </div>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="card space-y-6 p-6">
-          <h3 className="text-base font-semibold">Tu negocio</h3>
-          <Slider label="Consultas por mes" value={consultas} min={50} max={2000} step={10} onChange={setConsultas} />
-          <Slider label="Minutos por consulta" value={minutos} min={1} max={15} onChange={setMinutos} suffix=" min" />
-          <Slider label="Valor de cada venta" value={ticket} min={5} max={500} step={5} onChange={setTicket} suffix=" USD" />
+          <h3 className="text-base font-semibold">{t.yourBusiness}</h3>
+          <Slider lang={lang} label={t.queries} value={consultas} min={50} max={2000} step={10} onChange={setConsultas} />
+          <Slider lang={lang} label={t.minutes} value={minutos} min={1} max={15} onChange={setMinutos} suffix={t.minSuffix} />
+          <Slider lang={lang} label={t.ticket} value={ticket} min={5} max={500} step={5} onChange={setTicket} suffix={t.usdSuffix} />
 
           <details className="group rounded-xl border border-line p-4">
             <summary className="cursor-pointer list-none text-sm font-medium [&::-webkit-details-marker]:hidden">
-              Supuestos que podés ajustar
+              {t.assumptions}
             </summary>
             <div className="mt-4 space-y-5">
-              <Slider
-                label="Consultas que resuelve el asistente"
-                value={resuelve}
-                min={20}
-                max={90}
-                step={5}
-                onChange={setResuelve}
-                suffix="%"
-              />
-              <Slider
-                label="Consultas que hoy se pierden por no responder a tiempo"
-                value={perdidas}
-                min={0}
-                max={40}
-                onChange={setPerdidas}
-                suffix="%"
-              />
-              <Slider label="Consultas que terminan en venta" value={cierre} min={1} max={40} onChange={setCierre} suffix="%" />
+              <Slider lang={lang} label={t.resolves} value={resuelve} min={20} max={90} step={5} onChange={setResuelve} suffix="%" />
+              <Slider lang={lang} label={t.lost} value={perdidas} min={0} max={40} onChange={setPerdidas} suffix="%" />
+              <Slider lang={lang} label={t.closes} value={cierre} min={1} max={40} onChange={setCierre} suffix="%" />
             </div>
           </details>
         </div>
 
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-3">
-            <Kpi label="Horas recuperadas al mes" value={`${num.format(horasRecup)} h`} hint="Tiempo que dejás de dedicar a responder" />
-            <Kpi label="Ventas extra al mes" value={num.format(ventasExtra)} hint="De consultas que hoy se pierden" />
-            <Kpi label="Ingresos potenciales" value={usd(ingresoMes)} hint={`Plan desde ${usd(costoMes)} al mes`} />
+            <Kpi label={t.kpiHours} value={`${num.format(horasRecup)} ${t.hourUnit}`} hint={t.kpiHoursHint} />
+            <Kpi label={t.kpiSales} value={num.format(ventasExtra)} hint={t.kpiSalesHint} />
+            <Kpi label={t.kpiIncome} value={usd(ingresoMes)} hint={fmt(t.kpiIncomeHint, { price: usd(costoMes) })} />
           </div>
 
           <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr]">
             <div className="card p-5">
-              <h3 className="text-sm font-semibold">Horas al mes dedicadas a responder</h3>
-              <GraficoHoras hoy={horasHoy} con={horasCon} />
+              <h3 className="text-sm font-semibold">{t.chartHoursTitle}</h3>
+              <GraficoHoras lang={lang} t={t} hoy={horasHoy} con={horasCon} />
             </div>
             <div className="card p-5">
-              <h3 className="text-sm font-semibold">Ingresos potenciales vs. costo del plan</h3>
-              <GraficoIngresos ingresoMes={ingresoMes} costoMes={costoMes} />
+              <h3 className="text-sm font-semibold">{t.chartIncomeTitle}</h3>
+              <GraficoIngresos lang={lang} t={t} ingresoMes={ingresoMes} costoMes={costoMes} />
               <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-mute">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-0.5 w-4 rounded bg-aurora-teal" aria-hidden="true" /> Ingresos potenciales acumulados
+                  <span className="h-0.5 w-4 rounded bg-aurora-teal" aria-hidden="true" /> {t.legendIncome}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-0.5 w-4 rounded bg-mute" aria-hidden="true" /> Costo acumulado del plan
+                  <span className="h-0.5 w-4 rounded bg-mute" aria-hidden="true" /> {t.legendCost}
                 </span>
               </p>
             </div>
           </div>
 
           <p className="text-sm text-mute">
-            Con {ventasParaCubrir} {ventasParaCubrir === 1 ? 'venta extra' : 'ventas extra'} al mes cubrís el costo del
-            plan {plan.name}.
+            {fmt(ventasParaCubrir === 1 ? t.coverOne : t.coverMany, { n: ventasParaCubrir, plan: planName })}
           </p>
         </div>
       </div>
 
-      <p className="mt-8 max-w-3xl text-xs text-mute">
-        Estimación ilustrativa con los datos y supuestos que ingresás; no es una promesa de resultados, que
-        dependen de cada negocio. Horas recuperadas = consultas × minutos × % que resuelve el asistente. Ventas
-        extra = consultas × % que hoy se pierden × % que termina en venta. No incluye la tarifa de WhatsApp
-        (Meta), que se paga aparte.
-      </p>
+      <p className="mt-8 max-w-3xl text-xs text-mute">{t.disclaimer}</p>
     </section>
   )
 }

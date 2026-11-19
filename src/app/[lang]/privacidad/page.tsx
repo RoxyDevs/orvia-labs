@@ -1,12 +1,20 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import LegalPage from '@/components/LegalPage'
 import { brand } from '@/config/brand'
+import { isLocale } from '@/i18n/config'
+import { getDictionary } from '@/i18n'
+import { alternatesFor } from '@/i18n/seo'
 
-export const metadata: Metadata = { title: 'Política de privacidad' }
+export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+  if (!isLocale(params.lang)) return {}
+  return { title: 'Política de privacidad', alternates: alternatesFor(params.lang, '/privacidad') }
+}
 
-export default function PrivacidadPage() {
+export default function PrivacidadPage({ params }: { params: { lang: string } }) {
+  if (!isLocale(params.lang)) notFound()
   return (
-    <LegalPage title="Política de privacidad" updated="noviembre de 2026">
+    <LegalPage lang={params.lang} t={getDictionary(params.lang)} title="Política de privacidad" updated="noviembre de 2026">
       <section>
         <h2>1. Responsable</h2>
         <p>

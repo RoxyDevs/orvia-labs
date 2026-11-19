@@ -1,7 +1,8 @@
 import { Mail, MessageCircle } from 'lucide-react'
 import { brand, contactHref } from '@/config/brand'
+import type { Dictionary } from '@/i18n/dictionaries/es'
 
-export default function Contacto() {
+export default function Contacto({ t, waMessage }: { t: Dictionary['contact']; waMessage: string }) {
   const hasChannel = Boolean(brand.whatsapp || brand.contactEmail)
 
   return (
@@ -10,20 +11,20 @@ export default function Contacto() {
         <div className="aurora-glow opacity-60" aria-hidden="true" />
         <div className="relative">
           <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            Contanos qué te quita tiempo y armamos tu equipo.
+            {t.title}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-mute">
-            Escribile a nuestro equipo de soporte y te respondemos a la brevedad. Sin compromiso y sin letra chica.
+            {t.text}
           </p>
 
           {hasChannel ? (
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               {brand.whatsapp && (
                 <a
-                  href={contactHref()}
+                  href={contactHref(waMessage)}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-night transition-opacity hover:opacity-90"
                 >
-                  <MessageCircle size={18} aria-hidden="true" /> Escribir por WhatsApp
+                  <MessageCircle size={18} aria-hidden="true" /> {t.whatsapp}
                 </a>
               )}
               {brand.contactEmail && (
@@ -36,7 +37,7 @@ export default function Contacto() {
               )}
             </div>
           ) : (
-            <p className="mt-8 text-sm text-mute">Estamos activando nuestros canales de soporte. Volvé en unas horas.</p>
+            <p className="mt-8 text-sm text-mute">{t.none}</p>
           )}
         </div>
       </div>

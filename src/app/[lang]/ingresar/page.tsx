@@ -1,0 +1,41 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import Logo from '@/components/Logo'
+import { authConfigurada } from '@/lib/supabase/config'
+import { isLocale, localizedPath } from '@/i18n/config'
+import { getDictionary } from '@/i18n'
+import FormularioIngreso from './FormularioIngreso'
+
+export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+  if (!isLocale(params.lang)) return {}
+  return { title: getDictionary(params.lang).auth.signIn, robots: { index: false } }
+}
+
+export default function IngresarPage({
+  params,
+  searchParams,
+}: {
+  params: { lang: string }
+  searchParams: { modo?: string }
+}) {
+  if (!isLocale(params.lang)) notFound()
+  const lang = params.lang
+  const t = getDictionary(lang)
+  return (
+    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-12">
+      <Link href={localizedPath(lang, '/')} aria-label={t.auth.backHome}>
+        <Logo />
+      </Link>
+      <div className="card mt-8 p-8">
+        <h1 className="text-2xl font-semibold tracking-tight">{t.auth.title}</h1>
+        <p className="mt-2 text-sm text-mute">{t.auth.intro}</p>
+        {authConfigurada ? (
+          <FormularioIngreso lang={lang} t={t.auth} modoInicial={searchParams.modo === 'crear' ? 'crear' : 'ingresar'} />
+        ) : (
+          <p className="mt-6 rounded-xl border border-line p-4 text-sm text-mute">{t.auth.notConfigured}</p>
+        )}
+      </div>
+    </main>
+  )
+}

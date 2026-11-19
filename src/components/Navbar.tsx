@@ -1,28 +1,74 @@
 'use client'
 
 import { useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { usePathname, useRouter } from 'next/navigation'
+import { Globe, Menu, X } from 'lucide-react'
 import Logo from '@/components/Logo'
+import { defaultLocale, isLocale, localeInfo, localizedPath, locales, type Locale } from '@/i18n/config'
+import type { Dictionary } from '@/i18n/dictionaries/es'
 
-const links = [
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#equipo', label: 'El equipo' },
-  { href: '#simulador', label: 'Simulador' },
-  { href: '#como-funciona', label: 'Cómo funciona' },
-  { href: '#faq', label: 'Preguntas' },
-]
+interface NavbarProps {
+  lang: Locale
+  t: Dictionary['nav']
+}
 
-export default function Navbar() {
+/** Quita el prefijo de idioma de la ruta visible para poder cambiar de idioma en la misma página. */
+function basePath(pathname: string, lang: Locale): string {
+  const first = pathname.split('/')[1]
+  if (lang !== defaultLocale && isLocale(first) && first === lang) {
+    return pathname.slice(lang.length + 1) || '/'
+  }
+  return pathname || '/'
+}
+
+function LanguageSwitcher({ lang, label, className }: { lang: Locale; label: string; className?: string }) {
+  const router = useRouter()
+  const pathname = usePathname()
+  return (
+    <label className={className}>
+      <span className="sr-only">{label}</span>
+      <span className="relative inline-flex items-center">
+        <Globe size={15} className="pointer-events-none absolute left-2.5 text-mute" aria-hidden="true" />
+        <select
+          value={lang}
+          onChange={(e) => {
+            const next = e.target.value as Locale
+            document.cookie = `lang=${next}; path=/; max-age=31536000; samesite=lax`
+            router.push(localizedPath(next, basePath(pathname, lang)))
+          }}
+          className="appearance-none rounded-full border border-line bg-panel py-1.5 pl-8 pr-3 text-sm text-ink outline-none focus:border-aurora-teal"
+        >
+          {locales.map((l) => (
+            <option key={l} value={l}>
+              {localeInfo[l].name}
+            </option>
+          ))}
+        </select>
+      </span>
+    </label>
+  )
+}
+
+export default function Navbar({ lang, t }: NavbarProps) {
   const [open, setOpen] = useState(false)
+  const links = [
+    { href: '#servicios', label: t.services },
+    { href: '#equipo', label: t.team },
+    { href: '#simulador', label: t.simulator },
+    { href: '#como-funciona', label: t.how },
+    { href: '#faq', label: t.faq },
+  ]
+  const login = localizedPath(lang, '/ingresar')
+  const signup = `${login}?modo=crear`
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-night/80 backdrop-blur">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Principal">
-        <a href="#top" aria-label="Orvia, inicio">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6" aria-label={t.main}>
+        <a href="#top" aria-label={t.home}>
           <Logo />
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
           {links.map((l) => (
             <li key={l.href}>
               <a href={l.href} className="text-sm text-mute transition-colors hover:text-ink">
@@ -32,24 +78,25 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <a href="/ingresar" className="text-sm text-mute transition-colors hover:text-ink">
-            Iniciar sesión
+        <div className="hidden items-center gap-3 lg:flex">
+          <LanguageSwitcher lang={lang} label={t.language} />
+          <a href={login} className="text-sm text-mute transition-colors hover:text-ink">
+            {t.login}
           </a>
           <a
-            href="/ingresar?modo=crear"
+            href={signup}
             className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition-opacity hover:opacity-90"
           >
-            Crear cuenta
+            {t.signup}
           </a>
         </div>
 
         <button
           type="button"
-          className="rounded-lg p-2 text-ink md:hidden"
+          className="rounded-lg p-2 text-ink lg:hidden"
           aria-expanded={open}
           aria-controls="menu-movil"
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-label={open ? t.closeMenu : t.openMenu}
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -57,15 +104,11 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div id="menu-movil" className="border-t border-line bg-night px-4 pb-4 md:hidden">
+        <div id="menu-movil" className="border-t border-line bg-night px-4 pb-4 lg:hidden">
           <ul className="flex flex-col py-2">
             {links.map((l) => (
               <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="block py-3 text-base text-ink"
-                  onClick={() => setOpen(false)}
-                >
+                <a href={l.href} className="block py-3 text-base text-ink" onClick={() => setOpen(false)}>
                   {l.label}
                 </a>
               </li>
@@ -73,17 +116,15 @@ export default function Navbar() {
           </ul>
           <div className="flex flex-col gap-2">
             <a
-              href="/ingresar?modo=crear"
+              href={signup}
               className="block rounded-full bg-ink px-5 py-3 text-center text-sm font-semibold text-night"
             >
-              Crear cuenta
+              {t.signup}
             </a>
-            <a
-              href="/ingresar"
-              className="block rounded-full border border-line px-5 py-3 text-center text-sm font-semibold"
-            >
-              Iniciar sesión
+            <a href={login} className="block rounded-full border border-line px-5 py-3 text-center text-sm font-semibold">
+              {t.login}
             </a>
+            <LanguageSwitcher lang={lang} label={t.language} className="mt-2 self-start" />
           </div>
         </div>
       )}

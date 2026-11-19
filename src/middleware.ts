@@ -1,27 +1,52 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { authConfigurada, supabaseAnonKey, supabaseUrl } from '@/lib/supabase/config'
+import { defaultLocale, isLocale, localizedPath, type Locale } from '@/i18n/config'
 
 /**
- * Refresca la sesión en cada pedido y protege /panel.
- * Además exige segundo factor: sin nivel de seguridad "aal2" solo se puede ver /panel/seguridad.
+ * 1) Idioma: el español vive en la raíz ("/") y se reescribe por dentro a "/es";
+ *    el resto lleva prefijo ("/en", "/de"...). "/es/..." redirige a la versión sin prefijo.
+ * 2) Sesión: refresca la sesión y protege /panel (exige segundo factor, nivel "aal2").
  */
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl
-  if (!authConfigurada) {
-    if (pathname.startsWith('/panel')) {
-      return NextResponse.redirect(new URL('/ingresar', request.url))
-    }
-    return NextResponse.next()
+  const { pathname, search } = request.nextUrl
+  const first = pathname.split('/')[1]
+
+  if (first === defaultLocale) {
+    const url = request.nextUrl.clone()
+    url.pathname = pathname.slice(defaultLocale.length + 1) || '/'
+    return NextResponse.redirect(url, 308)
   }
 
-  let response = NextResponse.next({ request })
+  const lang: Locale = isLocale(first) ? first : defaultLocale
+  const rest = isLocale(first) ? pathname.slice(first.length + 1) || '/' : pathname
+  const rewriteTo = isLocale(first) ? null : new URL(`/${defaultLocale}${pathname === '/' ? '' : pathname}${search}`, request.url)
+
+  const headers = new Headers(request.headers)
+  headers.set('x-lang', lang)
+
+  const build = () =>
+    (rewriteTo ? NextResponse.rewrite(rewriteTo, { request: { headers } }) : NextResponse.next({ request: { headers } }))
+  let response = build()
+  const remember = (r: NextResponse) => {
+    r.cookies.set('lang', lang, { path: '/', maxAge: 31536000, sameSite: 'lax' })
+    return r
+  }
+  remember(response)
+
+  const enPanel = rest.startsWith('/panel')
+  const enIngreso = rest === '/ingresar'
+  if (!enPanel && !enIngreso) return response
+
+  const toLogin = () => remember(NextResponse.redirect(new URL(localizedPath(lang, '/ingresar'), request.url)))
+  if (!authConfigurada) return enPanel ? toLogin() : response
+
   const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(items) {
         items.forEach(({ name, value }) => request.cookies.set(name, value))
-        response = NextResponse.next({ request })
+        response = remember(build())
         items.forEach(({ name, value, options }) => response.cookies.set(name, value, options))
       },
     },
@@ -32,20 +57,21 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  if (pathname.startsWith('/panel')) {
-    if (!user) return NextResponse.redirect(new URL('/ingresar', request.url))
+  if (enPanel) {
+    if (!user) return toLogin()
     const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
     const necesitaSegundoFactor = aal?.currentLevel !== 'aal2'
-    if (necesitaSegundoFactor && !pathname.startsWith('/panel/seguridad')) {
-      return NextResponse.redirect(new URL('/panel/seguridad', request.url))
+    if (necesitaSegundoFactor && !rest.startsWith('/panel/seguridad')) {
+      return remember(NextResponse.redirect(new URL(localizedPath(lang, '/panel/seguridad'), request.url)))
     }
   }
-  if (pathname === '/ingresar' && user) {
-    return NextResponse.redirect(new URL('/panel', request.url))
+  if (enIngreso && user) {
+    return remember(NextResponse.redirect(new URL(localizedPath(lang, '/panel'), request.url)))
   }
   return response
 }
 
 export const config = {
-  matcher: ['/panel/:path*', '/ingresar', '/auth/:path*'],
+  // Excluye archivos (con punto), /_next, /auth y /brand.
+  matcher: ['/((?!_next|auth|brand|api|.*\\..*).*)'],
 }

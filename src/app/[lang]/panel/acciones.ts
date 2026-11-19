@@ -8,7 +8,7 @@ export async function crearCuenta(formData: FormData) {
   const nombre = String(formData.get('nombre') ?? '').trim()
   if (nombre.length < 2 || nombre.length > 120) return
   await createClient().rpc('crear_cuenta', { p_nombre: nombre })
-  revalidatePath('/panel')
+  revalidatePath('/[lang]/panel', 'page')
 }
 
 const estados = ['aprobada', 'cambios', 'rechazada'] as const
@@ -19,5 +19,5 @@ export async function decidir(formData: FormData) {
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
   if (!uuid.test(id) || !(estados as readonly string[]).includes(estado)) return
   await createClient().rpc('decidir_aprobacion', { p_id: id, p_estado: estado })
-  revalidatePath('/panel')
+  revalidatePath('/[lang]/panel', 'page')
 }

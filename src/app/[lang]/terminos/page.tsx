@@ -1,13 +1,21 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import LegalPage from '@/components/LegalPage'
 import { brand } from '@/config/brand'
+import { isLocale } from '@/i18n/config'
+import { getDictionary } from '@/i18n'
+import { alternatesFor } from '@/i18n/seo'
 import { trial } from '@/config/services'
 
-export const metadata: Metadata = { title: 'Términos del servicio' }
+export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+  if (!isLocale(params.lang)) return {}
+  return { title: 'Términos del servicio', alternates: alternatesFor(params.lang, '/terminos') }
+}
 
-export default function TerminosPage() {
+export default function TerminosPage({ params }: { params: { lang: string } }) {
+  if (!isLocale(params.lang)) notFound()
   return (
-    <LegalPage title="Términos del servicio" updated="noviembre de 2026">
+    <LegalPage lang={params.lang} t={getDictionary(params.lang)} title="Términos del servicio" updated="noviembre de 2026">
       <section>
         <h2>1. Quién presta el servicio</h2>
         <p>

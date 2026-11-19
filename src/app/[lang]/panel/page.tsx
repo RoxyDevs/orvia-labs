@@ -1,23 +1,28 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import Logo from '@/components/Logo'
 import { createClient } from '@/lib/supabase/server'
 import { authConfigurada } from '@/lib/supabase/config'
+import { isLocale, localeInfo, localizedPath } from '@/i18n/config'
+import { getDictionary } from '@/i18n'
 import { crearCuenta, decidir } from './acciones'
 
-export const metadata: Metadata = { title: 'Panel' }
+export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+  if (!isLocale(params.lang)) return {}
+  return { title: getDictionary(params.lang).nav.login }
+}
 export const dynamic = 'force-dynamic'
 
-const canales: Record<string, string> = {
-  whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Otro',
-}
-
-export default async function PanelPage() {
-  if (!authConfigurada) redirect('/ingresar')
+export default async function PanelPage({ params }: { params: { lang: string } }) {
+  if (!isLocale(params.lang)) notFound()
+  const lang = params.lang
+  const t = getDictionary(lang).panel
+  const login = localizedPath(lang, '/ingresar')
+  if (!authConfigurada) redirect(login)
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect('/ingresar')
+  if (!user) redirect(login)
 
   // RLS devuelve solo lo que pertenece a las cuentas del usuario.
   const { data: miembros } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').limit(1)
@@ -37,46 +42,46 @@ export default async function PanelPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <header className="flex items-center justify-between">
-        <Link href="/" aria-label="Inicio"><Logo /></Link>
+        <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
         <form action="/auth/salir" method="post">
-          <button className="rounded-full border border-line px-4 py-2 text-sm hover:bg-raised">Cerrar sesión</button>
+          <button className="rounded-full border border-line px-4 py-2 text-sm hover:bg-raised">{t.signOut}</button>
         </form>
       </header>
 
       {!cuenta ? (
         <section className="card mt-10 p-8">
-          <h1 className="text-2xl font-semibold tracking-tight">Bienvenido a Orvia</h1>
-          <p className="mt-2 text-sm text-mute">Empecemos por el nombre de tu negocio o marca. Después conectamos tus canales.</p>
+          <h1 className="text-2xl font-semibold tracking-tight">{t.welcome}</h1>
+          <p className="mt-2 text-sm text-mute">{t.welcomeText}</p>
           <form action={crearCuenta} className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <input name="nombre" required minLength={2} maxLength={120} aria-label="Nombre de tu negocio"
-              placeholder="Nombre de tu negocio o marca"
+            <input name="nombre" required minLength={2} maxLength={120} aria-label={t.businessName}
+              placeholder={t.businessPlaceholder}
               className="flex-1 rounded-xl border border-line bg-night/60 px-4 py-3 text-sm outline-none focus:border-aurora-teal" />
-            <button className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-night hover:opacity-90">Crear espacio</button>
+            <button className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-night hover:opacity-90">{t.createSpace}</button>
           </form>
         </section>
       ) : (
         <>
           <section className="mt-10">
-            <p className="text-sm text-mute">Plan: {cuenta.plan === 'prueba' ? 'prueba gratis' : cuenta.plan === 'creadora' ? 'Creadora · todos los servicios, sin límites' : cuenta.plan}</p>
+            <p className="text-sm text-mute">{t.plan}: {cuenta.plan === 'prueba' ? t.planTrial : cuenta.plan === 'creadora' ? t.planCreator : cuenta.plan}</p>
             <h1 className="mt-1 text-3xl font-semibold tracking-tight">{cuenta.nombre}</h1>
           </section>
 
           <section className="card mt-8 p-6" aria-labelledby="t-aprob">
-            <h2 id="t-aprob" className="text-lg font-semibold">Para aprobar</h2>
-            <p className="mt-1 text-sm text-mute">Lo sensible espera acá antes de salir. Nada se publica sin tu visto bueno.</p>
+            <h2 id="t-aprob" className="text-lg font-semibold">{t.toApprove}</h2>
+            <p className="mt-1 text-sm text-mute">{t.toApproveText}</p>
             {pendientes && pendientes.length > 0 ? (
               <ul className="mt-5 space-y-4">
                 {pendientes.map((a) => (
                   <li key={a.id} className="rounded-xl border border-line p-4">
-                    <p className="text-xs text-mute">{canales[a.canal] ?? 'Otro'}</p>
+                    <p className="text-xs text-mute">{(t.channels as Record<string, string>)[a.canal] ?? t.channels.otro}</p>
                     <p className="mt-1 font-medium">{a.titulo}</p>
                     <p className="mt-2 whitespace-pre-wrap text-sm text-mute">{a.contenido}</p>
                     {puedeDecidir && (
                       <form action={decidir} className="mt-4 flex flex-wrap gap-2">
                         <input type="hidden" name="id" value={a.id} />
-                        <button name="estado" value="aprobada" className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-night">Aprobar</button>
-                        <button name="estado" value="cambios" className="rounded-full border border-line px-4 py-2 text-sm hover:bg-raised">Pedir cambios</button>
-                        <button name="estado" value="rechazada" className="rounded-full border border-line px-4 py-2 text-sm hover:bg-raised">Rechazar</button>
+                        <button name="estado" value="aprobada" className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-night">{t.approve}</button>
+                        <button name="estado" value="cambios" className="rounded-full border border-line px-4 py-2 text-sm hover:bg-raised">{t.changes}</button>
+                        <button name="estado" value="rechazada" className="rounded-full border border-line px-4 py-2 text-sm hover:bg-raised">{t.reject}</button>
                       </form>
                     )}
                   </li>
@@ -84,26 +89,26 @@ export default async function PanelPage() {
               </ul>
             ) : (
               <p className="mt-5 rounded-xl border border-dashed border-line p-6 text-center text-sm text-mute">
-                No hay nada esperando. Cuando tu equipo tenga algo para revisar, aparece acá.
+                {t.nothing}
               </p>
             )}
           </section>
 
           <section className="card mt-6 p-6" aria-labelledby="t-act">
-            <h2 id="t-act" className="text-lg font-semibold">Actividad reciente</h2>
+            <h2 id="t-act" className="text-lg font-semibold">{t.activity}</h2>
             {actividad && actividad.length > 0 ? (
               <ul className="mt-4 divide-y divide-line text-sm">
                 {actividad.map((r) => (
                   <li key={r.id} className="flex justify-between py-2">
-                    <span>{r.accion.replaceAll('_', ' ')}</span>
+                    <span>{(t.actions as Record<string, string>)[r.accion] ?? r.accion.replaceAll('_', ' ')}</span>
                     <time className="text-mute" dateTime={r.creado_en}>
-                      {new Date(r.creado_en).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' })}
+                      {new Date(r.creado_en).toLocaleString(localeInfo[lang].intl, { timeZone: 'America/Argentina/Buenos_Aires' })}
                     </time>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 text-sm text-mute">Todavía no hay actividad.</p>
+              <p className="mt-3 text-sm text-mute">{t.noActivity}</p>
             )}
           </section>
         </>
