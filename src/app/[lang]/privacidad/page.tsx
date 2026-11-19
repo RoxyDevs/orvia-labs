@@ -65,11 +65,36 @@ export default function PrivacidadPage({ params }: { params: { lang: string } })
       </section>
 
       <section>
-        <h2>6. Conservación y seguridad</h2>
+        <h2>6. Cuando cargás datos de tus clientes</h2>
+        <p>
+          Si usás el servicio para atender o contactar a tus propios clientes, vos decidís para qué se usan sus datos y
+          nosotros los tratamos por tu cuenta, solo para prestarte el servicio y bajo tus instrucciones. Cada negocio ve únicamente
+          sus propios datos. No usamos ese contenido para entrenar modelos propios ni lo mezclamos con el de otras cuentas.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Inteligencia artificial</h2>
+        <p>
+          Los agentes usan modelos de inteligencia artificial de terceros para redactar propuestas y respuestas. No se toman
+          decisiones con efectos legales sobre las personas solo por procesamiento automático: lo importante pasa por la
+          revisión de una persona. Evitá cargar datos sensibles (de salud, bancarios, contraseñas) en el servicio.
+        </p>
+      </section>
+
+      <section>
+        <h2>8. Transferencias a otros países</h2>
+        <p>
+          Algunos proveedores (alojamiento, inteligencia artificial, mensajería, pagos) tratan datos en servidores fuera de
+          Argentina. Elegimos proveedores que ofrecen medidas de seguridad razonables y condiciones comerciales de tratamiento de datos.
+        </p>
+      </section>
+
+      <section>
+        <h2>9. Conservación y seguridad</h2>
         <p>
           Conservamos los datos mientras dure el servicio y el tiempo que exija la ley. Aplicamos medidas
-          razonables de seguridad, como el acceso protegido con verificación en dos pasos a las cuentas
-          que los contienen.
+          razonables de seguridad, como el acceso protegido con verificación en dos pasos y el aislamiento de los datos de cada cuenta. Si ocurre un incidente de seguridad que te afecte, te lo informaremos.
         </p>
       </section>
     </LegalPage>
