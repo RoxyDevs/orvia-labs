@@ -106,3 +106,12 @@ export async function generarContenido(formData: FormData) {
   revalidatePath('/[lang]/panel', 'page')
   return volver(lang, resultado === 'ok' ? 'contenido-ok' : 'error')
 }
+
+/** Reabrir una decisión: la tarjeta vuelve a "Para aprobar" y queda anotado. La autorización la valida la base. */
+export async function reabrir(formData: FormData) {
+  const id = String(formData.get('id') ?? '')
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+  if (!uuid.test(id)) return
+  await createClient().rpc('reabrir_aprobacion', { p_id: id })
+  revalidatePath('/[lang]/panel', 'page')
+}

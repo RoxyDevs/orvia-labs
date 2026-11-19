@@ -323,6 +323,21 @@ export const da: Dictionary = {
       text: 'Laver 5 opslagsideer ud fra din profil. De vises under »Til godkendelse«, og intet går ud uden din godkendelse.',
       generate: 'Lav indholdsideer',
     },
+    decided: {
+      title: 'Besluttet',
+      text: 'Du kan ombestemme dig: når du genåbner, går det tilbage til »Til godkendelse« og bliver logget.',
+      reopen: 'Genåbn',
+      empty: 'Intet besluttet endnu.',
+      states: { aprobada: 'Godkendt', cambios: 'Ændringer ønsket', rechazada: 'Afvist' },
+    },
+    history: {
+      title: 'Fuld historik',
+      viewAll: 'Se fuld historik',
+      back: 'Tilbage til panelet',
+      prev: 'Forrige',
+      next: 'Næste',
+      empty: 'Ingen aktivitet endnu.',
+    },
     msg: {
       profileSaved: 'Profilen er gemt.',
       contentDone: 'Færdig: 5 nye ideer venter på din godkendelse.',
@@ -350,6 +365,9 @@ export const da: Dictionary = {
     noActivity: 'Ingen aktivitet endnu.',
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Andet' },
     actions: {
+      aprobacion_reabierta: 'beslutning genåbnet',
+      perfil_guardado: 'profil gemt',
+      agente_contenido_propuso: 'indholdsagenten foreslog en idé',
       cuenta_creada: 'konto oprettet',
       cuenta_creadora_activada: 'creator-konto aktiveret',
       aprobacion_aprobada: 'godkendelse givet',

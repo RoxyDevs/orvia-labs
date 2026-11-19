@@ -323,6 +323,21 @@ export const sv: Dictionary = {
       text: 'Tar fram 5 inläggsidéer utifrån din profil. De visas under ”Att godkänna” och inget går ut utan ditt godkännande.',
       generate: 'Skapa innehållsidéer',
     },
+    decided: {
+      title: 'Beslutade',
+      text: 'Du kan ändra dig: när du återöppnar går det tillbaka till ”Att godkänna” och loggas.',
+      reopen: 'Återöppna',
+      empty: 'Inget beslutat ännu.',
+      states: { aprobada: 'Godkänd', cambios: 'Ändringar begärda', rechazada: 'Avvisad' },
+    },
+    history: {
+      title: 'Hela historiken',
+      viewAll: 'Visa hela historiken',
+      back: 'Tillbaka till panelen',
+      prev: 'Föregående',
+      next: 'Nästa',
+      empty: 'Ingen aktivitet ännu.',
+    },
     msg: {
       profileSaved: 'Profilen sparades.',
       contentDone: 'Klart: 5 nya idéer väntar på ditt godkännande.',
@@ -350,6 +365,9 @@ export const sv: Dictionary = {
     noActivity: 'Ingen aktivitet än.',
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Annat' },
     actions: {
+      aprobacion_reabierta: 'beslut återöppnat',
+      perfil_guardado: 'profil sparad',
+      agente_contenido_propuso: 'innehållsagenten föreslog en idé',
       cuenta_creada: 'konto skapat',
       cuenta_creadora_activada: 'skaparkonto aktiverat',
       aprobacion_aprobada: 'godkännande beviljat',

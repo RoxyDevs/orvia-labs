@@ -323,6 +323,21 @@ export const pt: Dictionary = {
       text: 'Prepara 5 ideias de publicações com o seu perfil. Elas aparecem em «Para aprovar» e nada sai sem a sua aprovação.',
       generate: 'Gerar ideias de conteúdo',
     },
+    decided: {
+      title: 'Decididas',
+      text: 'Você pode mudar de ideia: ao reabrir, volta para «Para aprovar» e fica registrado.',
+      reopen: 'Reabrir',
+      empty: 'Nada decidido ainda.',
+      states: { aprobada: 'Aprovada', cambios: 'Mudanças pedidas', rechazada: 'Rejeitada' },
+    },
+    history: {
+      title: 'Histórico completo',
+      viewAll: 'Ver histórico completo',
+      back: 'Voltar ao painel',
+      prev: 'Anterior',
+      next: 'Próxima',
+      empty: 'Sem movimentos ainda.',
+    },
     msg: {
       profileSaved: 'Perfil salvo.',
       contentDone: 'Pronto: há 5 ideias novas esperando sua aprovação.',
@@ -350,6 +365,9 @@ export const pt: Dictionary = {
     noActivity: 'Ainda não há atividade.',
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Outro' },
     actions: {
+      aprobacion_reabierta: 'decisão reaberta',
+      perfil_guardado: 'perfil salvo',
+      agente_contenido_propuso: 'o agente de Conteúdo propôs uma ideia',
       cuenta_creada: 'conta criada',
       cuenta_creadora_activada: 'conta criadora ativada',
       aprobacion_aprobada: 'aprovação concedida',

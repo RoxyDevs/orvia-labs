@@ -323,6 +323,21 @@ export const nl: Dictionary = {
       text: 'Maakt 5 berichtideeën op basis van je profiel. Ze verschijnen onder “Ter goedkeuring” en niets gaat de deur uit zonder jouw akkoord.',
       generate: 'Contentideeën genereren',
     },
+    decided: {
+      title: 'Beslist',
+      text: 'Je kunt van gedachten veranderen: heropenen zet het terug onder “Ter goedkeuring” en wordt vastgelegd.',
+      reopen: 'Heropenen',
+      empty: 'Nog niets beslist.',
+      states: { aprobada: 'Goedgekeurd', cambios: 'Wijzigingen gevraagd', rechazada: 'Afgewezen' },
+    },
+    history: {
+      title: 'Volledige geschiedenis',
+      viewAll: 'Volledige geschiedenis bekijken',
+      back: 'Terug naar het dashboard',
+      prev: 'Vorige',
+      next: 'Volgende',
+      empty: 'Nog geen activiteit.',
+    },
     msg: {
       profileSaved: 'Profiel opgeslagen.',
       contentDone: 'Klaar: 5 nieuwe ideeën wachten op je goedkeuring.',
@@ -350,6 +365,9 @@ export const nl: Dictionary = {
     noActivity: 'Nog geen activiteit.',
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Overig' },
     actions: {
+      aprobacion_reabierta: 'beslissing heropend',
+      perfil_guardado: 'profiel opgeslagen',
+      agente_contenido_propuso: 'de contentagent stelde een idee voor',
       cuenta_creada: 'account aangemaakt',
       cuenta_creadora_activada: 'creator-account geactiveerd',
       aprobacion_aprobada: 'goedkeuring verleend',

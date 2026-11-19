@@ -323,6 +323,21 @@ export const en: Dictionary = {
       text: 'Prepares 5 post ideas from your profile. They appear in “To approve” and nothing goes out without your approval.',
       generate: 'Generate content ideas',
     },
+    decided: {
+      title: 'Decided',
+      text: 'You can change your mind: reopening sends it back to “To approve” and is logged.',
+      reopen: 'Reopen',
+      empty: 'Nothing decided yet.',
+      states: { aprobada: 'Approved', cambios: 'Changes requested', rechazada: 'Rejected' },
+    },
+    history: {
+      title: 'Full history',
+      viewAll: 'View full history',
+      back: 'Back to dashboard',
+      prev: 'Previous',
+      next: 'Next',
+      empty: 'No activity yet.',
+    },
     msg: {
       profileSaved: 'Profile saved.',
       contentDone: 'Done: 5 new ideas are waiting for your approval.',
@@ -350,6 +365,9 @@ export const en: Dictionary = {
     noActivity: 'No activity yet.',
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Other' },
     actions: {
+      aprobacion_reabierta: 'decision reopened',
+      perfil_guardado: 'profile saved',
+      agente_contenido_propuso: 'the Content agent proposed an idea',
       cuenta_creada: 'account created',
       cuenta_creadora_activada: 'creator account activated',
       aprobacion_aprobada: 'approval granted',

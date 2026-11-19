@@ -325,6 +325,21 @@ export const es = {
       text: 'Prepara 5 ideas de publicaciones con tu perfil. Aparecen en «Para aprobar» y nada sale sin tu visto bueno.',
       generate: 'Generar ideas de contenido',
     },
+    decided: {
+      title: 'Decididas',
+      text: 'Podés cambiar de idea: al reabrir, vuelve a «Para aprobar» y queda anotado.',
+      reopen: 'Reabrir',
+      empty: 'Todavía no decidiste nada.',
+      states: { aprobada: 'Aprobada', cambios: 'Cambios pedidos', rechazada: 'Rechazada' },
+    },
+    history: {
+      title: 'Historial completo',
+      viewAll: 'Ver historial completo',
+      back: 'Volver al panel',
+      prev: 'Anterior',
+      next: 'Siguiente',
+      empty: 'Sin movimientos todavía.',
+    },
     msg: {
       profileSaved: 'Perfil guardado.',
       contentDone: 'Listo: hay 5 ideas nuevas esperando tu aprobación.',
@@ -352,6 +367,9 @@ export const es = {
     noActivity: 'Todavía no hay actividad.',
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Otro' },
     actions: {
+      aprobacion_reabierta: 'decisión reabierta',
+      perfil_guardado: 'perfil guardado',
+      agente_contenido_propuso: 'el agente de Contenido propuso una idea',
       cuenta_creada: 'cuenta creada',
       cuenta_creadora_activada: 'cuenta creadora activada',
       aprobacion_aprobada: 'aprobación aprobada',

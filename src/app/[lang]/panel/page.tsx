@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 import { authConfigurada } from '@/lib/supabase/config'
 import { isLocale, localeInfo, localizedPath } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
-import { crearCuenta, decidir, generarContenido, guardarPerfil } from './acciones'
+import { crearCuenta, decidir, generarContenido, guardarPerfil, reabrir } from './acciones'
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
   if (!isLocale(params.lang)) return {}
@@ -48,6 +48,10 @@ export default async function PanelPage({
 
   const { data: perfil } = cuenta
     ? await supabase.from('perfiles').select('descripcion, publico, tono, evitar').eq('cuenta_id', cuenta.id).maybeSingle()
+    : { data: null }
+  const { data: decididas } = cuenta
+    ? await supabase.from('aprobaciones').select('id, canal, titulo, estado, decidida_en')
+        .eq('cuenta_id', cuenta.id).neq('estado', 'pendiente').order('decidida_en', { ascending: false }).limit(20)
     : { data: null }
   const claveMsg = searchParams.msg && searchParams.msg in MENSAJES ? MENSAJES[searchParams.msg as keyof typeof MENSAJES] : null
   const [{ data: pendientes }, { data: actividad }] = cuenta
@@ -134,6 +138,34 @@ export default async function PanelPage({
             )}
           </section>
 
+          <section className="card mt-6 p-6" aria-labelledby="t-dec">
+            <h2 id="t-dec" className="text-lg font-semibold">{t.decided.title}</h2>
+            <p className="mt-1 text-sm text-mute">{t.decided.text}</p>
+            {decididas && decididas.length > 0 ? (
+              <ul className="mt-4 divide-y divide-line text-sm">
+                {decididas.map((d) => (
+                  <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                    <div className="min-w-0">
+                      <p className="text-xs text-mute">
+                        {(t.channels as Record<string, string>)[d.canal] ?? t.channels.otro} ·{' '}
+                        {(t.decided.states as Record<string, string>)[d.estado] ?? d.estado}
+                      </p>
+                      <p className="truncate font-medium">{d.titulo}</p>
+                    </div>
+                    {puedeDecidir && (
+                      <form action={reabrir}>
+                        <input type="hidden" name="id" value={d.id} />
+                        <button className="rounded-full border border-line px-4 py-2 text-sm hover:bg-raised">{t.decided.reopen}</button>
+                      </form>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-sm text-mute">{t.decided.empty}</p>
+            )}
+          </section>
+
           {puedeDecidir && (
             <section className="card mt-6 p-6" aria-labelledby="t-perfil">
               <h2 id="t-perfil" className="text-lg font-semibold">{t.profile.title}</h2>
@@ -168,7 +200,10 @@ export default async function PanelPage({
           )}
 
           <section className="card mt-6 p-6" aria-labelledby="t-act">
-            <h2 id="t-act" className="text-lg font-semibold">{t.activity}</h2>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="t-act" className="text-lg font-semibold">{t.activity}</h2>
+              <Link href={localizedPath(lang, '/panel/historial')} className="text-sm text-aurora-teal hover:underline">{t.history.viewAll}</Link>
+            </div>
             {actividad && actividad.length > 0 ? (
               <ul className="mt-4 divide-y divide-line text-sm">
                 {actividad.map((r) => (

@@ -323,6 +323,21 @@ export const de: Dictionary = {
       text: 'Erstellt 5 Beitragsideen aus Ihrem Profil. Sie erscheinen unter „Zur Freigabe“ und nichts geht ohne Ihre Zustimmung raus.',
       generate: 'Content-Ideen erstellen',
     },
+    decided: {
+      title: 'Entschieden',
+      text: 'Sie können es sich anders überlegen: Beim Wiederöffnen kommt der Eintrag zurück zu „Zur Freigabe“ und wird protokolliert.',
+      reopen: 'Wieder öffnen',
+      empty: 'Noch nichts entschieden.',
+      states: { aprobada: 'Freigegeben', cambios: 'Änderungen angefragt', rechazada: 'Abgelehnt' },
+    },
+    history: {
+      title: 'Vollständiger Verlauf',
+      viewAll: 'Vollständigen Verlauf ansehen',
+      back: 'Zurück zum Dashboard',
+      prev: 'Zurück',
+      next: 'Weiter',
+      empty: 'Noch keine Aktivität.',
+    },
     msg: {
       profileSaved: 'Profil gespeichert.',
       contentDone: 'Fertig: 5 neue Ideen warten auf Ihre Freigabe.',
@@ -350,6 +365,9 @@ export const de: Dictionary = {
     noActivity: 'Noch keine Aktivität.',
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Andere' },
     actions: {
+      aprobacion_reabierta: 'Entscheidung wieder geöffnet',
+      perfil_guardado: 'Profil gespeichert',
+      agente_contenido_propuso: 'Content-Agent hat eine Idee vorgeschlagen',
       cuenta_creada: 'Konto erstellt',
       cuenta_creadora_activada: 'Creator-Konto aktiviert',
       aprobacion_aprobada: 'Freigabe erteilt',

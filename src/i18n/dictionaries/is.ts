@@ -323,6 +323,21 @@ export const is: Dictionary = {
       text: 'Býr til 5 hugmyndir að færslum út frá prófílnum þínum. Þær birtast undir „Til samþykktar“ og ekkert fer út án samþykkis þíns.',
       generate: 'Búa til efnishugmyndir',
     },
+    decided: {
+      title: 'Ákveðið',
+      text: 'Þú getur skipt um skoðun: þegar þú opnar aftur fer það aftur í „Til samþykktar“ og er skráð.',
+      reopen: 'Opna aftur',
+      empty: 'Engu ákveðið enn.',
+      states: { aprobada: 'Samþykkt', cambios: 'Beðið um breytingar', rechazada: 'Hafnað' },
+    },
+    history: {
+      title: 'Öll saga',
+      viewAll: 'Skoða alla sögu',
+      back: 'Til baka í stjórnborðið',
+      prev: 'Fyrri',
+      next: 'Næsta',
+      empty: 'Engin virkni enn.',
+    },
     msg: {
       profileSaved: 'Prófíll vistaður.',
       contentDone: 'Tilbúið: 5 nýjar hugmyndir bíða samþykkis þíns.',
@@ -350,6 +365,9 @@ export const is: Dictionary = {
     noActivity: 'Engin virkni enn.',
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Annað' },
     actions: {
+      aprobacion_reabierta: 'ákvörðun enduropnuð',
+      perfil_guardado: 'prófíll vistaður',
+      agente_contenido_propuso: 'efnisumboðsmaðurinn lagði til hugmynd',
       cuenta_creada: 'aðgangur stofnaður',
       cuenta_creadora_activada: 'höfundaraðgangur virkjaður',
       aprobacion_aprobada: 'samþykki veitt',

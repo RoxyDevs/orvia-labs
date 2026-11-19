@@ -323,6 +323,21 @@ export const fr: Dictionary = {
       text: 'Prépare 5 idées de publications à partir de votre profil. Elles apparaissent dans « À valider » et rien ne part sans votre accord.',
       generate: 'Générer des idées de contenu',
     },
+    decided: {
+      title: 'Décidées',
+      text: 'Vous pouvez changer d’avis : en rouvrant, l’élément retourne dans « À valider » et c’est consigné.',
+      reopen: 'Rouvrir',
+      empty: 'Rien de décidé pour l’instant.',
+      states: { aprobada: 'Validée', cambios: 'Modifications demandées', rechazada: 'Refusée' },
+    },
+    history: {
+      title: 'Historique complet',
+      viewAll: 'Voir l’historique complet',
+      back: 'Retour au tableau de bord',
+      prev: 'Précédent',
+      next: 'Suivant',
+      empty: 'Aucune activité pour l’instant.',
+    },
     msg: {
       profileSaved: 'Profil enregistré.',
       contentDone: 'Terminé : 5 nouvelles idées attendent votre validation.',
@@ -350,6 +365,9 @@ export const fr: Dictionary = {
     noActivity: 'Pas encore d’activité.',
     channels: { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', otro: 'Autre' },
     actions: {
+      aprobacion_reabierta: 'décision rouverte',
+      perfil_guardado: 'profil enregistré',
+      agente_contenido_propuso: 'l’agent de Contenu a proposé une idée',
       cuenta_creada: 'compte créé',
       cuenta_creadora_activada: 'compte créatrice activé',
       aprobacion_aprobada: 'validation accordée',
