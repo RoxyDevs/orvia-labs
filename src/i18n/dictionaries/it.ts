@@ -309,6 +309,28 @@ export const it: Dictionary = {
   },
   panel: {
     title: 'Pannello',
+    profile: {
+      title: 'Profilo dell’attività',
+      intro: 'Questo è ciò che i tuoi agenti devono sapere di te. Più è chiaro, migliori sono i testi.',
+      description: 'Cosa fa la tua attività o il tuo marchio?',
+      audience: 'A chi ti rivolgi?',
+      tone: 'Tono di voce (es.: vicino, professionale)',
+      avoid: 'Cosa NON deve dire né promettere',
+      save: 'Salva profilo',
+    },
+    agent: {
+      title: 'Agente Contenuti',
+      text: 'Prepara 5 idee di post dal tuo profilo. Compaiono in «Da approvare» e nulla esce senza la tua approvazione.',
+      generate: 'Genera idee di contenuto',
+    },
+    msg: {
+      profileSaved: 'Profilo salvato.',
+      contentDone: 'Fatto: 5 nuove idee attendono la tua approvazione.',
+      error: 'Non siamo riusciti a completare l’azione. Riprova tra qualche minuto.',
+      off: 'L’agente non è ancora attivo in questo ambiente.',
+      limit: 'Hai raggiunto il limite di oggi. Riprova domani.',
+      needProfile: 'Compila prima il profilo dell’attività (almeno cosa fa la tua attività).',
+    },
     signOut: 'Esci',
     welcome: 'Benvenuto in Orvia',
     welcomeText: 'Cominciamo dal nome della tua attività o del tuo marchio. Poi colleghiamo i tuoi canali.',

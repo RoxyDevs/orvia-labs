@@ -309,6 +309,28 @@ export const de: Dictionary = {
   },
   panel: {
     title: 'Dashboard',
+    profile: {
+      title: 'Unternehmensprofil',
+      intro: 'Das müssen Ihre Agenten über Sie wissen. Je klarer, desto besser die Texte.',
+      description: 'Was macht Ihr Unternehmen oder Ihre Marke?',
+      audience: 'Wen sprechen Sie an?',
+      tone: 'Tonalität (z. B. nahbar, professionell)',
+      avoid: 'Was NICHT gesagt oder versprochen werden darf',
+      save: 'Profil speichern',
+    },
+    agent: {
+      title: 'Content-Agent',
+      text: 'Erstellt 5 Beitragsideen aus Ihrem Profil. Sie erscheinen unter „Zur Freigabe“ und nichts geht ohne Ihre Zustimmung raus.',
+      generate: 'Content-Ideen erstellen',
+    },
+    msg: {
+      profileSaved: 'Profil gespeichert.',
+      contentDone: 'Fertig: 5 neue Ideen warten auf Ihre Freigabe.',
+      error: 'Die Aktion konnte nicht abgeschlossen werden. Versuchen Sie es in ein paar Minuten erneut.',
+      off: 'Der Agent ist in dieser Umgebung noch nicht aktiviert.',
+      limit: 'Sie haben das heutige Limit erreicht. Versuchen Sie es morgen erneut.',
+      needProfile: 'Füllen Sie zuerst das Unternehmensprofil aus (mindestens, was Ihr Unternehmen macht).',
+    },
     signOut: 'Abmelden',
     welcome: 'Willkommen bei Orvia',
     welcomeText: 'Beginnen wir mit dem Namen deines Unternehmens oder deiner Marke. Danach verbinden wir deine Kanäle.',

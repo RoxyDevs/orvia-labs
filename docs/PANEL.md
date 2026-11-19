@@ -29,3 +29,15 @@ muestra "no activado".
 ## Cuenta Creadora (pruebas)
 `supabase/seed_creadora.sql` convierte tu usuario en dueña de una cuenta con plan `creadora` (todos los servicios, sin límites)
 y carga 4 aprobaciones de ejemplo. Se ejecuta solo desde el SQL Editor; ningún usuario del panel puede cambiar su plan.
+
+## Agente de Contenido (etapa 2)
+
+1. Ejecutá `supabase/migrations/0002_perfil_y_agente_contenido.sql` en el SQL Editor (una sola vez).
+2. Creá una clave en console.anthropic.com y cargala en Vercel como `ANTHROPIC_API_KEY` (tipo Secret, **sin** `NEXT_PUBLIC_`). Redeploy.
+3. Fijá un límite de gasto mensual en la consola de Anthropic.
+
+Cómo está protegido:
+- El agente corre con la sesión de la persona: no usa clave de servicio. Solo dueño y editor pueden usarlo (lo valida la base).
+- Las propuestas siempre quedan "pendientes" hasta que una persona las aprueba.
+- Cupo de 5 generaciones por cuenta cada 24 h, reservado ANTES de llamar al modelo (tabla `uso_agentes`).
+- La respuesta del modelo se valida (forma, canal, largos) antes de guardarse, y el perfil se trata como dato, no como instrucción.

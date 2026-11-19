@@ -2,6 +2,9 @@
 
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
+import { redirect } from 'next/navigation'
+import { defaultLocale, isLocale, localizedPath } from '@/i18n/config'
+import { agenteContenidoActivo, generarIdeasDeContenido } from '@/lib/agentes/contenido'
 
 /** Toda la autorización vive en la base (RLS + funciones): acá solo se valida la forma de los datos. */
 export async function crearCuenta(formData: FormData) {
@@ -20,4 +23,86 @@ export async function decidir(formData: FormData) {
   if (!uuid.test(id) || !(estados as readonly string[]).includes(estado)) return
   await createClient().rpc('decidir_aprobacion', { p_id: id, p_estado: estado })
   revalidatePath('/[lang]/panel', 'page')
+}
+
+// ---------- Perfil del negocio y agente de Contenido ----------
+
+
+function idioma(formData: FormData) {
+  const l = String(formData.get('lang') ?? '')
+  return isLocale(l) ? l : defaultLocale
+}
+
+const volver = (lang: ReturnType<typeof idioma>, msg: string) =>
+  redirect(`${localizedPath(lang, '/panel')}?msg=${msg}`)
+
+/** Cuenta y rol de la persona, siempre desde la base (nunca desde el formulario). */
+async function miCuenta() {
+  const supabase = createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return null
+  const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre)').limit(1)
+  const cuenta = (data?.[0]?.cuentas ?? null) as { id: string; nombre: string } | null
+  const rol = data?.[0]?.rol as string | undefined
+  if (!cuenta || (rol !== 'dueno' && rol !== 'editor')) return null
+  return { supabase, cuenta }
+}
+
+const recortar = (v: FormDataEntryValue | null, max: number) => String(v ?? '').trim().slice(0, max)
+
+export async function guardarPerfil(formData: FormData) {
+  const lang = idioma(formData)
+  const mia = await miCuenta()
+  if (!mia) return volver(lang, 'error')
+  const { error } = await mia.supabase.rpc('guardar_perfil', {
+    p_cuenta: mia.cuenta.id,
+    p_descripcion: recortar(formData.get('descripcion'), 1000),
+    p_publico: recortar(formData.get('publico'), 500),
+    p_tono: recortar(formData.get('tono'), 300),
+    p_evitar: recortar(formData.get('evitar'), 500),
+  })
+  revalidatePath('/[lang]/panel', 'page')
+  return volver(lang, error ? 'error' : 'perfil-ok')
+}
+
+export async function generarContenido(formData: FormData) {
+  const lang = idioma(formData)
+  if (!agenteContenidoActivo()) return volver(lang, 'off')
+  const mia = await miCuenta()
+  if (!mia) return volver(lang, 'error')
+
+  const { data: perfil } = await mia.supabase
+    .from('perfiles')
+    .select('descripcion, publico, tono, evitar')
+    .eq('cuenta_id', mia.cuenta.id)
+    .maybeSingle()
+  if (!perfil || perfil.descripcion.trim().length < 10) return volver(lang, 'perfil')
+
+  // El cupo se reserva antes de gastar en el modelo.
+  const { data: hayCupo, error: eCupo } = await mia.supabase.rpc('reservar_generacion', {
+    p_cuenta: mia.cuenta.id,
+    p_agente: 'contenido',
+  })
+  if (eCupo) return volver(lang, 'error')
+  if (!hayCupo) return volver(lang, 'limite')
+
+  let resultado = 'ok'
+  try {
+    const ideas = await generarIdeasDeContenido(perfil, mia.cuenta.nombre, lang)
+    for (const i of ideas) {
+      const { error } = await mia.supabase.rpc('proponer_aprobacion', {
+        p_cuenta: mia.cuenta.id,
+        p_canal: i.canal,
+        p_titulo: i.titulo,
+        p_contenido: i.contenido,
+      })
+      if (error) throw error
+    }
+  } catch {
+    resultado = 'error'
+  }
+  revalidatePath('/[lang]/panel', 'page')
+  return volver(lang, resultado === 'ok' ? 'contenido-ok' : 'error')
 }

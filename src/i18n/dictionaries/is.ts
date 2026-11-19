@@ -309,6 +309,28 @@ export const is: Dictionary = {
   },
   panel: {
     title: 'Stjórnborð',
+    profile: {
+      title: 'Fyrirtækjaprófíll',
+      intro: 'Þetta þurfa umboðsmennirnir þínir að vita um þig. Því skýrara, því betri textar.',
+      description: 'Hvað gerir fyrirtækið þitt eða vörumerkið?',
+      audience: 'Við hverja ertu að tala?',
+      tone: 'Tónn (t.d. aðgengilegur, faglegur)',
+      avoid: 'Hvað má EKKI segja eða lofa',
+      save: 'Vista prófíl',
+    },
+    agent: {
+      title: 'Efnisumboðsmaður',
+      text: 'Býr til 5 hugmyndir að færslum út frá prófílnum þínum. Þær birtast undir „Til samþykktar“ og ekkert fer út án samþykkis þíns.',
+      generate: 'Búa til efnishugmyndir',
+    },
+    msg: {
+      profileSaved: 'Prófíll vistaður.',
+      contentDone: 'Tilbúið: 5 nýjar hugmyndir bíða samþykkis þíns.',
+      error: 'Ekki tókst að ljúka aðgerðinni. Reyndu aftur eftir nokkrar mínútur.',
+      off: 'Umboðsmaðurinn er ekki virkur í þessu umhverfi enn.',
+      limit: 'Þú hefur náð hámarki dagsins. Reyndu aftur á morgun.',
+      needProfile: 'Fylltu fyrst út fyrirtækjaprófílinn (að minnsta kosti hvað fyrirtækið gerir).',
+    },
     signOut: 'Skrá út',
     welcome: 'Velkomin(n) til Orvia',
     welcomeText: 'Byrjum á nafni fyrirtækisins eða vörumerkisins. Síðan tengjum við miðlana þína.',

@@ -309,6 +309,28 @@ export const da: Dictionary = {
   },
   panel: {
     title: 'Panel',
+    profile: {
+      title: 'Virksomhedsprofil',
+      intro: 'Det her skal dine agenter vide om dig. Jo tydeligere, desto bedre tekster.',
+      description: 'Hvad gør din virksomhed eller dit brand?',
+      audience: 'Hvem taler du til?',
+      tone: 'Tone (f.eks. personlig, professionel)',
+      avoid: 'Hvad der IKKE må siges eller loves',
+      save: 'Gem profil',
+    },
+    agent: {
+      title: 'Indholdsagent',
+      text: 'Laver 5 opslagsideer ud fra din profil. De vises under »Til godkendelse«, og intet går ud uden din godkendelse.',
+      generate: 'Lav indholdsideer',
+    },
+    msg: {
+      profileSaved: 'Profilen er gemt.',
+      contentDone: 'Færdig: 5 nye ideer venter på din godkendelse.',
+      error: 'Vi kunne ikke gennemføre handlingen. Prøv igen om nogle minutter.',
+      off: 'Agenten er ikke aktiveret i dette miljø endnu.',
+      limit: 'Du har nået dagens grænse. Prøv igen i morgen.',
+      needProfile: 'Udfyld først virksomhedsprofilen (mindst hvad din virksomhed gør).',
+    },
     signOut: 'Log ud',
     welcome: 'Velkommen til Orvia',
     welcomeText: 'Vi starter med navnet på din virksomhed eller dit brand. Derefter forbinder vi dine kanaler.',

@@ -309,6 +309,28 @@ export const pt: Dictionary = {
   },
   panel: {
     title: 'Painel',
+    profile: {
+      title: 'Perfil do negócio',
+      intro: 'É isto que seus agentes precisam saber sobre você. Quanto mais claro, melhores os textos.',
+      description: 'O que seu negócio ou marca faz?',
+      audience: 'Com quem você fala?',
+      tone: 'Tom de voz (ex.: próximo, profissional)',
+      avoid: 'O que NÃO deve dizer nem prometer',
+      save: 'Salvar perfil',
+    },
+    agent: {
+      title: 'Agente de Conteúdo',
+      text: 'Prepara 5 ideias de publicações com o seu perfil. Elas aparecem em «Para aprovar» e nada sai sem a sua aprovação.',
+      generate: 'Gerar ideias de conteúdo',
+    },
+    msg: {
+      profileSaved: 'Perfil salvo.',
+      contentDone: 'Pronto: há 5 ideias novas esperando sua aprovação.',
+      error: 'Não conseguimos concluir a ação. Tente de novo em alguns minutos.',
+      off: 'O agente ainda não está ativado neste ambiente.',
+      limit: 'Você atingiu o limite de hoje. Tente de novo amanhã.',
+      needProfile: 'Preencha primeiro o perfil do negócio (pelo menos o que seu negócio faz).',
+    },
     signOut: 'Sair',
     welcome: 'Bem-vindo à Orvia',
     welcomeText: 'Vamos começar pelo nome do seu negócio ou marca. Depois conectamos os seus canais.',

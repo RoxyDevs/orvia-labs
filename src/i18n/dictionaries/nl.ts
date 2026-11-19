@@ -309,6 +309,28 @@ export const nl: Dictionary = {
   },
   panel: {
     title: 'Dashboard',
+    profile: {
+      title: 'Bedrijfsprofiel',
+      intro: 'Dit moeten je agenten over je weten. Hoe duidelijker, hoe beter de teksten.',
+      description: 'Wat doet je bedrijf of merk?',
+      audience: 'Tot wie richt je je?',
+      tone: 'Toon (bijv. persoonlijk, professioneel)',
+      avoid: 'Wat NIET gezegd of beloofd mag worden',
+      save: 'Profiel opslaan',
+    },
+    agent: {
+      title: 'Contentagent',
+      text: 'Maakt 5 berichtideeën op basis van je profiel. Ze verschijnen onder “Ter goedkeuring” en niets gaat de deur uit zonder jouw akkoord.',
+      generate: 'Contentideeën genereren',
+    },
+    msg: {
+      profileSaved: 'Profiel opgeslagen.',
+      contentDone: 'Klaar: 5 nieuwe ideeën wachten op je goedkeuring.',
+      error: 'We konden de actie niet voltooien. Probeer het over een paar minuten opnieuw.',
+      off: 'De agent is in deze omgeving nog niet geactiveerd.',
+      limit: 'Je hebt de limiet van vandaag bereikt. Probeer het morgen opnieuw.',
+      needProfile: 'Vul eerst het bedrijfsprofiel in (minstens wat je bedrijf doet).',
+    },
     signOut: 'Uitloggen',
     welcome: 'Welkom bij Orvia',
     welcomeText: 'We beginnen met de naam van je bedrijf of merk. Daarna koppelen we je kanalen.',

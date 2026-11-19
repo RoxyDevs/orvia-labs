@@ -311,6 +311,28 @@ export const es = {
   },
   panel: {
     title: 'Panel',
+    profile: {
+      title: 'Perfil del negocio',
+      intro: 'Esto es lo que tus agentes necesitan saber de vos. Cuanto más claro, mejores textos.',
+      description: '¿Qué hace tu negocio o marca?',
+      audience: '¿A quién le hablás?',
+      tone: 'Tono de voz (ej.: cercano, profesional)',
+      avoid: 'Qué NO debe decir ni prometer',
+      save: 'Guardar perfil',
+    },
+    agent: {
+      title: 'Agente de Contenido',
+      text: 'Prepara 5 ideas de publicaciones con tu perfil. Aparecen en «Para aprobar» y nada sale sin tu visto bueno.',
+      generate: 'Generar ideas de contenido',
+    },
+    msg: {
+      profileSaved: 'Perfil guardado.',
+      contentDone: 'Listo: hay 5 ideas nuevas esperando tu aprobación.',
+      error: 'No pudimos completar la acción. Probá de nuevo en unos minutos.',
+      off: 'El agente todavía no está activado en este entorno.',
+      limit: 'Llegaste al límite de hoy. Probá de nuevo mañana.',
+      needProfile: 'Completá primero el perfil del negocio (al menos qué hace tu negocio).',
+    },
     signOut: 'Cerrar sesión',
     welcome: 'Bienvenido a Orvia',
     welcomeText: 'Empecemos por el nombre de tu negocio o marca. Después conectamos tus canales.',

@@ -309,6 +309,28 @@ export const sv: Dictionary = {
   },
   panel: {
     title: 'Panel',
+    profile: {
+      title: 'Företagsprofil',
+      intro: 'Det här behöver dina agenter veta om dig. Ju tydligare, desto bättre texter.',
+      description: 'Vad gör ditt företag eller varumärke?',
+      audience: 'Vem pratar du med?',
+      tone: 'Tonläge (t.ex. personligt, professionellt)',
+      avoid: 'Vad som INTE får sägas eller lovas',
+      save: 'Spara profil',
+    },
+    agent: {
+      title: 'Innehållsagent',
+      text: 'Tar fram 5 inläggsidéer utifrån din profil. De visas under ”Att godkänna” och inget går ut utan ditt godkännande.',
+      generate: 'Skapa innehållsidéer',
+    },
+    msg: {
+      profileSaved: 'Profilen sparades.',
+      contentDone: 'Klart: 5 nya idéer väntar på ditt godkännande.',
+      error: 'Vi kunde inte slutföra åtgärden. Försök igen om några minuter.',
+      off: 'Agenten är inte aktiverad i den här miljön ännu.',
+      limit: 'Du har nått dagens gräns. Försök igen i morgon.',
+      needProfile: 'Fyll först i företagsprofilen (minst vad ditt företag gör).',
+    },
     signOut: 'Logga ut',
     welcome: 'Välkommen till Orvia',
     welcomeText: 'Vi börjar med namnet på ditt företag eller varumärke. Sedan kopplar vi dina kanaler.',

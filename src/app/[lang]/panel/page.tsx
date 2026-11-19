@@ -6,15 +6,32 @@ import { createClient } from '@/lib/supabase/server'
 import { authConfigurada } from '@/lib/supabase/config'
 import { isLocale, localeInfo, localizedPath } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
-import { crearCuenta, decidir } from './acciones'
+import { crearCuenta, decidir, generarContenido, guardarPerfil } from './acciones'
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).panel.title }
 }
 export const dynamic = 'force-dynamic'
+// La generación del agente puede tardar: damos hasta 60 s (el máximo del plan Hobby).
+export const maxDuration = 60
 
-export default async function PanelPage({ params }: { params: { lang: string } }) {
+const MENSAJES = {
+  'perfil-ok': 'profileSaved',
+  'contenido-ok': 'contentDone',
+  error: 'error',
+  off: 'off',
+  limite: 'limit',
+  perfil: 'needProfile',
+} as const
+
+export default async function PanelPage({
+  params,
+  searchParams,
+}: {
+  params: { lang: string }
+  searchParams: { msg?: string }
+}) {
   if (!isLocale(params.lang)) notFound()
   const lang = params.lang
   const t = getDictionary(lang).panel
@@ -29,6 +46,10 @@ export default async function PanelPage({ params }: { params: { lang: string } }
   const cuenta = (miembros?.[0]?.cuentas ?? null) as { id: string; nombre: string; plan: string } | null
   const rol = miembros?.[0]?.rol as string | undefined
 
+  const { data: perfil } = cuenta
+    ? await supabase.from('perfiles').select('descripcion, publico, tono, evitar').eq('cuenta_id', cuenta.id).maybeSingle()
+    : { data: null }
+  const claveMsg = searchParams.msg && searchParams.msg in MENSAJES ? MENSAJES[searchParams.msg as keyof typeof MENSAJES] : null
   const [{ data: pendientes }, { data: actividad }] = cuenta
     ? await Promise.all([
         supabase.from('aprobaciones').select('id, canal, titulo, contenido, creada_en')
@@ -66,7 +87,26 @@ export default async function PanelPage({ params }: { params: { lang: string } }
             <h1 className="mt-1 text-3xl font-semibold tracking-tight">{cuenta.nombre}</h1>
           </section>
 
-          <section className="card mt-8 p-6" aria-labelledby="t-aprob">
+          {claveMsg && (
+            <p role="status" className="mt-6 rounded-xl border border-line bg-panel/70 p-4 text-sm">
+              {t.msg[claveMsg]}
+            </p>
+          )}
+
+          {puedeDecidir && (
+            <section className="card mt-8 p-6" aria-labelledby="t-agente">
+              <h2 id="t-agente" className="text-lg font-semibold">{t.agent.title}</h2>
+              <p className="mt-1 text-sm text-mute">{t.agent.text}</p>
+              <form action={generarContenido} className="mt-4">
+                <input type="hidden" name="lang" value={lang} />
+                <button className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-night hover:opacity-90">
+                  {t.agent.generate}
+                </button>
+              </form>
+            </section>
+          )}
+
+          <section className="card mt-6 p-6" aria-labelledby="t-aprob">
             <h2 id="t-aprob" className="text-lg font-semibold">{t.toApprove}</h2>
             <p className="mt-1 text-sm text-mute">{t.toApproveText}</p>
             {pendientes && pendientes.length > 0 ? (
@@ -93,6 +133,39 @@ export default async function PanelPage({ params }: { params: { lang: string } }
               </p>
             )}
           </section>
+
+          {puedeDecidir && (
+            <section className="card mt-6 p-6" aria-labelledby="t-perfil">
+              <h2 id="t-perfil" className="text-lg font-semibold">{t.profile.title}</h2>
+              <p className="mt-1 text-sm text-mute">{t.profile.intro}</p>
+              <form action={guardarPerfil} className="mt-5 space-y-4">
+                <input type="hidden" name="lang" value={lang} />
+                {(
+                  [
+                    ['descripcion', t.profile.description, 1000, perfil?.descripcion],
+                    ['publico', t.profile.audience, 500, perfil?.publico],
+                    ['tono', t.profile.tone, 300, perfil?.tono],
+                    ['evitar', t.profile.avoid, 500, perfil?.evitar],
+                  ] as const
+                ).map(([name, label, max, value]) => (
+                  <div key={name}>
+                    <label htmlFor={`p-${name}`} className="mb-1.5 block text-sm text-mute">{label}</label>
+                    <textarea
+                      id={`p-${name}`}
+                      name={name}
+                      rows={name === 'descripcion' ? 3 : 2}
+                      maxLength={max}
+                      defaultValue={value ?? ''}
+                      className="w-full rounded-xl border border-line bg-night/60 px-4 py-3 text-sm outline-none focus:border-aurora-teal"
+                    />
+                  </div>
+                ))}
+                <button className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold hover:bg-raised">
+                  {t.profile.save}
+                </button>
+              </form>
+            </section>
+          )}
 
           <section className="card mt-6 p-6" aria-labelledby="t-act">
             <h2 id="t-act" className="text-lg font-semibold">{t.activity}</h2>
