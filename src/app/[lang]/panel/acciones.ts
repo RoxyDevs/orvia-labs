@@ -11,7 +11,7 @@ export async function crearCuenta(formData: FormData) {
   const nombre = String(formData.get('nombre') ?? '').trim()
   if (nombre.length < 2 || nombre.length > 120) return
   await createClient().rpc('crear_cuenta', { p_nombre: nombre })
-  revalidatePath('/[lang]/panel', 'page')
+  revalidatePath('/[lang]/panel', 'layout')
 }
 
 const estados = ['aprobada', 'cambios', 'rechazada'] as const
@@ -22,7 +22,7 @@ export async function decidir(formData: FormData) {
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
   if (!uuid.test(id) || !(estados as readonly string[]).includes(estado)) return
   await createClient().rpc('decidir_aprobacion', { p_id: id, p_estado: estado })
-  revalidatePath('/[lang]/panel', 'page')
+  revalidatePath('/[lang]/panel', 'layout')
 }
 
 // ---------- Perfil del negocio y agente de Contenido ----------
@@ -34,7 +34,7 @@ function idioma(formData: FormData) {
 }
 
 const volver = (lang: ReturnType<typeof idioma>, msg: string) =>
-  redirect(`${localizedPath(lang, '/panel')}?msg=${msg}`)
+  redirect(`${localizedPath(lang, '/panel/equipo')}?msg=${msg}`)
 
 /** Cuenta y rol de la persona, siempre desde la base (nunca desde el formulario). */
 async function miCuenta() {
@@ -63,7 +63,7 @@ export async function guardarPerfil(formData: FormData) {
     p_tono: recortar(formData.get('tono'), 300),
     p_evitar: recortar(formData.get('evitar'), 500),
   })
-  revalidatePath('/[lang]/panel', 'page')
+  revalidatePath('/[lang]/panel', 'layout')
   return volver(lang, error ? 'error' : 'perfil-ok')
 }
 
@@ -103,7 +103,7 @@ export async function generarContenido(formData: FormData) {
   } catch {
     resultado = 'error'
   }
-  revalidatePath('/[lang]/panel', 'page')
+  revalidatePath('/[lang]/panel', 'layout')
   return volver(lang, resultado === 'ok' ? 'contenido-ok' : 'error')
 }
 
@@ -113,5 +113,5 @@ export async function reabrir(formData: FormData) {
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
   if (!uuid.test(id)) return
   await createClient().rpc('reabrir_aprobacion', { p_id: id })
-  revalidatePath('/[lang]/panel', 'page')
+  revalidatePath('/[lang]/panel', 'layout')
 }

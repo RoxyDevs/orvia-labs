@@ -348,6 +348,11 @@ export const de: Dictionary = {
         { title: 'Prüfen und entscheiden', text: 'Alles, was Ihr Team vorbereitet, wartet auf Ihre Freigabe. Freigeben, Änderungen anfragen oder ablehnen.' },
       ],
     },
+    shell: { home: 'Start', approvals: 'Freigaben', team: 'Team', history: 'Verlauf', menu: 'Dashboard-Menü' },
+    kpi: { pending: 'Zur Freigabe', decidedWeek: 'Diese Woche entschieden', ideas: 'Vorgeschlagene Ideen', quota: 'Heutiges Kontingent' },
+    chart: { title: 'Aktivität der letzten 7 Tage', total: '{n} Ereignisse', none: 'Noch keine Karten', statesTitle: 'Status Ihrer Karten' },
+    team: { title: 'Ihr Team', active: 'Aktiv', soon: 'Demnächst' },
+    seeAll: 'Alle ansehen ({n})',
     msg: {
       profileSaved: 'Profil gespeichert.',
       contentDone: 'Fertig: 5 neue Ideen warten auf Ihre Freigabe.',

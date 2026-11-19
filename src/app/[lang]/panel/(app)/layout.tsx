@@ -1,0 +1,91 @@
+import Link from 'next/link'
+import { LogOut } from 'lucide-react'
+import Logo from '@/components/Logo'
+import PanelNav from '@/components/panel/PanelNav'
+import { cargarContexto } from '@/lib/panel/contexto'
+import { localizedPath } from '@/i18n/config'
+import { crearCuenta } from '../acciones'
+
+/** Marco del panel: menú lateral en pantallas grandes, barra inferior en el celular. */
+export default async function PanelShell({
+  children,
+  params,
+}: {
+  children: React.ReactNode
+  params: { lang: string }
+}) {
+  const { lang, t, supabase, cuenta } = await cargarContexto(params.lang)
+
+  const salir = (
+    <form action="/auth/salir" method="post">
+      <button className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-mute transition-colors hover:bg-raised hover:text-ink">
+        <LogOut size={15} aria-hidden="true" /> {t.signOut}
+      </button>
+    </form>
+  )
+
+  // Persona recién registrada: primero el nombre de su negocio, sin menú.
+  if (!cuenta) {
+    return (
+      <main className="mx-auto max-w-xl px-4 py-10 sm:px-6">
+        <header className="flex items-center justify-between">
+          <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
+          {salir}
+        </header>
+        <section className="card mt-10 p-8">
+          <h1 className="text-2xl font-semibold tracking-tight">{t.welcome}</h1>
+          <p className="mt-2 text-sm text-mute">{t.welcomeText}</p>
+          <form action={crearCuenta} className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <input
+              name="nombre" required minLength={2} maxLength={120}
+              aria-label={t.businessName} placeholder={t.businessPlaceholder}
+              className="flex-1 rounded-xl border border-line bg-night/60 px-4 py-3 text-sm outline-none focus:border-aurora-teal"
+            />
+            <button className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-night hover:opacity-90">{t.createSpace}</button>
+          </form>
+        </section>
+      </main>
+    )
+  }
+
+  const { count: pendientes } = await supabase
+    .from('aprobaciones')
+    .select('id', { count: 'exact', head: true })
+    .eq('cuenta_id', cuenta.id)
+    .eq('estado', 'pendiente')
+
+  const hrefs: [string, string, string, string] = [
+    localizedPath(lang, '/panel'),
+    localizedPath(lang, '/panel/aprobaciones'),
+    localizedPath(lang, '/panel/equipo'),
+    localizedPath(lang, '/panel/historial'),
+  ]
+  const labels = { home: t.shell.home, approvals: t.shell.approvals, team: t.shell.team, history: t.shell.history }
+
+  return (
+    <div className="mx-auto flex max-w-6xl gap-10 px-4 pb-28 pt-6 sm:px-6 lg:pb-10">
+      <aside className="hidden w-56 shrink-0 lg:block">
+        <div className="sticky top-6 flex h-[calc(100vh-3rem)] flex-col">
+          <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
+          <p className="mt-8 truncate px-3 text-xs text-mute" title={cuenta.nombre}>{cuenta.nombre}</p>
+          <div className="mt-2">
+            <PanelNav variant="side" hrefs={hrefs} labels={labels} pending={pendientes ?? 0} ariaLabel={t.shell.menu} />
+          </div>
+          <div className="mt-auto">{salir}</div>
+        </div>
+      </aside>
+
+      <div className="min-w-0 flex-1">
+        <header className="mb-6 flex items-center justify-between lg:hidden">
+          <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
+          {salir}
+        </header>
+        {children}
+      </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-night/90 backdrop-blur lg:hidden">
+        <PanelNav variant="bar" hrefs={hrefs} labels={labels} pending={pendientes ?? 0} ariaLabel={t.shell.menu} />
+      </div>
+    </div>
+  )
+}

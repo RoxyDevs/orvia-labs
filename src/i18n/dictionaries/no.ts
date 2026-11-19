@@ -348,6 +348,11 @@ export const no: Dictionary = {
         { title: 'Gjennomgå og bestem', text: 'Alt teamet ditt forbereder venter på godkjenningen din. Godkjenn, be om endringer eller avvis.' },
       ],
     },
+    shell: { home: 'Hjem', approvals: 'Godkjenninger', team: 'Team', history: 'Historikk', menu: 'Panelmeny' },
+    kpi: { pending: 'Til godkjenning', decidedWeek: 'Avgjort denne uken', ideas: 'Foreslåtte ideer', quota: 'Dagens kvote' },
+    chart: { title: 'Aktivitet siste 7 dager', total: '{n} hendelser', none: 'Ingen kort ennå', statesTitle: 'Status for kortene dine' },
+    team: { title: 'Teamet ditt', active: 'Aktiv', soon: 'Kommer snart' },
+    seeAll: 'Se alle ({n})',
     msg: {
       profileSaved: 'Profilen er lagret.',
       contentDone: 'Ferdig: 5 nye ideer venter på godkjenningen din.',
