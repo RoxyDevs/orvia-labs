@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Check, ChevronDown } from 'lucide-react'
+import { accesoDe } from '@/lib/acceso'
 import { cargarContexto } from '@/lib/panel/contexto'
 import { FilaPendiente } from '@/components/panel/FilaAprobacion'
 import { BarraEstados, GraficoActividad, textoTotal, type Dia } from '@/components/panel/Graficos'
@@ -64,7 +65,14 @@ export default async function InicioPage({ params }: { params: { lang: string } 
   const hechos = pasos.filter(Boolean).length
   const enlaces = [localizedPath(lang, '/panel/equipo#t-perfil'), localizedPath(lang, '/panel/equipo#t-agente'), localizedPath(lang, '/panel/aprobaciones')]
 
-  const planTexto = cuenta.plan === 'prueba' ? t.planTrial : cuenta.plan === 'creadora' ? t.planCreator : cuenta.plan
+  const acceso = await accesoDe(supabase, cuenta)
+  const diasPrueba = acceso.hasta ? Math.max(1, Math.ceil((new Date(acceso.hasta).getTime() - Date.now()) / 86_400_000)) : 0
+  const pp = t.planPage
+  const planTexto =
+    acceso.tipo === 'cortesia' ? t.planCreator
+    : acceso.tipo === 'suscripcion' ? pp.active
+    : acceso.tipo === 'prueba' ? (diasPrueba <= 1 ? pp.trialLast : fmt(pp.trial, { n: diasPrueba }))
+    : pp.expired
 
   const kpis = [
     { etiqueta: t.kpi.pending, valor: por.pendiente },
@@ -75,7 +83,9 @@ export default async function InicioPage({ params }: { params: { lang: string } 
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-sm text-mute">{t.plan}: {planTexto}</p>
+        <Link href={localizedPath(lang, '/panel/plan')} className={acceso.ok ? 'text-sm text-mute underline-offset-4 hover:text-ink hover:underline' : 'text-sm font-medium text-ink underline underline-offset-4'}>
+          {t.plan}: {planTexto}
+        </Link>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">{cuenta.nombre}</h1>
       </header>
 

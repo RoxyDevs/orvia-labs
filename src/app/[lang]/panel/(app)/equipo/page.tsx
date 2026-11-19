@@ -15,6 +15,7 @@ const MENSAJES = {
   'contenido-ok': 'contentDone',
   error: 'error',
   off: 'off',
+  bloqueado: 'locked',
   limite: 'limit',
   perfil: 'needProfile',
   'recepcion-ok': 'receptionDone',

@@ -7,6 +7,11 @@ import { defaultLocale, isLocale, localizedPath } from '@/i18n/config'
 import { agenteContenidoActivo, generarIdeasDeContenido } from '@/lib/agentes/contenido'
 import { agenteRecepcionActivo, responderConsulta } from '@/lib/agentes/recepcion'
 import { getDictionary } from '@/i18n'
+import { accesoDe } from '@/lib/acceso'
+import { cancelarEnMP, cobroActivo, crearSuscripcion, pesosDesdeUsd } from '@/lib/pagos/mercadopago'
+import { plans, type PlanId } from '@/config/services'
+import { brand } from '@/config/brand'
+import { showsMercadoPago } from '@/i18n/config'
 
 /** Toda la autorización vive en la base (RLS + funciones): acá solo se valida la forma de los datos. */
 export async function crearCuenta(formData: FormData) {
@@ -45,8 +50,8 @@ async function miCuenta() {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user) return null
-  const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre)').limit(1)
-  const cuenta = (data?.[0]?.cuentas ?? null) as { id: string; nombre: string } | null
+  const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').limit(1)
+  const cuenta = (data?.[0]?.cuentas ?? null) as { id: string; nombre: string; plan: string } | null
   const rol = data?.[0]?.rol as string | undefined
   if (!cuenta || (rol !== 'dueno' && rol !== 'editor')) return null
   return { supabase, cuenta }
@@ -74,6 +79,7 @@ export async function generarContenido(formData: FormData) {
   if (!agenteContenidoActivo()) return volver(lang, 'off')
   const mia = await miCuenta()
   if (!mia) return volver(lang, 'error')
+  if (!(await accesoDe(mia.supabase, mia.cuenta)).ok) return volver(lang, 'bloqueado')
 
   const { data: perfil } = await mia.supabase
     .from('perfiles')
@@ -157,6 +163,7 @@ export async function probarRecepcion(formData: FormData) {
   if (!agenteRecepcionActivo()) return volver(lang, 'off')
   const mia = await miCuenta()
   if (!mia) return volver(lang, 'error')
+  if (!(await accesoDe(mia.supabase, mia.cuenta)).ok) return volver(lang, 'bloqueado')
   const consulta = recortar(formData.get('consulta'), 500)
   if (consulta.length < 3) return volver(lang, 'error')
   const r = getDictionary(lang).panel.reception
@@ -209,4 +216,71 @@ export async function probarRecepcion(formData: FormData) {
   }
   revalidatePath('/[lang]/panel', 'layout')
   return volver(lang, resultado)
+}
+
+// ---------- Plan y cobro ----------
+
+const volverPlan = (lang: ReturnType<typeof idioma>, msg: string) =>
+  redirect(`${localizedPath(lang, '/panel/plan')}?msg=${msg}`)
+
+/** Cuenta y correo de la persona dueña (solo ella maneja el cobro). */
+async function miCuentaDueno() {
+  const supabase = createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user?.email) return null
+  const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').limit(1)
+  const cuenta = (data?.[0]?.cuentas ?? null) as { id: string; nombre: string; plan: string } | null
+  if (!cuenta || data?.[0]?.rol !== 'dueno') return null
+  return { supabase, cuenta, email: user.email }
+}
+
+/** Crea la suscripción en Mercado Pago. El monto se calcula acá, nunca viene del formulario. */
+export async function iniciarSuscripcion(formData: FormData) {
+  const lang = idioma(formData)
+  if (!cobroActivo() || !showsMercadoPago(lang)) return volverPlan(lang, 'error')
+  const planId = String(formData.get('plan') ?? '')
+  const plan = plans.find((p) => p.id === planId)
+  const mia = await miCuentaDueno()
+  const monto = plan ? pesosDesdeUsd(plan.monthlyUsd) : null
+  if (!plan || !mia || !monto) return volverPlan(lang, 'error')
+
+  const titulo = `${brand.product} · ${getDictionary(lang).services.plans[plan.id as PlanId].name}`
+  let destino: string | null = null
+  try {
+    const mp = await crearSuscripcion({
+      cuentaId: mia.cuenta.id,
+      planId: plan.id,
+      titulo,
+      montoPesos: monto,
+      email: mia.email,
+      backUrl: `${brand.siteUrl}${localizedPath(lang, '/panel/plan')}?msg=vuelta`,
+    })
+    const { error } = await mia.supabase.rpc('iniciar_suscripcion', {
+      p_cuenta: mia.cuenta.id, p_plan: plan.id, p_ciclo: 'mensual', p_ref: mp.id,
+    })
+    if (error) throw error
+    destino = mp.url
+  } catch {
+    return volverPlan(lang, 'error')
+  }
+  revalidatePath('/[lang]/panel', 'layout')
+  redirect(destino)
+}
+
+export async function cancelarSuscripcion(formData: FormData) {
+  const lang = idioma(formData)
+  const mia = await miCuentaDueno()
+  if (!mia) return volverPlan(lang, 'error')
+  const { data: s } = await mia.supabase.from('suscripciones').select('referencia').eq('cuenta_id', mia.cuenta.id).maybeSingle()
+  try {
+    if (s?.referencia && cobroActivo()) await cancelarEnMP(s.referencia)
+    const { error } = await mia.supabase.rpc('cancelar_suscripcion', { p_cuenta: mia.cuenta.id })
+    if (error) throw error
+  } catch {
+    return volverPlan(lang, 'error')
+  }
+  revalidatePath('/[lang]/panel', 'layout')
+  return volverPlan(lang, 'cancelada')
 }

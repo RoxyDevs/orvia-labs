@@ -44,3 +44,19 @@ Solo cuando la cuenta esté verificada y confirmes que ofrece suscripciones en A
 
 Mientras los cobros entren por cuentas personales, anotá cada uno en una planilla (fecha, cliente,
 servicio, monto, medio de pago, comprobante) y pasásela a tu contador.
+
+## Cobro automático dentro del panel (suscripción mensual)
+
+Cómo funciona:
+1. Toda cuenta nueva tiene **3 días de prueba gratis desde que se crea, sin tarjeta** (`cuentas.prueba_hasta`).
+2. Vencida la prueba, los agentes quedan bloqueados (aprobaciones e historial se pueden seguir viendo) hasta que la persona dueña se suscriba desde **Panel > Plan**. Las cuentas con plan `creadora` no vencen.
+3. "Suscribirme" crea una suscripción en Mercado Pago (`/preapproval`) y lleva a la persona a cargar su tarjeta. El monto en pesos se calcula en el servidor: `USD del plan x USD_ARS`, redondeado a 100.
+4. Mercado Pago avisa a `/api/pagos/mercadopago`. El aviso **se valida con la firma** y, sin confiar en su contenido, se vuelve a consultar el estado a Mercado Pago antes de guardarlo (activa, pausada, cancelada).
+
+Para activarlo hace falta, en Vercel (todas como Secret): `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, y `USD_ARS` (puede ser variable normal). En Mercado Pago, configurar el webhook con la URL `https://<tu-dominio>/api/pagos/mercadopago` y el evento de suscripciones. Correr `supabase/migrations/0006_suscripciones.sql`. Sin esas variables el panel muestra "cobro automático en habilitación" con un botón de WhatsApp.
+
+Límites a tener presentes:
+- La prueba es propia del panel (no del plan de Mercado Pago), así que se cobra desde que la persona se suscribe.
+- El monto en pesos queda fijo por suscripción: con inflación o cambio de cotización conviene recalcular y avisar. No está confirmado que Mercado Pago permita cobrar en USD en Argentina.
+- Mercado Pago se ofrece solo en español y portugués; en otros idiomas se pide escribir por WhatsApp. PayPal sigue pendiente de verificación.
+- Probar primero con credenciales de prueba de Mercado Pago antes de cobrar a clientes reales.
