@@ -5,6 +5,11 @@ export interface Perfil {
   publico: string
   tono: string
   evitar: string
+  tipo?: string
+  nicho?: string
+  plataformas?: string[]
+  objetivo?: string
+  cara?: string
 }
 
 export interface Propuesta {
@@ -47,6 +52,11 @@ Qué hace: ${perfil.descripcion}
 Público: ${perfil.publico || '(no indicado)'}
 Tono: ${perfil.tono || '(no indicado)'}
 No debe decir ni prometer: ${perfil.evitar || '(no indicado)'}
+Tipo de cuenta: ${perfil.tipo || 'negocio'}
+Nicho o tema: ${perfil.nicho || '(no indicado)'}
+Plataformas donde publica: ${perfil.plataformas?.length ? perfil.plataformas.join(', ') : '(no indicado)'}
+Objetivo principal: ${perfil.objetivo || '(no indicado)'}
+Muestra su cara en los videos: ${perfil.cara || '(no indicado)'}
 </perfil>`
 
   const res = await fetch('https://api.anthropic.com/v1/messages', {

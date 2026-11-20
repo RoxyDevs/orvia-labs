@@ -70,6 +70,13 @@ async function miCuenta() {
 
 const recortar = (v: FormDataEntryValue | null, max: number) => String(v ?? '').trim().slice(0, max)
 
+const TIPOS = ['negocio', 'influencer', 'ugc'] as const
+const PLATAFORMAS = ['instagram', 'tiktok', 'youtube', 'linkedin', 'facebook', 'x', 'otra'] as const
+const OBJETIVOS = ['', 'crecer', 'vender', 'marcas', 'comunidad'] as const
+const CARAS = ['', 'si', 'no', 'a_veces'] as const
+const unoDe = <T extends string>(valor: FormDataEntryValue | null, lista: readonly T[], porDefecto: T): T =>
+  (lista as readonly string[]).includes(String(valor)) ? (String(valor) as T) : porDefecto
+
 export async function guardarPerfil(formData: FormData) {
   const lang = idioma(formData)
   const mia = await miCuenta()
@@ -80,6 +87,11 @@ export async function guardarPerfil(formData: FormData) {
     p_publico: recortar(formData.get('publico'), 500),
     p_tono: recortar(formData.get('tono'), 300),
     p_evitar: recortar(formData.get('evitar'), 500),
+    p_tipo: unoDe(formData.get('tipo'), TIPOS, 'negocio'),
+    p_nicho: recortar(formData.get('nicho'), 120),
+    p_plataformas: PLATAFORMAS.filter((x) => formData.getAll('plataformas').includes(x)),
+    p_objetivo: unoDe(formData.get('objetivo'), OBJETIVOS, ''),
+    p_cara: unoDe(formData.get('cara'), CARAS, ''),
   })
   revalidatePath('/[lang]/panel', 'layout')
   return volver(lang, error ? 'error' : 'perfil-ok')
@@ -94,7 +106,7 @@ export async function generarContenido(formData: FormData) {
 
   const { data: perfil } = await mia.supabase
     .from('perfiles')
-    .select('descripcion, publico, tono, evitar')
+    .select('descripcion, publico, tono, evitar, tipo, nicho, plataformas, objetivo, cara')
     .eq('cuenta_id', mia.cuenta.id)
     .maybeSingle()
   if (!perfil || perfil.descripcion.trim().length < 10) return volver(lang, 'perfil')
