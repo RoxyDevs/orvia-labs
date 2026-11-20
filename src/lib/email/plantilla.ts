@@ -59,7 +59,7 @@ export function renderNovedad(n: Novedad, opts: { urlBaja: string; bannerUrl?: s
 ${bloques}
 <tr><td style="padding:32px"><div style="border-top:1px solid ${COLOR.linea};padding-top:20px;font-size:12px;line-height:1.6;color:${COLOR.suave}">
 <p style="margin:0 0 8px">Recibís este correo porque aceptaste recibir novedades de ${esc(brand.descriptor)} al crear tu cuenta. ${esc(brand.descriptor)}, ${esc(brand.location)}.</p>
-<p style="margin:0">Si no querés recibir más, <a href="${esc(opts.urlBaja)}" style="color:${COLOR.acento}">date de baja con un clic</a>. Se aplica en el momento.</p>
+<p style="margin:0">Si no querés recibir más, <a href="${esc(opts.urlBaja)}" style="color:${COLOR.acento}">podés darte de baja desde acá</a>. Se aplica en el momento.</p>
 </div></td></tr></table></td></tr></table></body></html>`
 
   const texto = [
@@ -75,3 +75,9 @@ ${bloques}
 
   return { asunto: n.asunto, html, texto }
 }
+
+/** Cabeceras que Gmail y Yahoo exigen para la baja de un clic (RFC 8058). `urlApi` es la dirección /api/novedades/baja con la firma. */
+export const cabecerasDeBaja = (urlApi: string) => ({
+  'List-Unsubscribe': `<${urlApi}>`,
+  'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+})

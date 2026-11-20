@@ -39,13 +39,19 @@ export default async function PanelShell({
         <section className="card mt-10 p-8">
           <h1 className="text-2xl font-semibold tracking-tight">{t.welcome}</h1>
           <p className="mt-2 text-sm text-mute">{t.welcomeText}</p>
-          <form action={crearCuenta} className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <input
-              name="nombre" required minLength={2} maxLength={120}
-              aria-label={t.businessName} placeholder={t.businessPlaceholder}
-              className="flex-1 rounded-xl border border-line bg-night/60 px-4 py-3 text-sm outline-none focus:border-aurora-teal"
-            />
-            <button className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-night hover:opacity-90">{t.createSpace}</button>
+          <form action={crearCuenta} className="mt-6 flex flex-col gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <input
+                name="nombre" required minLength={2} maxLength={120}
+                aria-label={t.businessName} placeholder={t.businessPlaceholder}
+                className="flex-1 rounded-xl border border-line bg-night/60 px-4 py-3 text-sm outline-none focus:border-aurora-teal"
+              />
+              <button className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-night hover:opacity-90">{t.createSpace}</button>
+            </div>
+            <label className="flex items-start gap-3 text-sm text-mute">
+              <input type="checkbox" name="novedades" className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--aurora-teal)]" />
+              <span>{t.news.consent}</span>
+            </label>
           </form>
         </section>
       </main>

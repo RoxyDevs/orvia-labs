@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { cargarContexto } from '@/lib/panel/contexto'
 import { accesoDe } from '@/lib/acceso'
 import { cobroActivo, pesosDesdeUsd } from '@/lib/pagos/mercadopago'
-import { iniciarSuscripcion, cancelarSuscripcion } from '../../acciones'
+import { iniciarSuscripcion, cancelarSuscripcion, guardarNovedades } from '../../acciones'
 import { plans, type PlanId } from '@/config/services'
 import { brand } from '@/config/brand'
 import { fmt, isLocale, localeInfo, showsMercadoPago } from '@/i18n/config'
@@ -10,7 +10,7 @@ import { getDictionary } from '@/i18n'
 
 export const dynamic = 'force-dynamic'
 
-const MENSAJES = { error: 'planError', cancelada: 'planCancelled', vuelta: 'planBack' } as const
+const MENSAJES = { error: 'planError', cancelada: 'planCancelled', vuelta: 'planBack', novedades: 'newsSaved' } as const
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
   if (!isLocale(params.lang)) return {}
@@ -35,6 +35,9 @@ export default async function PlanPage({
 
   const { data: sus } = await supabase
     .from('suscripciones').select('estado, plan_id, proximo_cobro').eq('cuenta_id', cuenta.id).maybeSingle()
+
+  const { data: pref } = await supabase.from('novedades_preferencias').select('acepta').maybeSingle()
+  const recibeNovedades = Boolean(pref?.acepta)
 
   const diasRestantes = acceso.hasta ? Math.max(1, Math.ceil((new Date(acceso.hasta).getTime() - Date.now()) / 86_400_000)) : 0
   const estado =
@@ -114,6 +117,19 @@ export default async function PlanPage({
           )}
         </section>
       )}
+
+      <section className="card p-6" aria-labelledby="novedades">
+        <h2 id="novedades" className="text-lg font-semibold">{t.news.title}</h2>
+        <p className="mt-1 text-sm text-mute">{t.news.desc}</p>
+        <p className="mt-3 text-sm font-medium">{recibeNovedades ? t.news.on : t.news.off}</p>
+        <form action={guardarNovedades} className="mt-4">
+          <input type="hidden" name="lang" value={lang} />
+          <input type="hidden" name="acepta" value={recibeNovedades ? 'no' : 'si'} />
+          <button className="rounded-full border border-line px-4 py-2 text-sm text-mute transition-colors hover:bg-raised hover:text-ink">
+            {recibeNovedades ? t.news.disable : t.news.enable}
+          </button>
+        </form>
+      </section>
     </div>
   )
 }

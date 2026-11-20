@@ -17,8 +17,19 @@ import { showsMercadoPago } from '@/i18n/config'
 export async function crearCuenta(formData: FormData) {
   const nombre = String(formData.get('nombre') ?? '').trim()
   if (nombre.length < 2 || nombre.length > 120) return
-  await createClient().rpc('crear_cuenta', { p_nombre: nombre })
+  const supabase = createClient()
+  await supabase.rpc('crear_cuenta', { p_nombre: nombre })
+  // El consentimiento es solo si tildó la casilla (viene sin tildar). Si falla, la cuenta igual se crea.
+  if (formData.get('novedades') === 'on') await supabase.rpc('guardar_novedades', { p_acepta: true, p_origen: 'registro' })
   revalidatePath('/[lang]/panel', 'layout')
+}
+
+export async function guardarNovedades(formData: FormData) {
+  const lang = idioma(formData)
+  const acepta = formData.get('acepta') === 'si'
+  const { error } = await createClient().rpc('guardar_novedades', { p_acepta: acepta, p_origen: 'panel' })
+  revalidatePath('/[lang]/panel', 'layout')
+  return redirect(`${localizedPath(lang, '/panel/plan')}?msg=${error ? 'error' : 'novedades'}`)
 }
 
 const estados = ['aprobada', 'cambios', 'rechazada'] as const

@@ -43,7 +43,7 @@ Hecho: banner (`public/email/banner.jpg`) y plantilla (`src/lib/email/plantilla.
 Falta, en este orden:
 - [ ] Dominio propio y casilla de envío (sin esto no se puede enviar correo de marketing confiable).
 - [ ] Servicio de envío de correos y registros SPF, DKIM y DMARC en el dominio.
-- [ ] Casilla de consentimiento (sin tildar) al crear la cuenta y registro de cuándo se aceptó. Quien no la tildó o ya estaba registrada no recibe novedades: solo correos del servicio (prueba por vencer, cobros).
-- [ ] Baja en un clic (página y cabecera `List-Unsubscribe`), aplicada en el momento.
+- [x] Casilla de consentimiento (sin tildar) al crear la cuenta, y interruptor en Panel > Plan. Se guarda cuándo se aceptó (migración 0007). Quien no la tildó o ya estaba registrada no recibe novedades: solo correos del servicio (prueba por vencer, cobros).
+- [x] Baja: página `/baja-novedades` con enlace firmado y dirección `/api/novedades/baja` para la cabecera `List-Unsubscribe` (usa `cabecerasDeBaja` de la plantilla). Falta cargar `NEWSLETTER_SECRET` y `SUPABASE_SERVICE_ROLE_KEY` en Vercel.
 - [ ] Revisión del texto legal del pie con el abogado (en Argentina, la Disposición DNPDP 4/2009 pide aviso del derecho de baja y una leyenda específica).
 - [ ] Pantalla de envío solo para tu cuenta: la IA propone el borrador, vos aprobás y se envía por tandas con registro de lo enviado.
