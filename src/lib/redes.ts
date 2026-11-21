@@ -32,3 +32,27 @@ export interface RedCargada {
 /** Tasa de interacción declarada: interacciones sobre alcance, en porcentaje con un decimal. */
 export const tasaInteraccion = (r: Pick<RedCargada, 'alcance' | 'interacciones'>): number | null =>
   r.alcance && r.interacciones != null ? Math.round((r.interacciones / r.alcance) * 1000) / 10 : null
+
+export interface ResultadoPub {
+  id?: string
+  red: string
+  titulo: string
+  fecha: string
+  apertura: number | null
+  vistas: number | null
+  me_gusta: number | null
+  comentarios: number | null
+  compartidos: number | null
+  guardados: number | null
+  nota: string
+}
+
+/** Interacciones sobre vistas, en porcentaje con un decimal. Solo si hay vistas y al menos una interacción cargada. */
+export const interaccionDePub = (r: ResultadoPub): number | null => {
+  const partes = [r.me_gusta, r.comentarios, r.compartidos, r.guardados]
+  if (!r.vistas || partes.every((v) => v == null)) return null
+  const suma = partes.reduce<number>((a, v) => a + (v ?? 0), 0)
+  return Math.round((suma / r.vistas) * 1000) / 10
+}
+
+export const CAMPOS_PUB = 'red, titulo, fecha, apertura, vistas, me_gusta, comentarios, compartidos, guardados, nota'

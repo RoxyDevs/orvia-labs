@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { ChevronDown, Plus, Sparkles, Trash2 } from 'lucide-react'
 import { cargarContexto } from '@/lib/panel/contexto'
-import { analizarRedes, guardarRed, quitarRed } from '../../acciones'
-import { MAX_CUENTAS_POR_RED, REDES, tasaInteraccion, type RedCargada } from '@/lib/redes'
+import { analizarRedes, borrarResultado, guardarRed, guardarResultado, quitarRed } from '../../acciones'
+import { CAMPOS_PUB, interaccionDePub, MAX_CUENTAS_POR_RED, REDES, tasaInteraccion, type RedCargada, type ResultadoPub } from '@/lib/redes'
 import type { Analisis } from '@/lib/agentes/analisis'
 import { fmt, isLocale, localeInfo } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
@@ -10,6 +10,7 @@ import { getDictionary } from '@/i18n'
 export const dynamic = 'force-dynamic'
 
 const MENSAJES = { guardada: 'saved', quitada: 'removed', analizado: 'analyzed', sindatos: 'noData' } as const
+const MENSAJES_PUB = { resultadoGuardado: 'saved', resultadoBorrado: 'deleted', resultadosLimite: 'limit' } as const
 const campo = 'w-full rounded-xl border border-line bg-night/60 px-4 py-2.5 text-sm outline-none focus:border-aurora-teal'
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
@@ -29,7 +30,7 @@ export default async function RedesPage({
   const n = t.networks
   const num = new Intl.NumberFormat(localeInfo[lang].intl)
 
-  const [{ data: filas }, { data: historial }, { data: informes }] = await Promise.all([
+  const [{ data: filas }, { data: historial }, { data: informes }, { data: pubs }] = await Promise.all([
     supabase.from('redes_sociales')
       .select('red, puesto, usuario, enlace, seguidores, alcance, interacciones, publicaciones, actualizado_en')
       .eq('cuenta_id', cuenta.id),
@@ -39,6 +40,7 @@ export default async function RedesPage({
       .order('dia', { ascending: false })
       .limit(200),
     supabase.from('analisis_redes').select('resultado, creado_en').eq('cuenta_id', cuenta.id).order('creado_en', { ascending: false }).limit(1),
+    supabase.from('resultados_publicaciones').select(`id, ${CAMPOS_PUB}`).eq('cuenta_id', cuenta.id).order('fecha', { ascending: false }).order('creado_en', { ascending: false }).limit(15),
   ])
   const porRed = new Map<string, RedCargada[]>()
   for (const f of (filas ?? []) as RedCargada[]) porRed.set(f.red, [...(porRed.get(f.red) ?? []), f].sort((x, y) => x.puesto - y.puesto))
@@ -63,8 +65,10 @@ export default async function RedesPage({
 
   const msg = searchParams.msg
   const GENERALES: Record<string, string> = { error: t.msg.error, off: t.msg.off, limite: t.msg.limit, perfil: t.msg.needProfile, bloqueado: t.msg.locked }
-  const textoMsg = msg && msg in GENERALES ? GENERALES[msg] : msg && msg in MENSAJES ? n[MENSAJES[msg as keyof typeof MENSAJES]] : null
+  const textoMsg = msg && msg in GENERALES ? GENERALES[msg] : msg && msg in MENSAJES ? n[MENSAJES[msg as keyof typeof MENSAJES]] : msg && msg in MENSAJES_PUB ? t.results[MENSAJES_PUB[msg as keyof typeof MENSAJES_PUB]] : null
   const informe = informes?.[0] as { resultado: Analisis; creado_en: string } | undefined
+  const rt = t.results
+  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date())
   const colorDe = (id: string) => REDES.find((x) => x.id === id)?.color
   const nombreDe = (id: string) => REDES.find((x) => x.id === id)?.nombre ?? n.general
 
@@ -248,6 +252,96 @@ export default async function RedesPage({
           )
         })}
       </div>
+
+      <section className="card p-5 sm:p-6" aria-label={rt.title}>
+        <h2 className="text-lg font-semibold">{rt.title}</h2>
+        <p className="mt-1 max-w-2xl text-sm text-mute">{rt.intro}</p>
+
+        {puedeDecidir && (
+          <details className="group/pub mt-4">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-line px-4 py-2 text-sm hover:bg-raised [&::-webkit-details-marker]:hidden">
+              <Plus size={15} aria-hidden="true" /> {rt.add}
+            </summary>
+            <form action={guardarResultado} className="mt-4 space-y-3 rounded-xl border border-line p-4">
+              <input type="hidden" name="lang" value={lang} />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="pub-red" className="mb-1 block text-xs text-mute">{rt.network}</label>
+                  <select id="pub-red" name="red" required className={campo}>
+                    {REDES.map((x) => <option key={x.id} value={x.id}>{x.nombre}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="pub-fecha" className="mb-1 block text-xs text-mute">{rt.date}</label>
+                  <input id="pub-fecha" name="fecha" type="date" required defaultValue={hoy} max={hoy} className={campo} />
+                </div>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+                <div>
+                  <label htmlFor="pub-titulo" className="mb-1 block text-xs text-mute">{rt.postTitle}</label>
+                  <input id="pub-titulo" name="titulo" required maxLength={150} className={campo} />
+                </div>
+                <div>
+                  <label htmlFor="pub-apertura" className="mb-1 block text-xs text-mute">{rt.opening}</label>
+                  <select id="pub-apertura" name="apertura" className={campo}>
+                    <option value="">{rt.openingNone}</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                  </select>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                {([
+                  ['vistas', rt.views], ['me_gusta', rt.likes], ['comentarios', rt.comments],
+                  ['compartidos', rt.shares], ['guardados', rt.saves],
+                ] as const).map(([name, label]) => (
+                  <div key={name}>
+                    <label htmlFor={`pub-${name}`} className="mb-1 block text-xs text-mute">{label}</label>
+                    <input id={`pub-${name}`} name={name} inputMode="numeric" pattern="[0-9.\s]*" maxLength={13} className={campo} />
+                  </div>
+                ))}
+              </div>
+              <div>
+                <label htmlFor="pub-nota" className="mb-1 block text-xs text-mute">{rt.note}</label>
+                <input id="pub-nota" name="nota" maxLength={300} className={campo} />
+              </div>
+              <button className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night hover:opacity-90">{rt.save}</button>
+            </form>
+          </details>
+        )}
+
+        {pubs && pubs.length > 0 ? (
+          <ul className="mt-5 space-y-2">
+            {(pubs as (ResultadoPub & { id: string })[]).map((p) => {
+              const tasa = interaccionDePub(p)
+              return (
+                <li key={p.id} className="flex items-start gap-3 rounded-xl border border-line px-4 py-3 text-sm" style={{ borderLeft: `4px solid ${colorDe(p.red) ?? 'transparent'}` }}>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium">{p.titulo}</p>
+                    <p className="mt-0.5 text-xs text-mute">
+                      {nombreDe(p.red)} · {new Date(`${p.fecha}T12:00:00`).toLocaleDateString(localeInfo[lang].intl)}
+                      {p.apertura ? <> · {fmt(rt.openingN, { n: p.apertura })}</> : null}
+                      {p.vistas != null && <> · {num.format(p.vistas)} {rt.views.toLowerCase()}</>}
+                      {tasa != null && <> · {fmt(rt.engagement, { pct: tasa })}</>}
+                    </p>
+                    {p.nota && <p className="mt-1 text-xs text-mute">{p.nota}</p>}
+                  </div>
+                  {puedeDecidir && (
+                    <form action={borrarResultado}>
+                      <input type="hidden" name="lang" value={lang} />
+                      <input type="hidden" name="id" value={p.id} />
+                      <button aria-label={rt.delete} className="rounded-full p-2 text-mute hover:bg-raised hover:text-ink"><Trash2 size={14} aria-hidden="true" /></button>
+                    </form>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        ) : (
+          <p className="mt-5 rounded-xl border border-dashed border-line p-5 text-center text-sm text-mute">{rt.empty}</p>
+        )}
+      </section>
     </div>
   )
 }

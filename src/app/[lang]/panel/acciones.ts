@@ -1,6 +1,6 @@
 'use server'
 
-import { REDES_IDS } from '@/lib/redes'
+import { CAMPOS_PUB, REDES_IDS, type ResultadoPub } from '@/lib/redes'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
@@ -116,6 +116,12 @@ export async function generarContenido(formData: FormData) {
     .from('redes_sociales')
     .select('red, usuario, seguidores, alcance, interacciones, publicaciones, actualizado_en')
     .eq('cuenta_id', mia.cuenta.id)
+  const { data: pubs } = await mia.supabase
+    .from('resultados_publicaciones')
+    .select(CAMPOS_PUB)
+    .eq('cuenta_id', mia.cuenta.id)
+    .order('fecha', { ascending: false })
+    .limit(8)
 
   // El cupo se reserva antes de gastar en el modelo.
   const { data: hayCupo, error: eCupo } = await mia.supabase.rpc('reservar_generacion', {
@@ -127,7 +133,7 @@ export async function generarContenido(formData: FormData) {
 
   let resultado = 'ok'
   try {
-    const ideas = await generarIdeasDeContenido({ ...perfil, redes: redes ?? [] }, mia.cuenta.nombre, lang)
+    const ideas = await generarIdeasDeContenido({ ...perfil, redes: redes ?? [], resultados: (pubs ?? []) as ResultadoPub[] }, mia.cuenta.nombre, lang)
     for (const i of ideas) {
       const { error } = await mia.supabase.rpc('proponer_aprobacion', {
         p_cuenta: mia.cuenta.id,
@@ -236,6 +242,45 @@ export async function quitarRed(formData: FormData) {
   return volverRedes(lang, error ? 'error' : 'quitada')
 }
 
+export async function guardarResultado(formData: FormData) {
+  const lang = idioma(formData)
+  const red = String(formData.get('red') ?? '')
+  const titulo = recortar(formData.get('titulo'), 150)
+  const fecha = String(formData.get('fecha') ?? '')
+  if (!REDES_IDS.includes(red) || !titulo || !/^\d{4}-\d{2}-\d{2}$/.test(fecha) || Number.isNaN(Date.parse(fecha))) {
+    return volverRedes(lang, 'error')
+  }
+  const mia = await miCuenta()
+  if (!mia) return volverRedes(lang, 'error')
+  const apertura = Number(formData.get('apertura'))
+  const { error } = await mia.supabase.rpc('registrar_resultado', {
+    p_cuenta: mia.cuenta.id,
+    p_red: red,
+    p_titulo: titulo,
+    p_fecha: fecha,
+    p_apertura: [1, 2, 3].includes(apertura) ? apertura : null,
+    p_vistas: entero(formData.get('vistas'), 2_000_000_000),
+    p_me_gusta: entero(formData.get('me_gusta'), 2_000_000_000),
+    p_comentarios: entero(formData.get('comentarios'), 2_000_000_000),
+    p_compartidos: entero(formData.get('compartidos'), 2_000_000_000),
+    p_guardados: entero(formData.get('guardados'), 2_000_000_000),
+    p_nota: recortar(formData.get('nota'), 300),
+  })
+  revalidatePath('/[lang]/panel', 'layout')
+  if (error) return volverRedes(lang, error.message.includes('Límite') ? 'resultadosLimite' : 'error')
+  return volverRedes(lang, 'resultadoGuardado')
+}
+
+export async function borrarResultado(formData: FormData) {
+  const lang = idioma(formData)
+  const id = String(formData.get('id') ?? '')
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+  if (!uuid.test(id)) return volverRedes(lang, 'error')
+  const { error } = await createClient().rpc('borrar_resultado', { p_id: id })
+  revalidatePath('/[lang]/panel', 'layout')
+  return volverRedes(lang, error ? 'error' : 'resultadoBorrado')
+}
+
 export async function analizarRedes(formData: FormData) {
   const lang = idioma(formData)
   if (!agenteContenidoActivo()) return volverRedes(lang, 'off')
@@ -243,13 +288,15 @@ export async function analizarRedes(formData: FormData) {
   if (!mia) return volverRedes(lang, 'error')
   if (!(await accesoDe(mia.supabase, mia.cuenta)).ok) return volverRedes(lang, 'bloqueado')
 
-  const [{ data: perfil }, { data: filas }, { data: historial }] = await Promise.all([
+  const [{ data: perfil }, { data: filas }, { data: historial }, { data: pubs }] = await Promise.all([
     mia.supabase.from('perfiles').select('descripcion, publico, tipo, nicho, objetivo, cara').eq('cuenta_id', mia.cuenta.id).maybeSingle(),
     mia.supabase.from('redes_sociales')
       .select('red, puesto, usuario, seguidores, alcance, interacciones, publicaciones, actualizado_en')
       .eq('cuenta_id', mia.cuenta.id),
     mia.supabase.from('redes_historial').select('red, puesto, dia, seguidores')
       .eq('cuenta_id', mia.cuenta.id).order('dia', { ascending: false }).limit(200),
+    mia.supabase.from('resultados_publicaciones').select(CAMPOS_PUB)
+      .eq('cuenta_id', mia.cuenta.id).order('fecha', { ascending: false }).limit(20),
   ])
   if (!perfil || perfil.descripcion.trim().length < 10) return volverRedes(lang, 'perfil')
 
@@ -274,7 +321,7 @@ export async function analizarRedes(formData: FormData) {
 
   let resultado = 'analizado'
   try {
-    const analisis = await generarAnalisisDeRedes(perfil, cuentas, lang)
+    const analisis = await generarAnalisisDeRedes(perfil, cuentas, (pubs ?? []) as ResultadoPub[], lang)
     const { error } = await mia.supabase.rpc('guardar_analisis', { p_cuenta: mia.cuenta.id, p_resultado: analisis })
     if (error) throw error
   } catch {
