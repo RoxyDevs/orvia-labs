@@ -64,16 +64,20 @@ export default async function PanelShell({
     .eq('cuenta_id', cuenta.id)
     .eq('estado', 'pendiente')
 
-  const hrefs: [string, string, string, string, string, string, string] = [
+  const { data: perfilTipo } = await supabase.from('perfiles').select('tipo').eq('cuenta_id', cuenta.id).maybeSingle()
+  const mostrarUgc = perfilTipo?.tipo === 'ugc'
+
+  const hrefs: [string, string, string, string, string, string, string, string] = [
     localizedPath(lang, '/panel'),
     localizedPath(lang, '/panel/aprobaciones'),
     localizedPath(lang, '/panel/equipo'),
     localizedPath(lang, '/panel/redes'),
+    localizedPath(lang, '/panel/ugc'),
     localizedPath(lang, '/panel/conocimiento'),
     localizedPath(lang, '/panel/historial'),
     localizedPath(lang, '/panel/plan'),
   ]
-  const labels = { home: t.shell.home, approvals: t.shell.approvals, team: t.shell.team, networks: t.shell.networks, knowledge: t.shell.knowledge, history: t.shell.history, plan: t.shell.plan }
+  const labels = { home: t.shell.home, approvals: t.shell.approvals, team: t.shell.team, networks: t.shell.networks, ugc: t.shell.ugc, knowledge: t.shell.knowledge, history: t.shell.history, plan: t.shell.plan }
 
   return (
     <div className="mx-auto flex max-w-6xl gap-10 px-4 pb-28 pt-6 sm:px-6 lg:pb-10">
@@ -82,7 +86,7 @@ export default async function PanelShell({
           <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
           <p className="mt-8 truncate px-3 text-xs text-mute" title={cuenta.nombre}>{cuenta.nombre}</p>
           <div className="mt-2">
-            <PanelNav variant="side" hrefs={hrefs} labels={labels} pending={pendientes ?? 0} ariaLabel={t.shell.menu} />
+            <PanelNav variant="side" hrefs={hrefs} labels={labels} pending={pendientes ?? 0} ariaLabel={t.shell.menu} mostrarUgc={mostrarUgc} />
           </div>
           <div className="mt-auto">{salir}</div>
         </div>
@@ -98,7 +102,7 @@ export default async function PanelShell({
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-night/90 backdrop-blur lg:hidden">
-        <PanelNav variant="bar" hrefs={hrefs} labels={labels} pending={pendientes ?? 0} ariaLabel={t.shell.menu} />
+        <PanelNav variant="bar" hrefs={hrefs} labels={labels} pending={pendientes ?? 0} ariaLabel={t.shell.menu} mostrarUgc={mostrarUgc} />
       </div>
     </div>
   )

@@ -1,5 +1,6 @@
 'use server'
 
+import { ESTADOS_UGC, MONEDAS_UGC } from '@/lib/ugc'
 import { CAMPOS_PUB, REDES_IDS, type ResultadoPub } from '@/lib/redes'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
@@ -279,6 +280,68 @@ export async function borrarResultado(formData: FormData) {
   const { error } = await createClient().rpc('borrar_resultado', { p_id: id })
   revalidatePath('/[lang]/panel', 'layout')
   return volverRedes(lang, error ? 'error' : 'resultadoBorrado')
+}
+
+// ---------- Tablero UGC ----------
+
+const volverUgc = (lang: ReturnType<typeof idioma>, msg: string) =>
+  redirect(`${localizedPath(lang, '/panel/ugc')}?msg=${msg}`)
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** Acepta "1500", "1.500", "1.500,50" y "1500.50". Devuelve null si está vacío o no es un monto razonable. */
+function monto(v: FormDataEntryValue | null): number | null {
+  let t = String(v ?? '').replace(/[^\d.,]/g, '')
+  if (!t) return null
+  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.')
+  else if (/\.\d{3}$/.test(t) || (t.match(/\./g) ?? []).length > 1) t = t.replace(/\./g, '')
+  const n = Number(t)
+  return Number.isFinite(n) && n >= 0 && n <= 999_999_999 ? Math.round(n * 100) / 100 : null
+}
+
+export async function guardarProyectoUgc(formData: FormData) {
+  const lang = idioma(formData)
+  const marca = recortar(formData.get('marca'), 100)
+  const estado = String(formData.get('estado') ?? '')
+  const contacto = String(formData.get('contacto') ?? '')
+  const moneda = String(formData.get('moneda') ?? '')
+  const id = String(formData.get('id') ?? '')
+  if (
+    !marca || !(ESTADOS_UGC as readonly string[]).includes(estado) || !(MONEDAS_UGC as readonly string[]).includes(moneda) ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(contacto) || Number.isNaN(Date.parse(contacto)) || (id && !UUID.test(id))
+  ) return volverUgc(lang, 'error')
+  const mia = await miCuenta()
+  if (!mia) return volverUgc(lang, 'error')
+  const { error } = await mia.supabase.rpc('guardar_proyecto_ugc', {
+    p_cuenta: mia.cuenta.id,
+    p_id: id || null,
+    p_marca: marca,
+    p_estado: estado,
+    p_contacto: contacto,
+    p_monto: monto(formData.get('monto')),
+    p_moneda: moneda,
+    p_nota: recortar(formData.get('nota'), 500),
+  })
+  revalidatePath('/[lang]/panel', 'layout')
+  if (error) return volverUgc(lang, error.message.includes('Límite') ? 'limite' : 'error')
+  return volverUgc(lang, 'guardado')
+}
+
+export async function marcarSeguimientoUgc(formData: FormData) {
+  const lang = idioma(formData)
+  const id = String(formData.get('id') ?? '')
+  if (!UUID.test(id)) return volverUgc(lang, 'error')
+  const { error } = await createClient().rpc('marcar_seguimiento_ugc', { p_id: id })
+  revalidatePath('/[lang]/panel', 'layout')
+  return volverUgc(lang, error ? 'error' : 'seguimiento')
+}
+
+export async function borrarProyectoUgc(formData: FormData) {
+  const lang = idioma(formData)
+  const id = String(formData.get('id') ?? '')
+  if (!UUID.test(id)) return volverUgc(lang, 'error')
+  const { error } = await createClient().rpc('borrar_proyecto_ugc', { p_id: id })
+  revalidatePath('/[lang]/panel', 'layout')
+  return volverUgc(lang, error ? 'error' : 'borrado')
 }
 
 export async function analizarRedes(formData: FormData) {

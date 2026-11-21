@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BookOpen, CheckCheck, CreditCard, History, LayoutDashboard, Share2, Users } from 'lucide-react'
+import { BookOpen, CheckCheck, CreditCard, History, LayoutDashboard, Megaphone, Share2, Users } from 'lucide-react'
 import { locales } from '@/i18n/config'
 import { cn } from '@/lib/utils'
 
@@ -12,31 +12,35 @@ export interface NavLabels {
   team: string
   knowledge: string
   networks: string
+  ugc: string
   history: string
   plan: string
 }
 
 interface Props {
   variant: 'side' | 'bar'
-  /** Rutas ya con el prefijo de idioma, en este orden: inicio, aprobaciones, equipo, redes, conocimiento, historial, plan. */
-  hrefs: [string, string, string, string, string, string, string]
+  /** Rutas ya con el prefijo de idioma, en este orden: inicio, aprobaciones, equipo, redes, ugc, conocimiento, historial, plan. */
+  hrefs: [string, string, string, string, string, string, string, string]
+  /** Solo las cuentas de creadores UGC ven el tablero de marcas. */
+  mostrarUgc: boolean
   labels: NavLabels
   pending: number
   ariaLabel: string
 }
 
-const SUFIJOS = ['/panel', '/panel/aprobaciones', '/panel/equipo', '/panel/redes', '/panel/conocimiento', '/panel/historial', '/panel/plan']
-const ICONOS = [LayoutDashboard, CheckCheck, Users, Share2, BookOpen, History, CreditCard]
+const SUFIJOS = ['/panel', '/panel/aprobaciones', '/panel/equipo', '/panel/redes', '/panel/ugc', '/panel/conocimiento', '/panel/historial', '/panel/plan']
+const ICONOS = [LayoutDashboard, CheckCheck, Users, Share2, Megaphone, BookOpen, History, CreditCard]
 const PREFIJO = new RegExp(`^/(${locales.join('|')})(?=/|$)`)
 
-export default function PanelNav({ variant, hrefs, labels, pending, ariaLabel }: Props) {
+export default function PanelNav({ variant, hrefs, labels, pending, ariaLabel, mostrarUgc }: Props) {
   const visible = usePathname().replace(PREFIJO, '') || '/'
-  const textos = [labels.home, labels.approvals, labels.team, labels.networks, labels.knowledge, labels.history, labels.plan]
+  const textos = [labels.home, labels.approvals, labels.team, labels.networks, labels.ugc, labels.knowledge, labels.history, labels.plan]
 
   return (
     <nav aria-label={ariaLabel} className={variant === 'side' ? '' : 'w-full'}>
-      <ul className={variant === 'side' ? 'flex flex-col gap-1' : 'grid grid-cols-7'}>
+      <ul className={variant === 'side' ? 'flex flex-col gap-1' : 'flex'}>
         {SUFIJOS.map((sufijo, i) => {
+          if (sufijo === '/panel/ugc' && !mostrarUgc) return null
           const activo = i === 0 ? visible === sufijo : visible.startsWith(sufijo)
           const Icono = ICONOS[i]
           return (
@@ -48,7 +52,7 @@ export default function PanelNav({ variant, hrefs, labels, pending, ariaLabel }:
                   'relative flex items-center transition-colors',
                   variant === 'side'
                     ? 'gap-3 rounded-xl px-3 py-2.5 text-sm'
-                    : 'flex-col gap-1 px-1 py-2.5 text-[0.65rem]',
+                    : 'min-w-0 flex-1 flex-col gap-1 px-1 py-2.5 text-[0.65rem]',
                   activo ? 'bg-raised text-ink' : 'text-mute hover:text-ink',
                 )}
               >
