@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { defaultLocale, isLocale, localizedPath } from '@/i18n/config'
 import { agenteContenidoActivo, generarIdeasDeContenido } from '@/lib/agentes/contenido'
+import { generarAnalisisDeRedes, hayDatos, type CuentaRed } from '@/lib/agentes/analisis'
 import { agenteRecepcionActivo, responderConsulta } from '@/lib/agentes/recepcion'
 import { getDictionary } from '@/i18n'
 import { accesoDe } from '@/lib/acceso'
@@ -233,6 +234,54 @@ export async function quitarRed(formData: FormData) {
   const { error } = await mia.supabase.rpc('quitar_red', { p_cuenta: mia.cuenta.id, p_red: red, p_puesto: puesto })
   revalidatePath('/[lang]/panel', 'layout')
   return volverRedes(lang, error ? 'error' : 'quitada')
+}
+
+export async function analizarRedes(formData: FormData) {
+  const lang = idioma(formData)
+  if (!agenteContenidoActivo()) return volverRedes(lang, 'off')
+  const mia = await miCuenta()
+  if (!mia) return volverRedes(lang, 'error')
+  if (!(await accesoDe(mia.supabase, mia.cuenta)).ok) return volverRedes(lang, 'bloqueado')
+
+  const [{ data: perfil }, { data: filas }, { data: historial }] = await Promise.all([
+    mia.supabase.from('perfiles').select('descripcion, publico, tipo, nicho, objetivo, cara').eq('cuenta_id', mia.cuenta.id).maybeSingle(),
+    mia.supabase.from('redes_sociales')
+      .select('red, puesto, usuario, seguidores, alcance, interacciones, publicaciones, actualizado_en')
+      .eq('cuenta_id', mia.cuenta.id),
+    mia.supabase.from('redes_historial').select('red, puesto, dia, seguidores')
+      .eq('cuenta_id', mia.cuenta.id).order('dia', { ascending: false }).limit(200),
+  ])
+  if (!perfil || perfil.descripcion.trim().length < 10) return volverRedes(lang, 'perfil')
+
+  // Cambio de seguidores entre las dos últimas cargas de cada cuenta.
+  const ultimo = new Map<string, number | null>()
+  const cambios = new Map<string, { delta: number; desde: string }>()
+  for (const h of historial ?? []) {
+    const k = `${h.red}:${h.puesto}`
+    if (!ultimo.has(k)) ultimo.set(k, h.seguidores)
+    else if (!cambios.has(k) && h.seguidores != null && ultimo.get(k) != null) {
+      cambios.set(k, { delta: (ultimo.get(k) as number) - h.seguidores, desde: h.dia })
+    }
+  }
+  const cuentas: CuentaRed[] = (filas ?? []).map((f) => ({ ...f, cambio: cambios.get(`${f.red}:${f.puesto}`) ?? null }))
+  if (!hayDatos(cuentas)) return volverRedes(lang, 'sindatos')
+
+  const { data: hayCupo, error: eCupo } = await mia.supabase.rpc('reservar_generacion', {
+    p_cuenta: mia.cuenta.id, p_agente: 'analisis', p_limite: 3,
+  })
+  if (eCupo) return volverRedes(lang, 'error')
+  if (!hayCupo) return volverRedes(lang, 'limite')
+
+  let resultado = 'analizado'
+  try {
+    const analisis = await generarAnalisisDeRedes(perfil, cuentas, lang)
+    const { error } = await mia.supabase.rpc('guardar_analisis', { p_cuenta: mia.cuenta.id, p_resultado: analisis })
+    if (error) throw error
+  } catch {
+    resultado = 'error'
+  }
+  revalidatePath('/[lang]/panel', 'layout')
+  return volverRedes(lang, resultado)
 }
 
 // ---------- Agente de Recepción (probador) ----------

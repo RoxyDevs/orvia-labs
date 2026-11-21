@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
-import { ChevronDown, Plus, Trash2 } from 'lucide-react'
+import { ChevronDown, Plus, Sparkles, Trash2 } from 'lucide-react'
 import { cargarContexto } from '@/lib/panel/contexto'
-import { guardarRed, quitarRed } from '../../acciones'
+import { analizarRedes, guardarRed, quitarRed } from '../../acciones'
 import { MAX_CUENTAS_POR_RED, REDES, tasaInteraccion, type RedCargada } from '@/lib/redes'
+import type { Analisis } from '@/lib/agentes/analisis'
 import { fmt, isLocale, localeInfo } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
 
 export const dynamic = 'force-dynamic'
 
-const MENSAJES = { guardada: 'saved', quitada: 'removed' } as const
+const MENSAJES = { guardada: 'saved', quitada: 'removed', analizado: 'analyzed', sindatos: 'noData' } as const
 const campo = 'w-full rounded-xl border border-line bg-night/60 px-4 py-2.5 text-sm outline-none focus:border-aurora-teal'
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
@@ -28,7 +29,7 @@ export default async function RedesPage({
   const n = t.networks
   const num = new Intl.NumberFormat(localeInfo[lang].intl)
 
-  const [{ data: filas }, { data: historial }] = await Promise.all([
+  const [{ data: filas }, { data: historial }, { data: informes }] = await Promise.all([
     supabase.from('redes_sociales')
       .select('red, puesto, usuario, enlace, seguidores, alcance, interacciones, publicaciones, actualizado_en')
       .eq('cuenta_id', cuenta.id),
@@ -37,6 +38,7 @@ export default async function RedesPage({
       .eq('cuenta_id', cuenta.id)
       .order('dia', { ascending: false })
       .limit(200),
+    supabase.from('analisis_redes').select('resultado, creado_en').eq('cuenta_id', cuenta.id).order('creado_en', { ascending: false }).limit(1),
   ])
   const porRed = new Map<string, RedCargada[]>()
   for (const f of (filas ?? []) as RedCargada[]) porRed.set(f.red, [...(porRed.get(f.red) ?? []), f].sort((x, y) => x.puesto - y.puesto))
@@ -60,7 +62,11 @@ export default async function RedesPage({
   const total = conSeguidores.reduce((acc, r) => acc + totalDe(r.id, 'seguidores'), 0)
 
   const msg = searchParams.msg
-  const textoMsg = msg === 'error' ? t.msg.error : msg && msg in MENSAJES ? n[MENSAJES[msg as keyof typeof MENSAJES]] : null
+  const GENERALES: Record<string, string> = { error: t.msg.error, off: t.msg.off, limite: t.msg.limit, perfil: t.msg.needProfile, bloqueado: t.msg.locked }
+  const textoMsg = msg && msg in GENERALES ? GENERALES[msg] : msg && msg in MENSAJES ? n[MENSAJES[msg as keyof typeof MENSAJES]] : null
+  const informe = informes?.[0] as { resultado: Analisis; creado_en: string } | undefined
+  const colorDe = (id: string) => REDES.find((x) => x.id === id)?.color
+  const nombreDe = (id: string) => REDES.find((x) => x.id === id)?.nombre ?? n.general
 
   return (
     <div className="space-y-6">
@@ -71,6 +77,54 @@ export default async function RedesPage({
       </header>
 
       {textoMsg && <p role="status" className="rounded-xl border border-line bg-panel/70 p-4 text-sm">{textoMsg}</p>}
+
+      {puedeDecidir && (
+        <section className="card p-5 sm:p-6" aria-label={n.analysisTitle}>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0 max-w-xl">
+              <h2 className="text-lg font-semibold">{n.analysisTitle}</h2>
+              <p className="mt-1 text-sm text-mute">{n.analysisIntro}</p>
+            </div>
+            <form action={analizarRedes}>
+              <input type="hidden" name="lang" value={lang} />
+              <button className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-night hover:opacity-90">
+                <Sparkles size={15} aria-hidden="true" /> {informe ? n.analyzeAgain : n.analyze}
+              </button>
+            </form>
+          </div>
+          {informe && (
+            <div className="mt-5 space-y-5 border-t border-line pt-5">
+              <p className="text-xs text-mute">{fmt(n.generatedOn, { fecha: new Date(informe.creado_en).toLocaleDateString(localeInfo[lang].intl, { timeZone: 'America/Argentina/Buenos_Aires' }) })} · {n.caveat}</p>
+              <p className="max-w-2xl text-sm leading-relaxed">{informe.resultado.resumen}</p>
+              <div>
+                <h3 className="text-sm font-semibold">{n.findings}</h3>
+                <ul className="mt-2 space-y-2.5">
+                  {informe.resultado.hallazgos.map((h, i) => (
+                    <li key={i} className="flex gap-3 text-sm">
+                      <span aria-hidden="true" className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colorDe(h.red) ?? 'var(--mute, #8a94a6)' }} />
+                      <span className="text-mute"><strong className="font-medium text-ink">{nombreDe(h.red)}.</strong> {h.texto}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold">{n.nextSteps}</h3>
+                <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm text-mute">
+                  {informe.resultado.acciones.map((a, i) => <li key={i}>{a}</li>)}
+                </ol>
+              </div>
+              {informe.resultado.faltan.length > 0 && (
+                <div>
+                  <h3 className="text-sm font-semibold">{n.missing}</h3>
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mute">
+                    {informe.resultado.faltan.map((f, i) => <li key={i}>{f}</li>)}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      )}
 
       {total > 0 && (
         <section className="card p-5 sm:p-6" aria-label={n.summary}>
