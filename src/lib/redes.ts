@@ -8,7 +8,7 @@ export const REDES = [
   { id: 'youtube', nombre: 'YouTube', color: '#FF3B30' },
   { id: 'linkedin', nombre: 'LinkedIn', color: '#8B7CF6' },
   { id: 'threads', nombre: 'Threads', color: '#F5F5F4' },
-  { id: 'pinterest', nombre: 'Pinterest', color: '#E60023' },
+  { id: 'pinterest', nombre: 'Pinterest', color: '#F59E0B' },
   { id: 'telegram', nombre: 'Telegram', color: '#38A3E8' },
 ] as const
 
