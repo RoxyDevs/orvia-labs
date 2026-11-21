@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BookOpen, CheckCheck, CreditCard, History, LayoutDashboard, Users } from 'lucide-react'
+import { BookOpen, CheckCheck, CreditCard, History, LayoutDashboard, Share2, Users } from 'lucide-react'
 import { locales } from '@/i18n/config'
 import { cn } from '@/lib/utils'
 
@@ -11,30 +11,31 @@ export interface NavLabels {
   approvals: string
   team: string
   knowledge: string
+  networks: string
   history: string
   plan: string
 }
 
 interface Props {
   variant: 'side' | 'bar'
-  /** Rutas ya con el prefijo de idioma, en este orden: inicio, aprobaciones, equipo, conocimiento, historial, plan. */
-  hrefs: [string, string, string, string, string, string]
+  /** Rutas ya con el prefijo de idioma, en este orden: inicio, aprobaciones, equipo, redes, conocimiento, historial, plan. */
+  hrefs: [string, string, string, string, string, string, string]
   labels: NavLabels
   pending: number
   ariaLabel: string
 }
 
-const SUFIJOS = ['/panel', '/panel/aprobaciones', '/panel/equipo', '/panel/conocimiento', '/panel/historial', '/panel/plan']
-const ICONOS = [LayoutDashboard, CheckCheck, Users, BookOpen, History, CreditCard]
+const SUFIJOS = ['/panel', '/panel/aprobaciones', '/panel/equipo', '/panel/redes', '/panel/conocimiento', '/panel/historial', '/panel/plan']
+const ICONOS = [LayoutDashboard, CheckCheck, Users, Share2, BookOpen, History, CreditCard]
 const PREFIJO = new RegExp(`^/(${locales.join('|')})(?=/|$)`)
 
 export default function PanelNav({ variant, hrefs, labels, pending, ariaLabel }: Props) {
   const visible = usePathname().replace(PREFIJO, '') || '/'
-  const textos = [labels.home, labels.approvals, labels.team, labels.knowledge, labels.history, labels.plan]
+  const textos = [labels.home, labels.approvals, labels.team, labels.networks, labels.knowledge, labels.history, labels.plan]
 
   return (
     <nav aria-label={ariaLabel} className={variant === 'side' ? '' : 'w-full'}>
-      <ul className={variant === 'side' ? 'flex flex-col gap-1' : 'grid grid-cols-6'}>
+      <ul className={variant === 'side' ? 'flex flex-col gap-1' : 'grid grid-cols-7'}>
         {SUFIJOS.map((sufijo, i) => {
           const activo = i === 0 ? visible === sufijo : visible.startsWith(sufijo)
           const Icono = ICONOS[i]
@@ -47,7 +48,7 @@ export default function PanelNav({ variant, hrefs, labels, pending, ariaLabel }:
                   'relative flex items-center transition-colors',
                   variant === 'side'
                     ? 'gap-3 rounded-xl px-3 py-2.5 text-sm'
-                    : 'flex-col gap-1 px-2 py-2.5 text-[0.7rem]',
+                    : 'flex-col gap-1 px-1 py-2.5 text-[0.65rem]',
                   activo ? 'bg-raised text-ink' : 'text-mute hover:text-ink',
                 )}
               >

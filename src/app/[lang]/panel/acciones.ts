@@ -1,5 +1,6 @@
 'use server'
 
+import { REDES_IDS } from '@/lib/redes'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
@@ -110,6 +111,10 @@ export async function generarContenido(formData: FormData) {
     .eq('cuenta_id', mia.cuenta.id)
     .maybeSingle()
   if (!perfil || perfil.descripcion.trim().length < 10) return volver(lang, 'perfil')
+  const { data: redes } = await mia.supabase
+    .from('redes_sociales')
+    .select('red, usuario, seguidores, alcance, interacciones, publicaciones, actualizado_en')
+    .eq('cuenta_id', mia.cuenta.id)
 
   // El cupo se reserva antes de gastar en el modelo.
   const { data: hayCupo, error: eCupo } = await mia.supabase.rpc('reservar_generacion', {
@@ -121,7 +126,7 @@ export async function generarContenido(formData: FormData) {
 
   let resultado = 'ok'
   try {
-    const ideas = await generarIdeasDeContenido(perfil, mia.cuenta.nombre, lang)
+    const ideas = await generarIdeasDeContenido({ ...perfil, redes: redes ?? [] }, mia.cuenta.nombre, lang)
     for (const i of ideas) {
       const { error } = await mia.supabase.rpc('proponer_aprobacion', {
         p_cuenta: mia.cuenta.id,
@@ -177,6 +182,54 @@ export async function borrarConocimiento(formData: FormData) {
   const { error } = await createClient().rpc('borrar_conocimiento', { p_id: id })
   revalidatePath('/[lang]/panel', 'layout')
   return volverConocimiento(lang, error ? 'error' : 'borrado')
+}
+
+// ---------- Redes sociales ----------
+
+const volverRedes = (lang: ReturnType<typeof idioma>, msg: string) =>
+  redirect(`${localizedPath(lang, '/panel/redes')}?msg=${msg}`)
+
+/** Número entero no negativo, o null si el campo viene vacío o inválido. */
+const entero = (v: FormDataEntryValue | null, max: number): number | null => {
+  const t = String(v ?? '').replace(/[.\s]/g, '').trim()
+  if (!/^\d{1,10}$/.test(t)) return null
+  const n = Number(t)
+  return n <= max ? n : null
+}
+
+export async function guardarRed(formData: FormData) {
+  const lang = idioma(formData)
+  const red = String(formData.get('red') ?? '')
+  const usuario = recortar(formData.get('usuario'), 100)
+  if (!REDES_IDS.includes(red) || !usuario) return volverRedes(lang, 'error')
+  const mia = await miCuenta()
+  if (!mia) return volverRedes(lang, 'error')
+  // El enlace solo se guarda como texto (nunca se visita desde el servidor) y debe ser https.
+  const enlaceCrudo = recortar(formData.get('enlace'), 300)
+  const enlace = /^https:\/\/[^\s]+$/i.test(enlaceCrudo) ? enlaceCrudo : ''
+  const { error } = await mia.supabase.rpc('guardar_red', {
+    p_cuenta: mia.cuenta.id,
+    p_red: red,
+    p_usuario: usuario,
+    p_enlace: enlace,
+    p_seguidores: entero(formData.get('seguidores'), 2_000_000_000),
+    p_alcance: entero(formData.get('alcance'), 2_000_000_000),
+    p_interacciones: entero(formData.get('interacciones'), 2_000_000_000),
+    p_publicaciones: entero(formData.get('publicaciones'), 100_000),
+  })
+  revalidatePath('/[lang]/panel', 'layout')
+  return volverRedes(lang, error ? 'error' : 'guardada')
+}
+
+export async function quitarRed(formData: FormData) {
+  const lang = idioma(formData)
+  const red = String(formData.get('red') ?? '')
+  if (!REDES_IDS.includes(red)) return volverRedes(lang, 'error')
+  const mia = await miCuenta()
+  if (!mia) return volverRedes(lang, 'error')
+  const { error } = await mia.supabase.rpc('quitar_red', { p_cuenta: mia.cuenta.id, p_red: red })
+  revalidatePath('/[lang]/panel', 'layout')
+  return volverRedes(lang, error ? 'error' : 'quitada')
 }
 
 // ---------- Agente de Recepción (probador) ----------

@@ -1,0 +1,173 @@
+import type { Metadata } from 'next'
+import { ChevronDown, Trash2 } from 'lucide-react'
+import { cargarContexto } from '@/lib/panel/contexto'
+import { guardarRed, quitarRed } from '../../acciones'
+import { REDES, tasaInteraccion, type RedCargada } from '@/lib/redes'
+import { fmt, isLocale, localeInfo } from '@/i18n/config'
+import { getDictionary } from '@/i18n'
+
+export const dynamic = 'force-dynamic'
+
+const MENSAJES = { guardada: 'saved', quitada: 'removed' } as const
+const campo = 'w-full rounded-xl border border-line bg-night/60 px-4 py-2.5 text-sm outline-none focus:border-aurora-teal'
+
+export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+  if (!isLocale(params.lang)) return {}
+  return { title: getDictionary(params.lang).panel.shell.networks }
+}
+
+export default async function RedesPage({
+  params,
+  searchParams,
+}: {
+  params: { lang: string }
+  searchParams: { msg?: string }
+}) {
+  const { lang, t, supabase, cuenta, puedeDecidir } = await cargarContexto(params.lang)
+  if (!cuenta) return null
+  const n = t.networks
+  const num = new Intl.NumberFormat(localeInfo[lang].intl)
+
+  const [{ data: filas }, { data: historial }] = await Promise.all([
+    supabase.from('redes_sociales')
+      .select('red, usuario, enlace, seguidores, alcance, interacciones, publicaciones, actualizado_en')
+      .eq('cuenta_id', cuenta.id),
+    supabase.from('redes_historial')
+      .select('red, dia, seguidores')
+      .eq('cuenta_id', cuenta.id)
+      .order('dia', { ascending: false })
+      .limit(200),
+  ])
+  const cargadas = new Map<string, RedCargada>((filas ?? []).map((r) => [r.red, r as RedCargada]))
+
+  // Cambio de seguidores entre las dos últimas cargas de cada red.
+  const cambio = new Map<string, number>()
+  const vistos = new Map<string, number | null>()
+  for (const h of historial ?? []) {
+    if (!vistos.has(h.red)) vistos.set(h.red, h.seguidores)
+    else if (!cambio.has(h.red) && h.seguidores != null && vistos.get(h.red) != null) {
+      cambio.set(h.red, (vistos.get(h.red) as number) - h.seguidores)
+    }
+  }
+
+  const conSeguidores = REDES.filter((r) => (cargadas.get(r.id)?.seguidores ?? 0) > 0)
+  const total = conSeguidores.reduce((s, r) => s + (cargadas.get(r.id)?.seguidores ?? 0), 0)
+
+  const msg = searchParams.msg
+  const textoMsg = msg === 'error' ? t.msg.error : msg && msg in MENSAJES ? n[MENSAJES[msg as keyof typeof MENSAJES]] : null
+
+  return (
+    <div className="space-y-6">
+      <header>
+        <h1 className="text-3xl font-semibold tracking-tight">{n.title}</h1>
+        <p className="mt-2 max-w-2xl text-sm text-mute">{n.intro}</p>
+        <p className="mt-2 max-w-2xl text-xs text-mute">{n.manual}</p>
+      </header>
+
+      {textoMsg && <p role="status" className="rounded-xl border border-line bg-panel/70 p-4 text-sm">{textoMsg}</p>}
+
+      {total > 0 && (
+        <section className="card p-5 sm:p-6" aria-label={n.summary}>
+          <h2 className="text-lg font-semibold">{n.summary}</h2>
+          <div className="mt-4 flex h-3 overflow-hidden rounded-full bg-raised" role="img"
+            aria-label={conSeguidores.map((r) => `${r.nombre}: ${num.format(cargadas.get(r.id)!.seguidores!)}`).join(', ')}>
+            {conSeguidores.map((r) => (
+              <span key={r.id} style={{ width: `${(cargadas.get(r.id)!.seguidores! / total) * 100}%`, background: r.color }} />
+            ))}
+          </div>
+          <ul className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+            {conSeguidores.map((r) => (
+              <li key={r.id} className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: r.color }} />
+                <span className="min-w-0 flex-1 truncate">{r.nombre}</span>
+                <span className="tabular-nums text-mute">{num.format(cargadas.get(r.id)!.seguidores!)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className="space-y-3">
+        {REDES.map((r) => {
+          const c = cargadas.get(r.id)
+          const tasa = c ? tasaInteraccion(c) : null
+          const delta = cambio.get(r.id)
+          return (
+            <details key={r.id} className="card group overflow-hidden" open={false} style={{ borderLeft: `4px solid ${r.color}` }}>
+              <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3.5 sm:px-5 [&::-webkit-details-marker]:hidden">
+                <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full" style={{ background: r.color }} />
+                <span className="font-medium">{r.nombre}</span>
+                {c ? (
+                  <>
+                    <span className="min-w-0 truncate text-sm text-mute">{c.usuario}</span>
+                    {c.seguidores != null && (
+                      <span className="ml-auto text-sm tabular-nums">
+                        {num.format(c.seguidores)}
+                        {delta != null && delta !== 0 && (
+                          <span className="ml-2 text-xs text-mute">{fmt(n.sinceLast, { n: `${delta > 0 ? '+' : ''}${num.format(delta)}` })}</span>
+                        )}
+                      </span>
+                    )}
+                  </>
+                ) : (
+                  <span className="ml-auto text-xs text-mute">{n.notLoaded}</span>
+                )}
+                <ChevronDown size={16} className="shrink-0 text-mute transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
+
+              <div className="space-y-4 border-t border-line px-4 py-4 sm:px-5">
+                {c && (
+                  <p className="text-xs text-mute">
+                    {fmt(n.updated, { fecha: new Date(c.actualizado_en).toLocaleDateString(localeInfo[lang].intl, { timeZone: 'America/Argentina/Buenos_Aires' }) })}
+                    {tasa != null && <> · {fmt(n.rate, { pct: tasa })}</>}
+                    {c.enlace && <> · <a href={c.enlace} target="_blank" rel="noopener noreferrer nofollow" className="underline">{c.enlace.replace(/^https:\/\//, '')}</a></>}
+                  </p>
+                )}
+                {puedeDecidir && (
+                  <form action={guardarRed} className="space-y-3">
+                    <input type="hidden" name="lang" value={lang} />
+                    <input type="hidden" name="red" value={r.id} />
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor={`${r.id}-u`} className="mb-1 block text-xs text-mute">{n.handle}</label>
+                        <input id={`${r.id}-u`} name="usuario" required maxLength={100} defaultValue={c?.usuario ?? ''} className={campo} />
+                      </div>
+                      <div>
+                        <label htmlFor={`${r.id}-e`} className="mb-1 block text-xs text-mute">{n.link}</label>
+                        <input id={`${r.id}-e`} name="enlace" type="url" maxLength={300} defaultValue={c?.enlace ?? ''} placeholder="https://" className={campo} />
+                      </div>
+                    </div>
+                    <p className="text-xs text-mute">{n.metricsHint}</p>
+                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                      {([
+                        ['seguidores', n.followers, c?.seguidores],
+                        ['alcance', n.reach, c?.alcance],
+                        ['interacciones', n.interactions, c?.interacciones],
+                        ['publicaciones', n.posts, c?.publicaciones],
+                      ] as const).map(([name, label, valor]) => (
+                        <div key={name}>
+                          <label htmlFor={`${r.id}-${name}`} className="mb-1 block text-xs text-mute">{label}</label>
+                          <input id={`${r.id}-${name}`} name={name} inputMode="numeric" pattern="[0-9.\s]*" maxLength={13} defaultValue={valor ?? ''} className={campo} />
+                        </div>
+                      ))}
+                    </div>
+                    <button className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night hover:opacity-90">{n.save}</button>
+                  </form>
+                )}
+                {puedeDecidir && c && (
+                  <form action={quitarRed}>
+                    <input type="hidden" name="lang" value={lang} />
+                    <input type="hidden" name="red" value={r.id} />
+                    <button className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-xs text-mute hover:bg-raised hover:text-ink">
+                      <Trash2 size={13} aria-hidden="true" /> {n.remove}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </details>
+          )
+        })}
+      </div>
+    </div>
+  )
+}

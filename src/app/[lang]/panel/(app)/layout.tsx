@@ -64,15 +64,16 @@ export default async function PanelShell({
     .eq('cuenta_id', cuenta.id)
     .eq('estado', 'pendiente')
 
-  const hrefs: [string, string, string, string, string, string] = [
+  const hrefs: [string, string, string, string, string, string, string] = [
     localizedPath(lang, '/panel'),
     localizedPath(lang, '/panel/aprobaciones'),
     localizedPath(lang, '/panel/equipo'),
+    localizedPath(lang, '/panel/redes'),
     localizedPath(lang, '/panel/conocimiento'),
     localizedPath(lang, '/panel/historial'),
     localizedPath(lang, '/panel/plan'),
   ]
-  const labels = { home: t.shell.home, approvals: t.shell.approvals, team: t.shell.team, knowledge: t.shell.knowledge, history: t.shell.history, plan: t.shell.plan }
+  const labels = { home: t.shell.home, approvals: t.shell.approvals, team: t.shell.team, networks: t.shell.networks, knowledge: t.shell.knowledge, history: t.shell.history, plan: t.shell.plan }
 
   return (
     <div className="mx-auto flex max-w-6xl gap-10 px-4 pb-28 pt-6 sm:px-6 lg:pb-10">
