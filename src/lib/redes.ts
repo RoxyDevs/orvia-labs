@@ -15,8 +15,11 @@ export const REDES = [
 export type RedId = (typeof REDES)[number]['id']
 export const REDES_IDS: readonly string[] = REDES.map((r) => r.id)
 
+export const MAX_CUENTAS_POR_RED = 3
+
 export interface RedCargada {
   red: string
+  puesto: number
   usuario: string
   enlace: string
   seguidores: number | null

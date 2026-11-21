@@ -201,7 +201,8 @@ export async function guardarRed(formData: FormData) {
   const lang = idioma(formData)
   const red = String(formData.get('red') ?? '')
   const usuario = recortar(formData.get('usuario'), 100)
-  if (!REDES_IDS.includes(red) || !usuario) return volverRedes(lang, 'error')
+  const puesto = Number(formData.get('puesto'))
+  if (!REDES_IDS.includes(red) || !usuario || ![1, 2, 3].includes(puesto)) return volverRedes(lang, 'error')
   const mia = await miCuenta()
   if (!mia) return volverRedes(lang, 'error')
   // El enlace solo se guarda como texto (nunca se visita desde el servidor) y debe ser https.
@@ -210,6 +211,7 @@ export async function guardarRed(formData: FormData) {
   const { error } = await mia.supabase.rpc('guardar_red', {
     p_cuenta: mia.cuenta.id,
     p_red: red,
+    p_puesto: puesto,
     p_usuario: usuario,
     p_enlace: enlace,
     p_seguidores: entero(formData.get('seguidores'), 2_000_000_000),
@@ -224,10 +226,11 @@ export async function guardarRed(formData: FormData) {
 export async function quitarRed(formData: FormData) {
   const lang = idioma(formData)
   const red = String(formData.get('red') ?? '')
-  if (!REDES_IDS.includes(red)) return volverRedes(lang, 'error')
+  const puesto = Number(formData.get('puesto'))
+  if (!REDES_IDS.includes(red) || ![1, 2, 3].includes(puesto)) return volverRedes(lang, 'error')
   const mia = await miCuenta()
   if (!mia) return volverRedes(lang, 'error')
-  const { error } = await mia.supabase.rpc('quitar_red', { p_cuenta: mia.cuenta.id, p_red: red })
+  const { error } = await mia.supabase.rpc('quitar_red', { p_cuenta: mia.cuenta.id, p_red: red, p_puesto: puesto })
   revalidatePath('/[lang]/panel', 'layout')
   return volverRedes(lang, error ? 'error' : 'quitada')
 }

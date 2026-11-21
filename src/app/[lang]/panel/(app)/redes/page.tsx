@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import { ChevronDown, Trash2 } from 'lucide-react'
+import { ChevronDown, Plus, Trash2 } from 'lucide-react'
 import { cargarContexto } from '@/lib/panel/contexto'
 import { guardarRed, quitarRed } from '../../acciones'
-import { REDES, tasaInteraccion, type RedCargada } from '@/lib/redes'
+import { MAX_CUENTAS_POR_RED, REDES, tasaInteraccion, type RedCargada } from '@/lib/redes'
 import { fmt, isLocale, localeInfo } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
 
@@ -30,28 +30,34 @@ export default async function RedesPage({
 
   const [{ data: filas }, { data: historial }] = await Promise.all([
     supabase.from('redes_sociales')
-      .select('red, usuario, enlace, seguidores, alcance, interacciones, publicaciones, actualizado_en')
+      .select('red, puesto, usuario, enlace, seguidores, alcance, interacciones, publicaciones, actualizado_en')
       .eq('cuenta_id', cuenta.id),
     supabase.from('redes_historial')
-      .select('red, dia, seguidores')
+      .select('red, puesto, dia, seguidores')
       .eq('cuenta_id', cuenta.id)
       .order('dia', { ascending: false })
       .limit(200),
   ])
-  const cargadas = new Map<string, RedCargada>((filas ?? []).map((r) => [r.red, r as RedCargada]))
+  const porRed = new Map<string, RedCargada[]>()
+  for (const f of (filas ?? []) as RedCargada[]) porRed.set(f.red, [...(porRed.get(f.red) ?? []), f].sort((x, y) => x.puesto - y.puesto))
+  const totalDe = (red: string, campo: 'seguidores' | 'alcance' | 'interacciones') =>
+    (porRed.get(red) ?? []).reduce((acc, c) => acc + (c[campo] ?? 0), 0)
 
-  // Cambio de seguidores entre las dos últimas cargas de cada red.
+  // Cambio de seguidores entre las dos últimas cargas de cada cuenta, sumado por red.
   const cambio = new Map<string, number>()
   const vistos = new Map<string, number | null>()
+  const yaCalculado = new Set<string>()
   for (const h of historial ?? []) {
-    if (!vistos.has(h.red)) vistos.set(h.red, h.seguidores)
-    else if (!cambio.has(h.red) && h.seguidores != null && vistos.get(h.red) != null) {
-      cambio.set(h.red, (vistos.get(h.red) as number) - h.seguidores)
+    const clave = `${h.red}:${h.puesto}`
+    if (!vistos.has(clave)) vistos.set(clave, h.seguidores)
+    else if (!yaCalculado.has(clave) && h.seguidores != null && vistos.get(clave) != null) {
+      yaCalculado.add(clave)
+      cambio.set(h.red, (cambio.get(h.red) ?? 0) + ((vistos.get(clave) as number) - h.seguidores))
     }
   }
 
-  const conSeguidores = REDES.filter((r) => (cargadas.get(r.id)?.seguidores ?? 0) > 0)
-  const total = conSeguidores.reduce((s, r) => s + (cargadas.get(r.id)?.seguidores ?? 0), 0)
+  const conSeguidores = REDES.filter((r) => totalDe(r.id, 'seguidores') > 0)
+  const total = conSeguidores.reduce((acc, r) => acc + totalDe(r.id, 'seguidores'), 0)
 
   const msg = searchParams.msg
   const textoMsg = msg === 'error' ? t.msg.error : msg && msg in MENSAJES ? n[MENSAJES[msg as keyof typeof MENSAJES]] : null
@@ -70,9 +76,9 @@ export default async function RedesPage({
         <section className="card p-5 sm:p-6" aria-label={n.summary}>
           <h2 className="text-lg font-semibold">{n.summary}</h2>
           <div className="mt-4 flex h-3 overflow-hidden rounded-full bg-raised" role="img"
-            aria-label={conSeguidores.map((r) => `${r.nombre}: ${num.format(cargadas.get(r.id)!.seguidores!)}`).join(', ')}>
+            aria-label={conSeguidores.map((r) => `${r.nombre}: ${num.format(totalDe(r.id, 'seguidores'))}`).join(', ')}>
             {conSeguidores.map((r) => (
-              <span key={r.id} style={{ width: `${(cargadas.get(r.id)!.seguidores! / total) * 100}%`, background: r.color }} />
+              <span key={r.id} style={{ width: `${(totalDe(r.id, 'seguidores') / total) * 100}%`, background: r.color }} />
             ))}
           </div>
           <ul className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
@@ -80,7 +86,7 @@ export default async function RedesPage({
               <li key={r.id} className="flex items-center gap-2.5">
                 <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: r.color }} />
                 <span className="min-w-0 flex-1 truncate">{r.nombre}</span>
-                <span className="tabular-nums text-mute">{num.format(cargadas.get(r.id)!.seguidores!)}</span>
+                <span className="tabular-nums text-mute">{num.format(totalDe(r.id, 'seguidores'))}</span>
               </li>
             ))}
           </ul>
@@ -89,20 +95,76 @@ export default async function RedesPage({
 
       <div className="space-y-3">
         {REDES.map((r) => {
-          const c = cargadas.get(r.id)
-          const tasa = c ? tasaInteraccion(c) : null
+          const cuentas = porRed.get(r.id) ?? []
           const delta = cambio.get(r.id)
+          const seg = totalDe(r.id, 'seguidores')
+          const libre = [1, 2, 3].find((p) => !cuentas.some((c) => c.puesto === p))
+          const formulario = (c: RedCargada | undefined, puesto: number) => (
+            <div key={puesto} className="space-y-4 rounded-xl border border-line p-4">
+              {c && (
+                <p className="text-xs text-mute">
+                  {fmt(n.updated, { fecha: new Date(c.actualizado_en).toLocaleDateString(localeInfo[lang].intl, { timeZone: 'America/Argentina/Buenos_Aires' }) })}
+                  {tasaInteraccion(c) != null && <> · {fmt(n.rate, { pct: tasaInteraccion(c) as number })}</>}
+                  {c.enlace && <> · <a href={c.enlace} target="_blank" rel="noopener noreferrer nofollow" className="underline">{c.enlace.replace(/^https:\/\//, '')}</a></>}
+                </p>
+              )}
+              {puedeDecidir ? (
+                <form action={guardarRed} className="space-y-3">
+                  <input type="hidden" name="lang" value={lang} />
+                  <input type="hidden" name="red" value={r.id} />
+                  <input type="hidden" name="puesto" value={puesto} />
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor={`${r.id}-${puesto}-u`} className="mb-1 block text-xs text-mute">{n.handle}</label>
+                      <input id={`${r.id}-${puesto}-u`} name="usuario" required maxLength={100} defaultValue={c?.usuario ?? ''} className={campo} />
+                    </div>
+                    <div>
+                      <label htmlFor={`${r.id}-${puesto}-e`} className="mb-1 block text-xs text-mute">{n.link}</label>
+                      <input id={`${r.id}-${puesto}-e`} name="enlace" type="url" maxLength={300} defaultValue={c?.enlace ?? ''} placeholder="https://" className={campo} />
+                    </div>
+                  </div>
+                  <p className="text-xs text-mute">{n.metricsHint}</p>
+                  <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    {([
+                      ['seguidores', n.followers, c?.seguidores],
+                      ['alcance', n.reach, c?.alcance],
+                      ['interacciones', n.interactions, c?.interacciones],
+                      ['publicaciones', n.posts, c?.publicaciones],
+                    ] as const).map(([name, label, valor]) => (
+                      <div key={name}>
+                        <label htmlFor={`${r.id}-${puesto}-${name}`} className="mb-1 block text-xs text-mute">{label}</label>
+                        <input id={`${r.id}-${puesto}-${name}`} name={name} inputMode="numeric" pattern="[0-9.\s]*" maxLength={13} defaultValue={valor ?? ''} className={campo} />
+                      </div>
+                    ))}
+                  </div>
+                  <button className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night hover:opacity-90">{n.save}</button>
+                </form>
+              ) : null}
+              {puedeDecidir && c && (
+                <form action={quitarRed}>
+                  <input type="hidden" name="lang" value={lang} />
+                  <input type="hidden" name="red" value={r.id} />
+                  <input type="hidden" name="puesto" value={puesto} />
+                  <button className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-xs text-mute hover:bg-raised hover:text-ink">
+                    <Trash2 size={13} aria-hidden="true" /> {n.remove}
+                  </button>
+                </form>
+              )}
+            </div>
+          )
           return (
-            <details key={r.id} className="card group overflow-hidden" open={false} style={{ borderLeft: `4px solid ${r.color}` }}>
+            <details key={r.id} className="card group overflow-hidden" style={{ borderLeft: `4px solid ${r.color}` }}>
               <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3.5 sm:px-5 [&::-webkit-details-marker]:hidden">
                 <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full" style={{ background: r.color }} />
                 <span className="font-medium">{r.nombre}</span>
-                {c ? (
+                {cuentas.length > 0 ? (
                   <>
-                    <span className="min-w-0 truncate text-sm text-mute">{c.usuario}</span>
-                    {c.seguidores != null && (
+                    <span className="min-w-0 truncate text-sm text-mute">
+                      {cuentas.length === 1 ? cuentas[0].usuario : fmt(n.accountsCount, { n: cuentas.length })}
+                    </span>
+                    {seg > 0 && (
                       <span className="ml-auto text-sm tabular-nums">
-                        {num.format(c.seguidores)}
+                        {num.format(seg)}
                         {delta != null && delta !== 0 && (
                           <span className="ml-2 text-xs text-mute">{fmt(n.sinceLast, { n: `${delta > 0 ? '+' : ''}${num.format(delta)}` })}</span>
                         )}
@@ -115,53 +177,17 @@ export default async function RedesPage({
                 <ChevronDown size={16} className="shrink-0 text-mute transition-transform group-open:rotate-180" aria-hidden="true" />
               </summary>
 
-              <div className="space-y-4 border-t border-line px-4 py-4 sm:px-5">
-                {c && (
-                  <p className="text-xs text-mute">
-                    {fmt(n.updated, { fecha: new Date(c.actualizado_en).toLocaleDateString(localeInfo[lang].intl, { timeZone: 'America/Argentina/Buenos_Aires' }) })}
-                    {tasa != null && <> · {fmt(n.rate, { pct: tasa })}</>}
-                    {c.enlace && <> · <a href={c.enlace} target="_blank" rel="noopener noreferrer nofollow" className="underline">{c.enlace.replace(/^https:\/\//, '')}</a></>}
-                  </p>
-                )}
-                {puedeDecidir && (
-                  <form action={guardarRed} className="space-y-3">
-                    <input type="hidden" name="lang" value={lang} />
-                    <input type="hidden" name="red" value={r.id} />
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <div>
-                        <label htmlFor={`${r.id}-u`} className="mb-1 block text-xs text-mute">{n.handle}</label>
-                        <input id={`${r.id}-u`} name="usuario" required maxLength={100} defaultValue={c?.usuario ?? ''} className={campo} />
-                      </div>
-                      <div>
-                        <label htmlFor={`${r.id}-e`} className="mb-1 block text-xs text-mute">{n.link}</label>
-                        <input id={`${r.id}-e`} name="enlace" type="url" maxLength={300} defaultValue={c?.enlace ?? ''} placeholder="https://" className={campo} />
-                      </div>
-                    </div>
-                    <p className="text-xs text-mute">{n.metricsHint}</p>
-                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                      {([
-                        ['seguidores', n.followers, c?.seguidores],
-                        ['alcance', n.reach, c?.alcance],
-                        ['interacciones', n.interactions, c?.interacciones],
-                        ['publicaciones', n.posts, c?.publicaciones],
-                      ] as const).map(([name, label, valor]) => (
-                        <div key={name}>
-                          <label htmlFor={`${r.id}-${name}`} className="mb-1 block text-xs text-mute">{label}</label>
-                          <input id={`${r.id}-${name}`} name={name} inputMode="numeric" pattern="[0-9.\s]*" maxLength={13} defaultValue={valor ?? ''} className={campo} />
-                        </div>
-                      ))}
-                    </div>
-                    <button className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night hover:opacity-90">{n.save}</button>
-                  </form>
-                )}
-                {puedeDecidir && c && (
-                  <form action={quitarRed}>
-                    <input type="hidden" name="lang" value={lang} />
-                    <input type="hidden" name="red" value={r.id} />
-                    <button className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-xs text-mute hover:bg-raised hover:text-ink">
-                      <Trash2 size={13} aria-hidden="true" /> {n.remove}
-                    </button>
-                  </form>
+              <div className="space-y-3 border-t border-line px-4 py-4 sm:px-5">
+                {cuentas.map((c) => formulario(c, c.puesto))}
+                {cuentas.length === 0 && puedeDecidir && formulario(undefined, 1)}
+                {cuentas.length > 0 && libre && puedeDecidir && (
+                  <details className="group/mas">
+                    <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-line px-4 py-2 text-sm hover:bg-raised [&::-webkit-details-marker]:hidden">
+                      <Plus size={15} aria-hidden="true" /> {n.addAccount}
+                      <span className="text-xs text-mute">({cuentas.length}/{MAX_CUENTAS_POR_RED})</span>
+                    </summary>
+                    <div className="mt-3">{formulario(undefined, libre)}</div>
+                  </details>
                 )}
               </div>
             </details>
