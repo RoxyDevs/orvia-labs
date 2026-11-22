@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus, Sparkles, Trash2 } from 'lucide-react'
 import { cargarContexto } from '@/lib/panel/contexto'
-import { borrarProyectoUgc, guardarProyectoUgc, marcarSeguimientoUgc } from '../../acciones'
+import { borrarProyectoUgc, guardarProyectoUgc, marcarSeguimientoUgc, prepararMensajeMarca } from '../../acciones'
 import { ESTADOS_UGC, MONEDAS_UGC, fechaDeSeguimiento, totalesPorMoneda, type ProyectoUgc } from '@/lib/ugc'
 import { fmt, isLocale, localeInfo } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
 
 export const dynamic = 'force-dynamic'
 
-const MENSAJES = { guardado: 'saved', borrado: 'deleted', seguimiento: 'followMarked', limite: 'limit' } as const
+const MENSAJES = { guardado: 'saved', borrado: 'deleted', seguimiento: 'followMarked', limite: 'limit', mensajeListo: 'pitchDone' } as const
 const campo = 'w-full rounded-xl border border-line bg-night/60 px-4 py-2.5 text-sm outline-none focus:border-aurora-teal'
 // Un color por estado: siempre acompañado del nombre del estado.
 const COLOR: Record<string, string> = {
@@ -40,7 +40,8 @@ export default async function UgcPage({ params, searchParams }: { params: { lang
   const { abierto, cobrado } = totalesPorMoneda(proyectos)
 
   const msg = searchParams.msg
-  const textoMsg = msg === 'error' ? t.msg.error : msg && msg in MENSAJES ? u[MENSAJES[msg as keyof typeof MENSAJES]] : null
+  const GENERALES: Record<string, string> = { error: t.msg.error, off: t.msg.off, perfil: t.msg.needProfile, bloqueado: t.msg.locked, faltan: u.pitchMissing }
+  const textoMsg = msg && msg in GENERALES ? GENERALES[msg] : msg && msg in MENSAJES ? u[MENSAJES[msg as keyof typeof MENSAJES]] : null
   const resumenMonedas = (m: Map<string, number>) => Array.from(m).map(([mon, n]) => plata(n, mon)).join(' · ') || '—'
 
   const formulario = (p?: ProyectoUgc) => (
@@ -110,6 +111,56 @@ export default async function UgcPage({ params, searchParams }: { params: { lang
             <Plus size={16} aria-hidden="true" /> {u.add}
           </summary>
           <div className="border-t border-line p-5">{formulario()}</div>
+        </details>
+      )}
+
+
+      {puedeDecidir && (
+        <details className="card">
+          <summary className="flex cursor-pointer list-none items-center gap-2 p-5 text-sm font-medium [&::-webkit-details-marker]:hidden">
+            <Sparkles size={16} aria-hidden="true" /> {u.pitchTitle}
+          </summary>
+          <form action={prepararMensajeMarca} className="space-y-3 border-t border-line p-5">
+            <p className="text-sm text-mute">{u.pitchIntro}</p>
+            <input type="hidden" name="lang" value={lang} />
+            <div>
+              <label htmlFor="pm-marca" className="mb-1 block text-xs text-mute">{u.brand}</label>
+              <input id="pm-marca" name="marca" required maxLength={100} className={campo} />
+            </div>
+            <div>
+              <label htmlFor="pm-necesidad" className="mb-1 block text-xs text-mute">{u.pitchNeed}</label>
+              <textarea id="pm-necesidad" name="necesidad" required minLength={10} maxLength={400} rows={2} placeholder={u.pitchNeedPh} className={campo} />
+            </div>
+            <div>
+              <label htmlFor="pm-entregable" className="mb-1 block text-xs text-mute">{u.pitchDeliverable}</label>
+              <input id="pm-entregable" name="entregable" required minLength={5} maxLength={300} placeholder={u.pitchDeliverablePh} className={campo} />
+            </div>
+            <div>
+              <label htmlFor="pm-muestra" className="mb-1 block text-xs text-mute">{u.pitchSample}</label>
+              <input id="pm-muestra" name="muestra" maxLength={300} className={campo} />
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label htmlFor="pm-canal" className="mb-1 block text-xs text-mute">{u.pitchChannel}</label>
+                <select id="pm-canal" name="canal" className={campo}>
+                  <option value="email">Email</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="linkedin">LinkedIn</option>
+                  <option value="whatsapp">WhatsApp</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="pm-idioma" className="mb-1 block text-xs text-mute">{u.pitchLang}</label>
+                <select id="pm-idioma" name="idioma_mensaje" defaultValue={lang === 'pt' ? 'pt' : lang === 'es' ? 'es' : 'en'} className={campo}>
+                  <option value="es">Español</option>
+                  <option value="en">English</option>
+                  <option value="pt">Português</option>
+                </select>
+              </div>
+            </div>
+            <p className="text-xs text-mute">{u.pitchNote}</p>
+            <button className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night hover:opacity-90">{u.pitchButton}</button>
+          </form>
         </details>
       )}
 

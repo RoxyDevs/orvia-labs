@@ -1,11 +1,12 @@
 'use server'
 
+import { generarMensajeParaMarca } from '@/lib/agentes/pitch'
 import { ESTADOS_UGC, MONEDAS_UGC } from '@/lib/ugc'
 import { CAMPOS_PUB, REDES_IDS, type ResultadoPub } from '@/lib/redes'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-import { defaultLocale, isLocale, localizedPath } from '@/i18n/config'
+import { defaultLocale, fmt, isLocale, localizedPath } from '@/i18n/config'
 import { agenteContenidoActivo, generarIdeasDeContenido } from '@/lib/agentes/contenido'
 import { generarAnalisisDeRedes, hayDatos, type CuentaRed } from '@/lib/agentes/analisis'
 import { agenteRecepcionActivo, responderConsulta } from '@/lib/agentes/recepcion'
@@ -324,6 +325,62 @@ export async function guardarProyectoUgc(formData: FormData) {
   revalidatePath('/[lang]/panel', 'layout')
   if (error) return volverUgc(lang, error.message.includes('Límite') ? 'limite' : 'error')
   return volverUgc(lang, 'guardado')
+}
+
+const CANALES_PITCH = ['email', 'instagram', 'linkedin', 'whatsapp'] as const
+const IDIOMAS_PITCH = ['es', 'en', 'pt'] as const
+
+/** Prepara un borrador de mensaje a una marca y lo deja en Aprobaciones. Nada se envía solo. */
+export async function prepararMensajeMarca(formData: FormData) {
+  const lang = idioma(formData)
+  if (!agenteContenidoActivo()) return volverUgc(lang, 'off')
+  const canal = unoDe(formData.get('canal'), CANALES_PITCH, 'email')
+  const idiomaMensaje = unoDe(formData.get('idioma_mensaje'), IDIOMAS_PITCH, 'es')
+  const marca = recortar(formData.get('marca'), 100)
+  const necesidad = recortar(formData.get('necesidad'), 400)
+  const entregable = recortar(formData.get('entregable'), 300)
+  if (!marca || necesidad.length < 10 || entregable.length < 5) return volverUgc(lang, 'faltan')
+  const mia = await miCuenta()
+  if (!mia) return volverUgc(lang, 'error')
+  if (!(await accesoDe(mia.supabase, mia.cuenta)).ok) return volverUgc(lang, 'bloqueado')
+
+  const { data: perfil } = await mia.supabase
+    .from('perfiles').select('descripcion, tono, evitar, nicho, cara').eq('cuenta_id', mia.cuenta.id).maybeSingle()
+  if (!perfil || perfil.descripcion.trim().length < 10) return volverUgc(lang, 'perfil')
+
+  const { data: hayCupo, error: eCupo } = await mia.supabase.rpc('reservar_generacion', {
+    p_cuenta: mia.cuenta.id, p_agente: 'mensajes', p_limite: 10,
+  })
+  if (eCupo) return volverUgc(lang, 'error')
+  if (!hayCupo) return volverUgc(lang, 'limite')
+
+  let resultado = 'mensajeListo'
+  try {
+    const m = await generarMensajeParaMarca(
+      { marca, necesidad, entregable, muestra: recortar(formData.get('muestra'), 300), canal, idiomaMensaje },
+      perfil,
+    )
+    const u = getDictionary(lang).panel.ugc
+    const contenido = [
+      ...(m.asunto ? [`${u.pitchSubject}: ${m.asunto}`, ''] : []),
+      `${u.pitchFirst}:`,
+      m.mensaje,
+      '',
+      `${u.pitchFollow}:`,
+      m.seguimiento,
+    ].join('\n')
+    const { error } = await mia.supabase.rpc('proponer_aprobacion', {
+      p_cuenta: mia.cuenta.id,
+      p_canal: canal === 'email' ? 'otro' : canal,
+      p_titulo: fmt(u.pitchPrefix, { marca }).slice(0, 200),
+      p_contenido: contenido,
+    })
+    if (error) throw error
+  } catch {
+    resultado = 'error'
+  }
+  revalidatePath('/[lang]/panel', 'layout')
+  return volverUgc(lang, resultado)
 }
 
 export async function marcarSeguimientoUgc(formData: FormData) {
