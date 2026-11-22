@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { authConfigurada, supabaseAnonKey, supabaseUrl } from '@/lib/supabase/config'
+import { destinoSeguro } from '@/lib/destino'
 import { defaultLocale, isLocale, localizedPath, type Locale } from '@/i18n/config'
 
 /**
@@ -38,7 +39,16 @@ export async function middleware(request: NextRequest) {
   const enIngreso = rest === '/ingresar'
   if (!enPanel && !enIngreso) return response
 
-  const toLogin = () => remember(NextResponse.redirect(new URL(localizedPath(lang, '/ingresar'), request.url)))
+  // Si la sesión se cerró, volvemos a pedir ingreso avisando el motivo y guardando a dónde iba la persona.
+  const toLogin = () => {
+    const url = new URL(localizedPath(lang, '/ingresar'), request.url)
+    if (enPanel) {
+      url.searchParams.set('motivo', 'sesion')
+      const destino = destinoSeguro(rest)
+      if (destino) url.searchParams.set('volver', destino)
+    }
+    return remember(NextResponse.redirect(url))
+  }
   if (!authConfigurada) return enPanel ? toLogin() : response
 
   const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
@@ -62,11 +72,15 @@ export async function middleware(request: NextRequest) {
     const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
     const necesitaSegundoFactor = aal?.currentLevel !== 'aal2'
     if (necesitaSegundoFactor && !rest.startsWith('/panel/seguridad')) {
-      return remember(NextResponse.redirect(new URL(localizedPath(lang, '/panel/seguridad'), request.url)))
+      const url = new URL(localizedPath(lang, '/panel/seguridad'), request.url)
+      const destino = destinoSeguro(rest)
+      if (destino) url.searchParams.set('volver', destino)
+      return remember(NextResponse.redirect(url))
     }
   }
   if (enIngreso && user) {
-    return remember(NextResponse.redirect(new URL(localizedPath(lang, '/panel'), request.url)))
+    const destino = destinoSeguro(request.nextUrl.searchParams.get('volver')) ?? '/panel'
+    return remember(NextResponse.redirect(new URL(localizedPath(lang, destino), request.url)))
   }
   return response
 }

@@ -6,6 +6,7 @@ import Atras from '@/components/Atras'
 import { authConfigurada } from '@/lib/supabase/config'
 import { isLocale, localizedPath } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
+import { destinoSeguro } from '@/lib/destino'
 import FormularioIngreso from './FormularioIngreso'
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
@@ -18,7 +19,7 @@ export default function IngresarPage({
   searchParams,
 }: {
   params: { lang: string }
-  searchParams: { modo?: string }
+  searchParams: { modo?: string; motivo?: string; volver?: string }
 }) {
   if (!isLocale(params.lang)) notFound()
   const lang = params.lang
@@ -35,7 +36,13 @@ export default function IngresarPage({
         <h1 className="text-2xl font-semibold tracking-tight">{t.auth.title}</h1>
         <p className="mt-2 text-sm text-mute">{t.auth.intro}</p>
         {authConfigurada ? (
-          <FormularioIngreso lang={lang} t={t.auth} modoInicial={searchParams.modo === 'crear' ? 'crear' : 'ingresar'} />
+          <FormularioIngreso
+            lang={lang}
+            t={t.auth}
+            modoInicial={searchParams.modo === 'crear' ? 'crear' : 'ingresar'}
+            sesionCerrada={searchParams.motivo === 'sesion'}
+            volver={destinoSeguro(searchParams.volver)}
+          />
         ) : (
           <p className="mt-6 rounded-xl border border-line p-4 text-sm text-mute">{t.auth.notConfigured}</p>
         )}

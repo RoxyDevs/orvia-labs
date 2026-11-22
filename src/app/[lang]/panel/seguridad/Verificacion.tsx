@@ -9,7 +9,7 @@ import type { Dictionary } from '@/i18n/dictionaries/es'
 
 type Estado = { tipo: 'cargando' } | { tipo: 'alta'; id: string; qr: string; secreto: string } | { tipo: 'verificar'; id: string }
 
-export default function Verificacion({ lang, t }: { lang: Locale; t: Dictionary['auth'] }) {
+export default function Verificacion({ lang, t, volver }: { lang: Locale; t: Dictionary['auth']; volver: string | null }) {
   const router = useRouter()
   const [estado, setEstado] = useState<Estado>({ tipo: 'cargando' })
   const [codigo, setCodigo] = useState('')
@@ -39,7 +39,7 @@ export default function Verificacion({ lang, t }: { lang: Locale; t: Dictionary[
     if (e1 || !reto) return setError(t.mfaChallengeError)
     const { error: e2 } = await supabase.auth.mfa.verify({ factorId: estado.id, challengeId: reto.id, code: codigo.trim() })
     if (e2) return setError(t.mfaWrong)
-    router.replace(localizedPath(lang, '/panel'))
+    router.replace(localizedPath(lang, volver ?? '/panel'))
     router.refresh()
   }
 

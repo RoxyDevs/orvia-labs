@@ -47,3 +47,9 @@ Cómo está protegido:
 - Recepción: busca en `conocimiento` (texto completo en español, `buscar_conocimiento`), y si hay documentos relacionados le pide al modelo una respuesta usando solo esos documentos. Si no hay documentos, no llama al modelo y deriva a una persona. Siempre queda "pendiente" en Aprobaciones.
 - Cupo: 20 consultas por cuenta cada 24 h (se reserva antes de llamar al modelo). Usa la misma `ANTHROPIC_API_KEY`.
 - El mensaje del cliente y los documentos se tratan como datos, nunca como instrucciones.
+
+## Sesiones y reingreso
+
+- Cuando la sesión se cierra, el panel redirige a `/ingresar?motivo=sesion&volver=<ruta>`: avisa el motivo y, al volver a ingresar (y pasar el segundo factor), lleva a la pantalla donde estaba. `volver` solo acepta rutas internas del panel (`src/lib/destino.ts`); cualquier otra cosa se ignora.
+- En cada dispositivo se recuerda únicamente el correo del último ingreso exitoso (`localStorage`, clave `orvia:ultimo-ingreso`), nunca la contraseña ni tokens. La pantalla ofrece "Continuar como r***@…" y "Usar otra cuenta" (que borra el recuerdo).
+- Si las sesiones se cierran antes de lo esperado, revisar en Supabase → Authentication → Sessions que no haya "Time-box user sessions" ni "Inactivity timeout" configurados (algunas son de planes pagos), y que se use siempre el mismo dominio (orvia-ia.vercel.app): las cookies no se comparten entre dominios.
