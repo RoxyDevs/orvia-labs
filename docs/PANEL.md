@@ -53,3 +53,12 @@ Cómo está protegido:
 - Cuando la sesión se cierra, el panel redirige a `/ingresar?motivo=sesion&volver=<ruta>`: avisa el motivo y, al volver a ingresar (y pasar el segundo factor), lleva a la pantalla donde estaba. `volver` solo acepta rutas internas del panel (`src/lib/destino.ts`); cualquier otra cosa se ignora.
 - En cada dispositivo se recuerda únicamente el correo del último ingreso exitoso (`localStorage`, clave `orvia:ultimo-ingreso`), nunca la contraseña ni tokens. La pantalla ofrece "Continuar como r***@…" y "Usar otra cuenta" (que borra el recuerdo).
 - Si las sesiones se cierran antes de lo esperado, revisar en Supabase → Authentication → Sessions que no haya "Time-box user sessions" ni "Inactivity timeout" configurados (algunas son de planes pagos), y que se use siempre el mismo dominio (orvia-ia.vercel.app): las cookies no se comparten entre dominios.
+
+## Recuperar contraseña
+
+- Flujo: `/recuperar` (pide el correo) → correo de Supabase → `/auth/callback?next=restablecer` → `/restablecer` (contraseña nueva). Si la cuenta tiene segundo factor, `/restablecer` también pide el código de la app antes de cambiar la contraseña: el correo solo no alcanza para tomar una cuenta.
+- `/recuperar` responde lo mismo exista o no el correo (no revela qué correos tienen cuenta). El ingreso también usa un mensaje único ("Correo o contraseña incorrectos") y ofrece crear cuenta o recuperar la contraseña.
+- El enlace usa PKCE: hay que abrirlo en el mismo navegador donde se pidió. Si no, `/recuperar?enlace=invalido` explica qué hacer.
+- **Configuración obligatoria en Supabase** (Authentication → URL Configuration): Site URL `https://orvia-ia.vercel.app` y en Redirect URLs `https://orvia-ia.vercel.app/auth/callback`.
+- **Antes de abrir a clientes:** el correo que envía Supabase por defecto solo llega a los miembros del equipo del proyecto y tiene un límite muy bajo por hora. Hay que configurar un SMTP propio (Authentication → Emails → SMTP Settings), con dominio verificado y SPF/DKIM/DMARC. Es el mismo proveedor que se va a usar para las novedades por correo. Sin eso, ni la confirmación de cuenta ni la recuperación de contraseña le llegan a nadie que no sea del equipo.
+- Pendiente: códigos de recuperación del segundo factor (si se pierde el celular hoy no hay forma de reingresar sin intervención manual).

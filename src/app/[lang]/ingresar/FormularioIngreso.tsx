@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/browser'
 import { localizedPath, type Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries/es'
@@ -122,8 +123,18 @@ export default function FormularioIngreso({
           autoComplete={modo === 'crear' ? 'new-password' : 'current-password'} value={clave}
           onChange={(e) => setClave(e.target.value)} className={campo} />
         {modo === 'crear' && <p className="mt-1.5 text-xs text-mute">{t.passwordHint}</p>}
+        {modo === 'ingresar' && (
+          <Link href={localizedPath(lang, '/recuperar')} className="mt-2 inline-block text-xs text-mute underline hover:text-ink">
+            {t.forgot}
+          </Link>
+        )}
       </div>
-      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+      {error && (
+        <div role="alert" className="space-y-1.5 text-sm">
+          <p className="text-red-400">{error}</p>
+          {modo === 'ingresar' && error === t.errorSignIn && <p className="text-xs text-mute">{t.signInHelp}</p>}
+        </div>
+      )}
       {aviso && <p role="status" className="text-sm text-aurora-teal">{aviso}</p>}
       <button disabled={cargando}
         className="w-full rounded-full bg-ink px-6 py-3 text-sm font-semibold text-night transition-opacity hover:opacity-90 disabled:opacity-50">
