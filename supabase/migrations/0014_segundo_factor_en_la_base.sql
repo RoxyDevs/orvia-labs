@@ -6,8 +6,9 @@
 --    Ahora: toda tabla y toda función de usuario exigen una sesión verificada con segundo factor ("aal2").
 -- 2) El registro de actividad ya no se puede saltear: se quita el UPDATE directo sobre `aprobaciones`
 --    (las decisiones pasan solo por `decidir_aprobacion` / `reabrir_aprobacion`, que anotan quién y cuándo).
--- 3) Una cuenta por persona: `crear_cuenta` ya no se puede llamar varias veces (cada llamada daba otra prueba gratis
---    y el panel no tiene selector de cuenta).
+-- 3) Prueba gratis una sola vez por persona: una persona puede crear varias organizaciones (agencias, consultores,
+--    varios negocios), pero solo la primera trae los 3 días gratis. Antes cada llamada a `crear_cuenta` daba otra prueba.
+--    Lo garantiza un índice único (no solo un IF), así que dos pedidos simultáneos tampoco obtienen dos pruebas.
 --
 -- No cambia datos. Las funciones que usa solo el servidor con la clave de servicio (aviso de pago, baja de correos)
 -- no dependen de la sesión de una persona y siguen igual.
@@ -21,6 +22,10 @@ language sql stable set search_path = public as $$
 $$;
 revoke all on function public.sesion_aal2() from public, anon;
 grant execute on function public.sesion_aal2() to authenticated, service_role;
+
+-- Las funciones de permiso se usan dentro de las políticas: las ejecuta la persona con sesión, nunca anon.
+revoke all on function public.es_miembro(uuid), public.puede_editar(uuid) from public, anon;
+grant execute on function public.es_miembro(uuid), public.puede_editar(uuid) to authenticated, service_role;
 
 -- Las dos funciones de permiso que usan todas las políticas y funciones: ahora además piden aal2.
 create or replace function public.es_miembro(c uuid) returns boolean
@@ -54,18 +59,34 @@ end $$;
 
 -- Funciones que verificaban permisos sin pasar por es_miembro/puede_editar.
 
+-- Quién creó cada cuenta y si se llevó la prueba gratis. Una sola prueba por persona, garantizada por la base.
+alter table public.cuentas
+  add column creada_por uuid references auth.users(id) on delete set null,
+  add column con_prueba boolean not null default false;
+update public.cuentas c set creada_por = m.usuario_id
+  from public.miembros m
+  where m.cuenta_id = c.id and m.rol = 'dueno' and c.creada_por is null;
+create unique index cuentas_una_prueba_por_persona on public.cuentas (creada_por) where con_prueba;
+
 create or replace function public.crear_cuenta(p_nombre text) returns uuid
 language plpgsql security definer set search_path = public as $$
-declare nueva uuid;
+declare nueva uuid; propias int; con_prueba_nueva boolean;
 begin
   if auth.uid() is null or not public.sesion_aal2() then raise exception 'Sin permiso'; end if;
-  -- Una cuenta por persona mientras el panel no tenga selector de cuenta ni invitaciones.
-  if exists (select 1 from public.miembros where usuario_id = auth.uid()) then
-    raise exception 'Ya tenés una cuenta';
-  end if;
-  insert into public.cuentas (nombre) values (trim(p_nombre)) returning id into nueva;
+  -- Serializa las altas de una misma persona: dos pedidos simultáneos no ven el mismo conteo.
+  perform pg_advisory_xact_lock(hashtextextended('crear_cuenta:' || auth.uid()::text, 0));
+  select count(*) into propias from public.miembros where usuario_id = auth.uid() and rol = 'dueno';
+  if propias >= 5 then raise exception 'Límite de cuentas'; end if;
+  -- Solo la primera organización de la persona trae prueba gratis; las demás empiezan vencidas y necesitan plan.
+  con_prueba_nueva := propias = 0 and not exists (
+    select 1 from public.cuentas where creada_por = auth.uid() and con_prueba);
+  insert into public.cuentas (nombre, creada_por, con_prueba, prueba_hasta)
+    values (trim(p_nombre), auth.uid(), con_prueba_nueva,
+            case when con_prueba_nueva then now() + interval '3 days' else now() end)
+    returning id into nueva;
   insert into public.miembros (cuenta_id, usuario_id, rol) values (nueva, auth.uid(), 'dueno');
-  insert into public.registro (cuenta_id, usuario_id, accion) values (nueva, auth.uid(), 'cuenta_creada');
+  insert into public.registro (cuenta_id, usuario_id, accion, detalle)
+    values (nueva, auth.uid(), 'cuenta_creada', jsonb_build_object('con_prueba', con_prueba_nueva));
   return nueva;
 end $$;
 

@@ -47,7 +47,23 @@ select public.guardar_novedades(true, 'prueba');
 do $$ begin
   perform prueba.igual((select count(*) from public.aprobaciones), 1, 'A ve su aprobación');
   perform prueba.igual((select count(*) from public.conocimiento), 1, 'A ve su conocimiento');
-  perform prueba.debe_fallar($q$ select public.crear_cuenta('Segunda de A') $q$, 'una segunda cuenta para la misma persona');
+  perform prueba.debe_fallar($q$ update public.registro set accion = 'borrado' $q$, 'la dueña edita el registro');
+  perform prueba.debe_fallar($q$ delete from public.registro $q$, 'la dueña borra el registro');
+end $$;
+
+-- ---------- Varias organizaciones por persona, pero una sola prueba gratis ----------
+select set_config('prueba.cuenta_a2', public.crear_cuenta('Segundo negocio de A')::text, false);
+do $$
+declare a2 uuid := current_setting('prueba.cuenta_a2')::uuid;
+begin
+  perform prueba.igual((select count(*) from public.cuentas where id = current_setting('prueba.cuenta_a')::uuid and prueba_hasta > now()), 1, 'la primera cuenta tiene prueba');
+  perform prueba.igual((select count(*) from public.cuentas where id = a2 and prueba_hasta > now()), 0, 'la segunda cuenta no tiene prueba');
+  perform prueba.igual((select count(*) from public.cuentas), 2, 'A ve sus dos cuentas');
+  perform public.crear_cuenta('Tercero de A');
+  perform public.crear_cuenta('Cuarto de A');
+  perform public.crear_cuenta('Quinto de A');
+  perform prueba.debe_fallar($q$ select public.crear_cuenta('Sexto de A') $q$, 'más de 5 cuentas propias');
+  perform prueba.igual((select count(*) from public.cuentas where prueba_hasta > now()), 1, 'una sola prueba entre las 5 cuentas');
 end $$;
 
 -- ---------- Sin segundo factor (aal1): no ve ni toca nada, ni siquiera lo propio ----------
@@ -76,6 +92,22 @@ begin
 end $$;
 
 -- ---------- B (con segundo factor) contra la cuenta de A ----------
+-- Foto de la cuenta de A antes de los intentos de B: después se verifica que no cambió nada.
+reset role;
+select set_config('prueba.huella_a', (
+  select md5(string_agg(x, '|' order by x)) from (
+    select 'r:' || id || accion || detalle::text as x from public.registro where cuenta_id = current_setting('prueba.cuenta_a')::uuid
+    union all select 'u:' || id from public.uso_agentes where cuenta_id = current_setting('prueba.cuenta_a')::uuid
+    union all select 'a:' || id || estado || coalesce(decidida_por::text, '') from public.aprobaciones where cuenta_id = current_setting('prueba.cuenta_a')::uuid
+    union all select 'k:' || id || titulo || contenido from public.conocimiento where cuenta_id = current_setting('prueba.cuenta_a')::uuid
+    union all select 'p:' || descripcion from public.perfiles where cuenta_id = current_setting('prueba.cuenta_a')::uuid
+    union all select 'g:' || id || marca || estado from public.proyectos_ugc where cuenta_id = current_setting('prueba.cuenta_a')::uuid
+    union all select 'n:' || red || puesto || usuario from public.redes_sociales where cuenta_id = current_setting('prueba.cuenta_a')::uuid
+    union all select 's:' || estado from public.suscripciones where cuenta_id = current_setting('prueba.cuenta_a')::uuid
+    union all select 'm:' || usuario_id || rol from public.miembros where cuenta_id = current_setting('prueba.cuenta_a')::uuid
+    union all select 'c:' || nombre || plan from public.cuentas where id = current_setting('prueba.cuenta_a')::uuid
+  ) t), false);
+set role authenticated;
 select prueba.sesion('bbbbbbbb-0000-4000-8000-000000000002', 'aal2');
 select set_config('prueba.cuenta_b', public.crear_cuenta('Negocio B')::text, false);
 do $$
@@ -134,11 +166,29 @@ begin
   perform prueba.igual((select count(*) from public.registro where accion = 'aprobacion_aprobada' and detalle ->> 'aprobacion_id' = apr::text), 1, 'la decisión queda en el registro');
 end $$;
 
--- ---------- Los datos de A siguen intactos ----------
+-- ---------- Los datos de A siguen intactos: ningún intento rechazado dejó efectos ----------
 reset role;
 do $$
 declare a uuid := current_setting('prueba.cuenta_a')::uuid;
 begin
+  if current_setting('prueba.huella_a') is distinct from (
+    select md5(string_agg(x, '|' order by x)) from (
+      select 'r:' || id || accion || detalle::text as x from public.registro where cuenta_id = a
+      union all select 'u:' || id from public.uso_agentes where cuenta_id = a
+      union all select 'a:' || id || estado || coalesce(decidida_por::text, '') from public.aprobaciones where cuenta_id = a
+      union all select 'k:' || id || titulo || contenido from public.conocimiento where cuenta_id = a
+      union all select 'p:' || descripcion from public.perfiles where cuenta_id = a
+      union all select 'g:' || id || marca || estado from public.proyectos_ugc where cuenta_id = a
+      union all select 'n:' || red || puesto || usuario from public.redes_sociales where cuenta_id = a
+      union all select 's:' || estado from public.suscripciones where cuenta_id = a
+      union all select 'm:' || usuario_id || rol from public.miembros where cuenta_id = a
+      union all select 'c:' || nombre || plan from public.cuentas where id = a
+    ) t) then
+    raise exception 'FALLO: los intentos rechazados de B cambiaron algo en la cuenta de A (registro, cupos o datos)';
+  end if;
+  -- La base garantiza una sola prueba por persona aunque dos altas lleguen a la vez.
+  perform prueba.debe_fallar(format($q$ insert into public.cuentas (nombre, creada_por, con_prueba) values ('Carrera', %L, true) $q$,
+    'aaaaaaaa-0000-4000-8000-000000000001'), 'segunda prueba gratis para la misma persona (índice único)');
   perform prueba.igual((select count(*) from public.aprobaciones where cuenta_id = a and estado = 'pendiente'), 1, 'aprobación de A intacta');
   perform prueba.igual((select count(*) from public.conocimiento where cuenta_id = a), 1, 'conocimiento de A intacto');
   perform prueba.igual((select count(*) from public.perfiles where cuenta_id = a and descripcion = 'Descripción de A'), 1, 'perfil de A intacto');
