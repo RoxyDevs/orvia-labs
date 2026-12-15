@@ -66,13 +66,22 @@ alter table public.cuentas
 update public.cuentas c set creada_por = m.usuario_id
   from public.miembros m
   where m.cuenta_id = c.id and m.rol = 'dueno' and c.creada_por is null;
+-- Toda cuenta anterior a esta migración ya tuvo su prueba de 3 días: se marca la más antigua de cada persona
+-- para que nadie que ya existe reciba una prueba gratis extra al crear su próxima organización.
+update public.cuentas c set con_prueba = true
+  where c.creada_por is not null
+    and c.id = (select c2.id from public.cuentas c2 where c2.creada_por = c.creada_por order by c2.creada_en, c2.id limit 1);
 create unique index cuentas_una_prueba_por_persona on public.cuentas (creada_por) where con_prueba;
 
 create or replace function public.crear_cuenta(p_nombre text) returns uuid
 language plpgsql security definer set search_path = public as $$
-declare nueva uuid; propias int; con_prueba_nueva boolean;
+declare nueva uuid; propias int; con_prueba_nueva boolean; v_nombre text := btrim(p_nombre);
 begin
   if auth.uid() is null or not public.sesion_aal2() then raise exception 'Sin permiso'; end if;
+  -- La función se puede llamar directo por la API: valida sus argumentos aunque la web ya lo haga.
+  if v_nombre is null or char_length(v_nombre) not between 2 and 120 or v_nombre ~ '[[:cntrl:]]' then
+    raise exception 'Nombre inválido';
+  end if;
   -- Serializa las altas de una misma persona: dos pedidos simultáneos no ven el mismo conteo.
   perform pg_advisory_xact_lock(hashtextextended('crear_cuenta:' || auth.uid()::text, 0));
   select count(*) into propias from public.miembros where usuario_id = auth.uid() and rol = 'dueno';
@@ -81,7 +90,7 @@ begin
   con_prueba_nueva := propias = 0 and not exists (
     select 1 from public.cuentas where creada_por = auth.uid() and con_prueba);
   insert into public.cuentas (nombre, creada_por, con_prueba, prueba_hasta)
-    values (trim(p_nombre), auth.uid(), con_prueba_nueva,
+    values (v_nombre, auth.uid(), con_prueba_nueva,
             case when con_prueba_nueva then now() + interval '3 days' else now() end)
     returning id into nueva;
   insert into public.miembros (cuenta_id, usuario_id, rol) values (nueva, auth.uid(), 'dueno');

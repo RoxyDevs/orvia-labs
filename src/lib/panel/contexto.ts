@@ -29,6 +29,9 @@ export const cargarContexto = cache(async (langParam: string) => {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user) redirect(login)
+  // Defensa en profundidad: además del middleware y de la base, el servidor del panel exige el segundo factor.
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
+  if (aal?.currentLevel !== 'aal2') redirect(localizedPath(lang, '/panel/seguridad'))
 
   const { data: miembros } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').order('creado_en', { ascending: true }).limit(1)
   const cuenta = (miembros?.[0]?.cuentas ?? null) as Cuenta | null

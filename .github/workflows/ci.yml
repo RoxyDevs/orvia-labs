@@ -21,6 +21,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      # Sin red: verifica el TOTP y que el script de staging no cuente errores como pruebas aprobadas.
+      - run: node scripts/test-staging.mjs --autoprueba
 
   # Aplica todas las migraciones sobre un Postgres vacío y prueba aislamiento entre cuentas,
   # segundo factor exigido en la base y registro de actividad (supabase/tests).
