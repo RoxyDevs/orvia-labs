@@ -68,6 +68,16 @@ for t in supabase/tests/0[1-9]*.sql; do
   "${PSQL[@]}" -d "$DB" -f "$t"
 done
 
+# El inventario detecta una sobrecarga nueva con el nombre de una función ya inventariada.
+echo "prueba: sobrecarga no inventariada"
+"${PSQL[@]}" -d "$DB" -c "create function public.crear_cuenta(p_nombre text, p_plan text) returns uuid language sql security definer set search_path = public as 'select null::uuid'" -c "revoke all on function public.crear_cuenta(text, text) from public, anon"
+if SALIDA=$("${PSQL[@]}" -d "$DB" -f supabase/tests/02_funciones_privilegiadas.sql 2>&1); then
+  echo "FALLO: una sobrecarga de crear_cuenta pasó el inventario"; exit 1
+fi
+echo "$SALIDA" | grep -q "crear_cuenta(text,text) es security definer y no está en el inventario" || { echo "FALLO: el inventario falló por otro motivo: $SALIDA"; exit 1; }
+"${PSQL[@]}" -d "$DB" -c "drop function public.crear_cuenta(text, text)"
+echo "OK: una sobrecarga nueva (crear_cuenta(text, text)) hace fallar el inventario"
+
 # Concurrencia: 8 altas simultáneas de la misma persona nueva deben dejar 5 organizaciones y una sola prueba gratis.
 echo "prueba: altas simultáneas de cuenta"
 "${PSQL[@]}" -d "$DB" -c "insert into auth.users values ('cccccccc-0000-4000-8000-000000000003', 'c@prueba.test')"

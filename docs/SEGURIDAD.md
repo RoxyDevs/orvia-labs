@@ -54,9 +54,9 @@ Sacado de la base con todas las migraciones (`pg_proc.prosecdef`). Todas fijan `
 | Altas simultáneas: 5 organizaciones, 1 prueba | `test-db.sh` | Simulado | Pasa |
 | `crear_cuenta` por API con argumentos inválidos (nulo, vacío, 1 o 121 letras, caracteres de control) | `04` | Simulado | Pasa |
 | 0014 sobre datos existentes; rollback idéntico al esquema previo | `test-db.sh` + `tests/migracion/` | Simulado | Pasa |
-| Toda función `security definer` nueva sin pruebas de comportamiento hace fallar CI | `02` | Simulado | Pasa |
+| Toda función `security definer` (incluida una sobrecarga con el mismo nombre) se identifica por firma exacta; una no inventariada hace fallar CI | `02` + `test-db.sh` (crea una sobrecarga y verifica que falle) | Simulado | Pasa |
 | Toda tabla con RLS + política `aal2`; toda función con `search_path` y sin `anon` | `01`, `02` | Simulado | Pasa |
-| TOTP real, refresh de sesión, PostgREST/RPC reales, A/B, `aal1` | `npm run test:staging` | **Supabase real** | **Escrito, nunca ejecutado (no hay staging)** |
+| TOTP real, niveles `aal1`/`aal2` explícitos, refresh, PostgREST/RPC reales, A/B, con control positivo y solo errores de autorización como rechazo | `npm run test:staging` | **Supabase real** | **Escrito, nunca ejecutado (no hay staging)**. Su lógica sí se verifica sin red en CI (`--autoprueba`: vectores TOTP de la RFC 6238 y 4 casos trampa que no deben contar como aprobados) |
 | Cookies, navegación, cierre de sesión en el navegador | Manual (`docs/STAGING_Y_BACKUPS.md`) | Real | **No ejecutado** |
 
 Las pruebas detectan regresiones: sin 0014 fallan, sin el bloqueo la de concurrencia falla de forma intermitente, y
