@@ -79,8 +79,8 @@ Toda tabla nueva tiene que llevar `enable row level security` y la política `re
 
 | Nivel | Qué cubre | Estado |
 | --- | --- | --- |
-| Pruebas simuladas (CI, `npm run test:db`) | Postgres 16 vacío + todas las migraciones + `00_auth_simulado.sql` (roles, `auth.uid()`, `auth.jwt()` imitados). Aislamiento entre cuentas, sesión `aal1`, registro inalterable, intentos rechazados sin efectos, una prueba gratis por persona con 8 altas simultáneas, inventario de funciones `security definer`, RLS en toda tabla. | Hecho, corre en cada PR |
-| Pruebas en Supabase real (staging) | MFA y nivel `aal2` reales, refresh de sesión, cookies, PostgREST y RPC reales, storage. | **Pendiente. Bloquea producción.** |
+| Pruebas simuladas (CI, `npm run test:db`) | Postgres 16 vacío + todas las migraciones + `00_auth_simulado.sql` (roles, `auth.uid()`, `auth.jwt()` imitados). Aislamiento entre cuentas, sesión `aal1`, registro inalterable, intentos rechazados sin efectos, una prueba gratis por persona con 8 altas simultáneas, inventario de funciones `security definer`, RLS en toda tabla, roles lector/editor/dueña, miembros revocados, parámetros manipulados, 0014 sobre datos existentes y vuelta atrás. | Hecho, corre en cada PR |
+| Pruebas en Supabase real (staging) | MFA y nivel `aal2` reales, refresh de sesión, PostgREST y RPC reales. Script listo: `npm run test:staging` (se niega a correr contra producción). | **Escrito, nunca ejecutado (no hay staging). Bloquea producción.** |
 | Prueba manual del panel | Ingreso con código, generar, aprobar, plan, recuperar contraseña. | Pendiente (vista previa de Vercel + staging) |
 | Dependencias | `npm audit` en CI: producción sin ningún aviso; desarrollo desde "high". Cero avisos no significa cero vulnerabilidades. | Hecho |
 
@@ -92,14 +92,10 @@ Toda tabla nueva tiene que llevar `enable row level security` y la política `re
 2. **Recuperación del segundo factor:** hoy si se pierde el celular solo se recupera a mano. Diseñar códigos de recuperación de un solo uso (guardados con hash), con límite de intentos, registro en auditoría y aviso por correo. Sin ningún atajo general que saltee `aal2`.
 3. **Cobertura de autorización:** extender las pruebas a vistas, buckets de storage y RPC nuevas a medida que existan.
 
-## Plan de migración de 0014 (cuando staging esté listo)
+## Plan de migración de 0014
 
-1. Backup de producción y verificación de que se puede restaurar.
-2. Ejecutar 0014 en staging y repetir las pruebas reales del punto anterior.
-3. Verificar en producción que toda persona con cuenta tiene el segundo factor activo (`auth.mfa_factors` con estado `verified`); quien no lo tenga lo va a configurar en `/panel/seguridad`, como hoy.
-4. Mergear y desplegar el código, después ejecutar 0014 en producción, después ingresar con el código y revisar Aprobaciones, Equipo y Plan.
-5. Vuelta atrás si algo falla: `supabase/rollback/0014_revertir.sql` (quita las políticas de segundo factor y vuelve a dejar el control solo en la web, sin borrar datos). Probarlo también en staging.
+Checklist, orden de despliegue, backups y guía de staging: `docs/STAGING_Y_BACKUPS.md`. Capas, inventario de funciones, matriz de pruebas, impacto sobre cuentas existentes y consecuencias del rollback: `docs/SEGURIDAD.md`.
 
 ## Pruebas de la base
 
-`npm run test:db` crea una base vacía, aplica todas las migraciones en orden y corre `supabase/tests/` y la prueba de altas simultáneas. Necesita `psql` y un Postgres 15+ como superusuario (variables `PGHOST`, `PGUSER`, `PGPASSWORD`). En GitHub corre en cada PR (job `base-de-datos`).
+`npm run test:db` crea bases nuevas con nombre único (nunca borra una base que no creó), aplica todas las migraciones en orden y corre `supabase/tests/` y la prueba de altas simultáneas. Necesita `psql` y un Postgres 15+ como superusuario (variables `PGHOST`, `PGUSER`, `PGPASSWORD`). En GitHub corre en cada PR (job `base-de-datos`).
