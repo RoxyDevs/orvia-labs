@@ -150,13 +150,22 @@ async function crearPersona(etiqueta) {
 async function limpiar() {
   for (const id of creadas) {
     const m = await admin.from('miembros').select('cuenta_id').eq('usuario_id', id)
-    if (m.error) console.error(`Limpieza: no se pudieron leer las organizaciones de ${id}: ${m.error.message}`)
+    if (m.error) {
+      fallas++
+      console.error(`Limpieza: no se pudieron leer las organizaciones de ${id}: ${m.error.message}`)
+    }
     for (const { cuenta_id } of m.data ?? []) {
       const d = await admin.from('cuentas').delete().eq('id', cuenta_id).eq('creada_por', id)
-      if (d.error) console.error(`Limpieza: no se pudo borrar la organización ${cuenta_id}: ${d.error.message}`)
+      if (d.error) {
+        fallas++
+        console.error(`Limpieza: no se pudo borrar la organización ${cuenta_id}: ${d.error.message}`)
+      }
     }
     const { error } = await admin.auth.admin.deleteUser(id)
-    if (error) console.error(`Limpieza: no se pudo borrar la persona ${id}: ${error.message}`)
+    if (error) {
+      fallas++
+      console.error(`Limpieza: no se pudo borrar la persona ${id}: ${error.message}`)
+    }
   }
   // Verificación: no queda nada de esta ejecución.
   let quedan = 0
@@ -164,6 +173,7 @@ async function limpiar() {
     const u = await admin.auth.admin.getUserById(id)
     if (u.data?.user) quedan++
     const c = await admin.from('cuentas').select('id').eq('creada_por', id)
+    if (c.error) quedan++ // si no se puede verificar, no se da por limpio
     quedan += c.data?.length ?? 0
   }
   comprobar(quedan === 0, `limpieza: no quedan personas ni organizaciones de la ejecución ${EJECUCION}`,
