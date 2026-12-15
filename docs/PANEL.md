@@ -19,7 +19,7 @@ muestra "no activado".
 - Cabeceras de seguridad en `next.config.mjs`; cierre de sesión solo por POST; mensajes de error que no revelan si un correo existe.
 
 ## Pendiente antes de lanzar (checklist)
-- [ ] Prueba automática de aislamiento (usuario A no lee datos de B) con pgTAP o script.
+- [x] Prueba automática de aislamiento (usuario A no lee datos de B): `npm run test:db`, también en CI.
 - [ ] Límite de intentos y CAPTCHA en el alta (Supabase: Auth → Rate limits / Attack protection).
 - [ ] Códigos de recuperación del segundo factor y llaves de acceso (passkeys).
 - [ ] Correos de confirmación con el dominio propio (SMTP propio).
@@ -62,3 +62,18 @@ Cómo está protegido:
 - **Configuración obligatoria en Supabase** (Authentication → URL Configuration): Site URL `https://orvia-ia.vercel.app` y en Redirect URLs `https://orvia-ia.vercel.app/auth/callback`.
 - **Antes de abrir a clientes:** el correo que envía Supabase por defecto solo llega a los miembros del equipo del proyecto y tiene un límite muy bajo por hora. Hay que configurar un SMTP propio (Authentication → Emails → SMTP Settings), con dominio verificado y SPF/DKIM/DMARC. Es el mismo proveedor que se va a usar para las novedades por correo. Sin eso, ni la confirmación de cuenta ni la recuperación de contraseña le llegan a nadie que no sea del equipo.
 - Pendiente: códigos de recuperación del segundo factor (si se pierde el celular hoy no hay forma de reingresar sin intervención manual).
+
+## Seguridad fase 0 (migración 0014)
+
+Ejecutar `supabase/migrations/0014_segundo_factor_en_la_base.sql` en el SQL Editor (después de 0013). Qué cambia:
+- **El segundo factor lo exige también la base.** Todas las tablas tienen la política restrictiva `requiere_segundo_factor` y las funciones de permiso (`es_miembro`, `puede_editar`) piden una sesión `aal2`. Con solo correo y contraseña, la API de Supabase devuelve 0 filas y rechaza cualquier escritura, aunque alguien la llame directo con la clave pública.
+- **El registro no se puede saltear.** Se quitó el UPDATE directo sobre `aprobaciones`; las decisiones pasan solo por `decidir_aprobacion` y `reabrir_aprobacion`, que anotan quién y cuándo.
+- **Una cuenta por persona.** `crear_cuenta` rechaza una segunda cuenta (antes cada llamada daba otra prueba gratis). El panel toma la cuenta más antigua de la persona, siempre la misma.
+
+Toda tabla nueva tiene que llevar `enable row level security` y la política `requiere_segundo_factor`; la prueba automática falla si falta.
+
+## Pruebas de la base
+
+`npm run test:db` crea una base vacía, aplica todas las migraciones en orden y corre `supabase/tests/`: aislamiento entre cuentas (lecturas y escrituras de B sobre A), sesión sin segundo factor, registro de actividad y RLS en todas las tablas. Necesita `psql` y un Postgres 15+ como superusuario (variables `PGHOST`, `PGUSER`, `PGPASSWORD`). En GitHub corre en cada PR (job `base-de-datos`).
+
+Límite: `supabase/tests/00_auth_simulado.sql` reproduce solo lo mínimo de la autenticación de Supabase (roles, `auth.uid()`, `auth.jwt()`). No se ejecuta nunca en Supabase. Conviene repetir estas pruebas contra un proyecto Supabase de pruebas antes de cada migración importante.

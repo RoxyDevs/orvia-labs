@@ -30,7 +30,7 @@ export const cargarContexto = cache(async (langParam: string) => {
   } = await supabase.auth.getUser()
   if (!user) redirect(login)
 
-  const { data: miembros } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').limit(1)
+  const { data: miembros } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').order('creado_en', { ascending: true }).limit(1)
   const cuenta = (miembros?.[0]?.cuentas ?? null) as Cuenta | null
   const rol = miembros?.[0]?.rol as string | undefined
 

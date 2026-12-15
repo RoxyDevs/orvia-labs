@@ -65,7 +65,7 @@ async function miCuenta() {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user) return null
-  const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').limit(1)
+  const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').order('creado_en', { ascending: true }).limit(1)
   const cuenta = (data?.[0]?.cuentas ?? null) as { id: string; nombre: string; plan: string } | null
   const rol = data?.[0]?.rol as string | undefined
   if (!cuenta || (rol !== 'dueno' && rol !== 'editor')) return null
@@ -525,7 +525,7 @@ async function miCuentaDueno() {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user?.email) return null
-  const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').limit(1)
+  const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').order('creado_en', { ascending: true }).limit(1)
   const cuenta = (data?.[0]?.cuentas ?? null) as { id: string; nombre: string; plan: string } | null
   if (!cuenta || data?.[0]?.rol !== 'dueno') return null
   return { supabase, cuenta, email: user.email }
