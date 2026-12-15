@@ -58,34 +58,40 @@ function totp(secreto) {
   return String((h.readUInt32BE(o) & 0x7fffffff) % 1_000_000).padStart(6, '0')
 }
 
-async function crearPersona(etiqueta) {
+async function crearPersona(etiqueta, registrarCreada) {
   const email = `staging-prueba-${etiqueta}-${Date.now()}@example.com`
   const password = randomBytes(18).toString('base64url')
   const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true })
   if (error) throw error
+  // Registrar inmediatamente: si MFA falla a mitad del alta, finally igualmente elimina el usuario.
+  registrarCreada(data.user.id)
   const aal1 = nuevoCliente()
-  await aal1.auth.signInWithPassword({ email, password })
+  const { error: eLogin1 } = await aal1.auth.signInWithPassword({ email, password })
+  if (eLogin1) throw eLogin1
   const { data: alta, error: e2 } = await aal1.auth.mfa.enroll({ factorType: 'totp' })
   if (e2) throw e2
   const aal2 = nuevoCliente()
-  await aal2.auth.signInWithPassword({ email, password })
+  const { error: eLogin2 } = await aal2.auth.signInWithPassword({ email, password })
+  if (eLogin2) throw eLogin2
   const { error: e3 } = await aal2.auth.mfa.challengeAndVerify({ factorId: alta.id, code: totp(alta.totp.secret) })
   if (e3) throw e3
   // Sesión nueva sin verificar el segundo factor: queda en aal1 aunque la persona tenga TOTP.
   const soloClave = nuevoCliente()
-  await soloClave.auth.signInWithPassword({ email, password })
+  const { error: eLoginSoloClave } = await soloClave.auth.signInWithPassword({ email, password })
+  if (eLoginSoloClave) throw eLoginSoloClave
   return { id: data.user.id, aal2, soloClave }
 }
 
 const creadas = []
 try {
-  const A = await crearPersona('a')
-  creadas.push(A.id)
-  const B = await crearPersona('b')
-  creadas.push(B.id)
+  const A = await crearPersona('a', id => creadas.push(id))
+  const B = await crearPersona('b', id => creadas.push(id))
 
   const { data: nivel } = await A.aal2.auth.mfa.getAuthenticatorAssuranceLevel()
   comprobar(nivel?.currentLevel === 'aal2', 'A llega a aal2 con TOTP real')
+  const { data: nivelSoloClave, error: eNivelSoloClave } = await A.soloClave.auth.mfa.getAuthenticatorAssuranceLevel()
+  comprobar(!eNivelSoloClave && nivelSoloClave?.currentLevel === 'aal1',
+    'A con contraseña sola permanece explícitamente en aal1')
   const { error: eRef } = await A.aal2.auth.refreshSession()
   const { data: nivel2 } = await A.aal2.auth.mfa.getAuthenticatorAssuranceLevel()
   comprobar(!eRef && nivel2?.currentLevel === 'aal2', 'el refresh de sesión conserva aal2')
@@ -98,22 +104,25 @@ try {
   comprobar(!eCon, 'A agrega un dato privado')
 
   // aal1: con la contraseña sola no se ve ni se hace nada.
-  const { data: v1 } = await A.soloClave.from('cuentas').select('id')
-  comprobar((v1 ?? []).length === 0, 'A sin segundo factor (aal1) no ve sus cuentas')
+  const { data: v1, error: eV1 } = await A.soloClave.from('cuentas').select('id')
+  comprobar(!eV1, 'la consulta RLS de A en aal1 se ejecuta sin error')
+  comprobar(!eV1 && (v1 ?? []).length === 0, 'A sin segundo factor (aal1) no ve sus cuentas')
   const { error: e1 } = await A.soloClave.rpc('crear_cuenta', { p_nombre: 'Atajo' })
   comprobar(Boolean(e1), 'A sin segundo factor no puede crear cuentas')
 
   // B: otra organización, no ve ni toca nada de A.
   for (const tabla of ['cuentas', 'miembros', 'conocimiento', 'registro', 'aprobaciones']) {
-    const { data } = await B.aal2.from(tabla).select('*').eq(tabla === 'cuentas' ? 'id' : 'cuenta_id', cuentaA)
-    comprobar((data ?? []).length === 0, `B no ve filas de A en ${tabla}`)
+    const { data, error } = await B.aal2.from(tabla).select('*').eq(tabla === 'cuentas' ? 'id' : 'cuenta_id', cuentaA)
+    comprobar(!error, `la consulta de aislamiento B→A en ${tabla} se ejecuta sin error`)
+    comprobar(!error && (data ?? []).length === 0, `B no ve filas de A en ${tabla}`)
   }
   const { error: eB } = await B.aal2.rpc('agregar_conocimiento', {
     p_cuenta: cuentaA, p_titulo: 'Intruso', p_contenido: 'B intenta escribir en la cuenta A.',
   })
   comprobar(Boolean(eB), 'B no puede escribir en la cuenta de A')
-  const { data: upd } = await B.aal2.from('aprobaciones').update({ estado: 'aprobada' }).eq('cuenta_id', cuentaA).select()
-  comprobar((upd ?? []).length === 0, 'B no puede modificar aprobaciones de A')
+  const { data: upd, error: eUpd } = await B.aal2.from('aprobaciones').update({ estado: 'aprobada' }).eq('cuenta_id', cuentaA).select()
+  comprobar(!eUpd, 'la consulta de actualización cruzada se ejecuta sin error')
+  comprobar(!eUpd && (upd ?? []).length === 0, 'B no puede modificar aprobaciones de A')
 
 } catch (e) {
   fallas++
@@ -121,10 +130,24 @@ try {
 } finally {
   // Limpieza: borra las cuentas de prueba y las personas creadas.
   for (const id of creadas) {
-    const { data: m } = await admin.from('miembros').select('cuenta_id').eq('usuario_id', id)
-    for (const { cuenta_id } of m ?? []) await admin.from('cuentas').delete().eq('id', cuenta_id)
+    const { data: m, error: eMiembros } = await admin.from('miembros').select('cuenta_id').eq('usuario_id', id)
+    if (eMiembros) {
+      fallas++
+      console.error(`No se pudieron localizar las cuentas de prueba de ${id}: ${eMiembros.message}`)
+      continue
+    }
+    for (const { cuenta_id } of m ?? []) {
+      const { error: eCuentaDelete } = await admin.from('cuentas').delete().eq('id', cuenta_id)
+      if (eCuentaDelete) {
+        fallas++
+        console.error(`No se pudo borrar la cuenta de prueba ${cuenta_id}: ${eCuentaDelete.message}`)
+      }
+    }
     const { error } = await admin.auth.admin.deleteUser(id)
-    if (error) console.error(`No se pudo borrar la persona de prueba ${id}: ${error.message}`)
+    if (error) {
+      fallas++
+      console.error(`No se pudo borrar la persona de prueba ${id}: ${error.message}`)
+    }
   }
 }
 
