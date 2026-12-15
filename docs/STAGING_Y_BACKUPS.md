@@ -24,9 +24,12 @@ CONFIRMO_STAGING=si \
 npm run test:staging
 ```
 
-El script se niega a correr si la URL contiene el ref de producción. Crea dos personas `staging-prueba-*`, registra TOTP
-real, verifica `aal2`, refresh de sesión, `aal1` sin acceso, lecturas y escrituras cruzadas por REST y RPC, y al final
-borra todo. Si falla la limpieza, buscar en Authentication → Users los correos `staging-prueba-*` y borrarlos.
+El script se niega a correr si la URL contiene el ref de producción. Crea dos personas `staging-prueba-<ejecución>-*`,
+registra TOTP real, verifica explícitamente `aal1` y `aal2`, refresh de sesión, lecturas y escrituras cruzadas por REST y
+RPC. Para no dar falsos positivos, una lectura vacía solo cuenta si no hubo error y quien tiene permiso sí ve filas, y un
+rechazo solo cuenta si el error es de autorización. Cada persona queda registrada para limpieza apenas se crea (aunque
+falle un paso posterior, o con Ctrl+C), se borra solo lo de esa ejecución y se verifica que no quede nada. Si la
+limpieza informa restos, buscar en Authentication → Users el identificador de ejecución que imprime.
 
 ## 3. Pruebas manuales (vista previa de Vercel + staging)
 
