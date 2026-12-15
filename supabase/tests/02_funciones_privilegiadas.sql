@@ -3,8 +3,8 @@
 \set ON_ERROR_STOP 1
 \set QUIET 1
 
-do $$
-declare f record; firma text;
+do $
+declare f record; firma text; sobrecargas int;
   -- Solo las usa el servidor con la clave de servicio (avisos de terceros, sin sesión de persona).
   solo_servicio text[] := array['aplicar_estado_pago', 'baja_novedades'];
   -- Funciones con pruebas de COMPORTAMIENTO (intentos reales de A contra B, lector, editor, revocado, aal1,
@@ -23,6 +23,19 @@ begin
     where n.nspname = 'public' and p.prosecdef
   loop
     firma := f.oid::regprocedure::text;
+
+    -- No se permite que una función SECURITY DEFINER herede cobertura por compartir nombre.
+    -- Si existe cualquier sobrecarga, la prueba falla hasta registrar y probar cada firma explícitamente.
+    if f.proname = any (solo_servicio || probadas) then
+      select count(*) into sobrecargas
+      from pg_proc p
+      join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and p.prosecdef and p.proname = f.proname;
+      if sobrecargas <> 1 then
+        raise exception 'FALLO: % tiene % sobrecargas SECURITY DEFINER; cada firma requiere autorización y pruebas independientes',
+          f.proname, sobrecargas;
+      end if;
+    end if;
 
     -- 1) search_path fijo: evita que alguien suplante tablas o funciones con su propio esquema.
     if f.proconfig is null or not exists (select 1 from unnest(f.proconfig) c where c like 'search_path=%') then
