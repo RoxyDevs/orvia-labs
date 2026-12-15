@@ -5,8 +5,8 @@
 \set QUIET 1
 
 create temporary table inventario (firma text primary key, clase text not null check (clase in ('persona', 'servicio')));
--- persona: la llama alguien con sesión; su comportamiento está probado en 01_aislamiento.sql y
---          04_roles_revocacion_y_parametros.sql (A contra B, lector, editor, revocado, aal1, parámetros manipulados).
+-- persona: la llama alguien con sesión; su comportamiento está probado en 01_aislamiento.sql,
+--          03_recuperacion_segundo_factor.sql y 04_roles_revocacion_y_parametros.sql (A contra B, lector, editor, revocado, aal1, parámetros manipulados).
 -- servicio: solo el servidor con la clave de servicio (avisos de terceros, sin sesión de persona).
 -- Para agregar una función: escribir primero sus escenarios de comportamiento y después sumarla acá.
 insert into inventario values
@@ -32,7 +32,12 @@ insert into inventario values
   ('public.proponer_respuesta(uuid,text,text,boolean)', 'persona'),
   ('public.decidir_aprobacion(uuid,public.estado_aprobacion)', 'persona'),
   ('public.reabrir_aprobacion(uuid)', 'persona'),
+  ('public.guardar_codigos_recuperacion(text[])', 'persona'),
+  ('public.codigos_recuperacion_restantes()', 'persona'),
   ('public.aplicar_estado_pago(text,text,timestamp with time zone)', 'servicio'),
+  ('public.usar_codigo_recuperacion(uuid,text,text)', 'servicio'),
+  ('public.recuperacion_pendiente(uuid)', 'servicio'),
+  ('public.finalizar_recuperacion(uuid)', 'servicio'),
   ('public.baja_novedades(uuid)', 'servicio');
 
 do $$

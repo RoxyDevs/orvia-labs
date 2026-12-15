@@ -12,8 +12,8 @@ que sale de Orvia, por Aprobaciones.
 
 | Capa | Qué hay | Probado | Pendiente |
 | --- | --- | --- | --- |
-| Autenticación | Correo + contraseña (12+), TOTP obligatorio. Mensajes que no revelan si un correo existe. | Auth simulado | Staging real; CAPTCHA y límites de Supabase Auth; recuperación del segundo factor (PR aparte); passkeys |
-| Base de datos | RLS en las 14 tablas + política restrictiva `aal2`. Sin `UPDATE`/`INSERT`/`DELETE` directos: toda escritura pasa por funciones que validan rol y dejan registro. | Simulado, por comportamiento (sección 3) | Staging real |
+| Autenticación | Correo + contraseña (12+), TOTP obligatorio, códigos de recuperación de un solo uso (`docs/RECUPERACION_MFA.md`). Mensajes que no revelan si un correo existe. | Auth simulado + unitarias | Staging real; CAPTCHA y límites de Supabase Auth; aviso por correo; passkeys |
+| Base de datos | RLS en las 16 tablas + política restrictiva `aal2`. Sin `UPDATE`/`INSERT`/`DELETE` directos: toda escritura pasa por funciones que validan rol y dejan registro. | Simulado, por comportamiento (sección 3) | Staging real |
 | Servidor (server actions) | `cargarContexto`, `miCuenta` y `miCuentaDueno` exigen `aal2` además del middleware. La organización y el rol salen siempre de la base, nunca del formulario. Nunca usan la clave de servicio. | Lint/tipos/build | Prueba manual con sesión real |
 | Rutas API | `/api/pagos/mercadopago`: firma HMAC + reconsulta a Mercado Pago. `/api/novedades/baja`: enlace firmado. Usan la clave de servicio solo para su función. | Revisión de código | Límite de pedidos por IP; validar plan y monto del cobro (riesgo R-07 de la auditoría) |
 | Archivos | No hay subidas ni buckets de storage. | N/A | Cuando existan: bucket privado por organización, políticas con `es_miembro` + `aal2`, URLs firmadas cortas y prueba en `supabase/tests/` |
@@ -34,7 +34,11 @@ Sacado de la base con todas las migraciones (`pg_proc.prosecdef`). Todas fijan `
 | `iniciar_suscripcion`, `cancelar_suscripcion` | authenticated | `aal2` + rol dueña de esa organización |
 | `guardar_novedades` | authenticated | `aal2` + solo la propia persona |
 | Contenido, conocimiento, redes, UGC, resultados, análisis, aprobaciones, cupo de agentes (16 funciones) | authenticated | `puede_editar` de la organización de la fila (no del parámetro cuando reciben un id) |
+| `guardar_codigos_recuperacion`, `codigos_recuperacion_restantes` | authenticated | `aal2` + solo los propios |
 | `aplicar_estado_pago`, `baja_novedades` | solo service_role | Webhook con firma; enlace firmado |
+| `usar_codigo_recuperacion(uuid,text,text)` | solo service_role | Paso 1: límite por persona (solo fallos reales) y por IP (hash), un solo uso, abre recuperación pendiente (ver `docs/RECUPERACION_MFA.md`) |
+| `recuperacion_pendiente(uuid)` | solo service_role | Permite reintentar el paso 2 sin otro código |
+| `finalizar_recuperacion(uuid)` | solo service_role | Paso 3, idempotente: revoca el resto y registra |
 
 ## 3. Matriz de pruebas de seguridad
 
@@ -55,6 +59,7 @@ Sacado de la base con todas las migraciones (`pg_proc.prosecdef`). Todas fijan `
 | `crear_cuenta` por API con argumentos inválidos (nulo, vacío, 1 o 121 letras, caracteres de control) | `04` | Simulado | Pasa |
 | 0014 sobre datos existentes; rollback idéntico al esquema previo | `test-db.sh` + `tests/migracion/` | Simulado | Pasa |
 | Toda función `security definer` (incluida una sobrecarga con el mismo nombre) se identifica por firma exacta; una no inventariada hace fallar CI | `02` + `test-db.sh` (crea una sobrecarga y verifica que falle) | Simulado | Pasa |
+| Recuperación del segundo factor: un solo uso, revocación, código de otra persona, fuerza bruta, `aal1`/`anon`, historial no falsificable | `03` + `codigos.test.ts` | Simulado / unitario | Pasa |
 | Toda tabla con RLS + política `aal2`; toda función con `search_path` y sin `anon` | `01`, `02` | Simulado | Pasa |
 | TOTP real, niveles `aal1`/`aal2` explícitos, refresh, PostgREST/RPC reales, A/B, con control positivo y solo errores de autorización como rechazo | `npm run test:staging` | **Supabase real** | **Escrito, nunca ejecutado (no hay staging)**. Su lógica sí se verifica sin red en CI (`--autoprueba`: vectores TOTP de la RFC 6238 y 4 casos trampa que no deben contar como aprobados) |
 | Cookies, navegación, cierre de sesión en el navegador | Manual (`docs/STAGING_Y_BACKUPS.md`) | Real | **No ejecutado** |

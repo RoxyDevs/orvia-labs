@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { cargarContexto } from '@/lib/panel/contexto'
+import CodigosRecuperacion from '@/components/panel/CodigosRecuperacion'
+import { textosSeguridad } from '@/i18n/seguridad'
 import { accesoDe } from '@/lib/acceso'
 import { cobroActivo, pesosDesdeUsd } from '@/lib/pagos/mercadopago'
 import { iniciarSuscripcion, cancelarSuscripcion, guardarNovedades } from '../../acciones'
@@ -40,6 +42,17 @@ export default async function PlanPage(
 
   const { data: pref } = await supabase.from('novedades_preferencias').select('acepta').maybeSingle()
   const recibeNovedades = Boolean(pref?.acepta)
+  const { data: restantes } = await supabase.rpc('codigos_recuperacion_restantes')
+  // Aviso al titular: recuperaciones e intentos fallidos de los últimos 30 días (solo sus propios eventos, por RLS).
+  const { data: eventos } = await supabase
+    .from('seguridad_eventos')
+    .select('evento, creado_en')
+    .in('evento', ['recuperacion_ok', 'recuperacion_fallida', 'recuperacion_bloqueada', 'recuperacion_bloqueada_ip'])
+    .gte('creado_en', new Date(Date.now() - 30 * 86400000).toISOString())
+    .order('creado_en', { ascending: false })
+    .limit(50)
+  const ultimaRecuperacion = eventos?.find((e) => e.evento === 'recuperacion_ok')?.creado_en ?? null
+  const intentosFallidos = eventos?.filter((e) => e.evento !== 'recuperacion_ok').length ?? 0
 
   const diasRestantes = acceso.hasta ? Math.max(1, Math.ceil((new Date(acceso.hasta).getTime() - Date.now()) / 86_400_000)) : 0
   const estado =
@@ -119,6 +132,8 @@ export default async function PlanPage(
           )}
         </section>
       )}
+
+      <CodigosRecuperacion s={textosSeguridad(lang)} lang={lang} restantes={typeof restantes === 'number' ? restantes : null} ultimaRecuperacion={ultimaRecuperacion} intentosFallidos={intentosFallidos} />
 
       <section className="card p-6" aria-labelledby="novedades">
         <h2 id="novedades" className="text-lg font-semibold">{t.news.title}</h2>

@@ -112,3 +112,20 @@ if ! diff <(firma_esquema "$DB_PREVIA") <(firma_esquema "$DB_MIG"); then
   echo "FALLO: después del rollback el esquema no es igual al anterior a 0014 (diferencias arriba: < antes, > después)"; exit 1
 fi
 echo "OK: el rollback deja políticas, permisos, funciones, columnas e índices exactamente como antes de 0014"
+
+# ---------- 3) Vuelta atrás del resto de las migraciones: cada rollback deja el esquema como antes ----------
+for r in supabase/rollback/*_revertir.sql; do
+  n="$(basename "$r" | cut -c1-4)"
+  [ "$n" = "0014" ] && continue # ya probado arriba, con datos
+  siguiente="$(printf '%04d' $((10#$n + 1)))_"
+  echo "prueba: rollback de $n"
+  crear_base "${DB}_r${n}"
+  migrar "${DB}_r${n}" "$siguiente"
+  "${PSQL[@]}" -d "${DB}_r${n}" -f "$r"
+  crear_base "${DB}_p${n}"
+  migrar "${DB}_p${n}" "${n}_"
+  if ! diff <(firma_esquema "${DB}_p${n}") <(firma_esquema "${DB}_r${n}"); then
+    echo "FALLO: después del rollback de $n el esquema no es igual al anterior (< antes, > después)"; exit 1
+  fi
+  echo "OK: el rollback de $n deja el esquema exactamente como antes de $n"
+done
