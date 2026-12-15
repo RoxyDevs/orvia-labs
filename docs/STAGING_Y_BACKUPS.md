@@ -8,7 +8,7 @@ Ninguna credencial va en el repositorio. Lo que tiene que hacer Roxana está mar
 1. **[Roxana]** Crear un proyecto Supabase nuevo `orvia-staging`, región São Paulo, con contraseña de base distinta a producción. Plan Free alcanza para pruebas.
 2. **[Roxana]** Authentication → Providers → Email: confirmación de correo activa. Authentication → Multi-Factor: TOTP habilitado.
 3. **[Roxana]** Authentication → URL Configuration: Site URL = URL de la vista previa de Vercel; Redirect URLs: `https://*-techai2026.vercel.app/auth/callback` y `http://localhost:3000/auth/callback`.
-4. SQL Editor: ejecutar en orden `supabase/migrations/0001` … `0014` (y las siguientes de otros PR). **No** ejecutar `supabase/tests/00_auth_simulado.sql` (es solo para Postgres sin Supabase).
+4. SQL Editor: ejecutar en orden `supabase/migrations/0001` … `0015`, una por una, sin saltear ninguna. **No** ejecutar `supabase/tests/00_auth_simulado.sql` (es solo para Postgres sin Supabase).
 5. **[Roxana]** En Vercel, solo para el entorno *Preview*: `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` de staging. `SUPABASE_SERVICE_ROLE_KEY` de staging y un `SEGUNDO_FACTOR_PEPPER` propio de staging si se prueba la recuperación o el webhook. Nunca usar claves de producción en Preview.
 
 ## 2. Pruebas automáticas contra staging
@@ -42,6 +42,26 @@ limpieza informa restos, buscar en Authentication → Users el identificador de 
 | Cerrar sesión y usar "atrás" del navegador | Vuelve al ingreso |
 | Segunda persona: no ve nada de la primera | Panel vacío propio |
 | Cookies (DevTools → Application) | `sb-*` con `HttpOnly`, `Secure`, `SameSite=Lax` |
+
+### Recuperación del segundo factor (requiere 0015, `SEGUNDO_FACTOR_PEPPER` y `SUPABASE_SERVICE_ROLE_KEY` en Preview)
+
+Usar una persona de prueba con dos navegadores: **N1** (sesión completa, simula el celular perdido) y **N2** (ventana
+privada). Anotar fecha, hora y resultado de cada paso; un paso sin anotar no cuenta como probado.
+
+| Paso | Resultado esperado |
+| --- | --- |
+| N1 con TOTP: Plan → generar códigos | Se muestran 10 una sola vez; al recargar ya no se ven y dice "10 restantes" |
+| N2: ingresar solo con contraseña | Pide el código; Plan, Aprobaciones y Registro no muestran datos (aal1) |
+| N2: "Usar un código de recuperación" con un código mal escrito 5 veces, después uno válido | Los 5 dicen "código inválido"; el válido dice "demasiados intentos" y NO se gasta (Plan en N1 sigue en 10) |
+| N2: seguir intentando 3 veces más, esperar 15 min desde el 5.º fallo y usar el código válido | El bloqueo termina a los 15 min (no se prolonga por los intentos extra) |
+| N2: código válido | La pantalla pide registrar un TOTP nuevo; todavía no muestra datos |
+| N1: recargar o navegar | Sale al ingreso en cuanto vence su token (anotar cuántos minutos tardó) |
+| N2: registrar TOTP nuevo | Entra al panel; Plan muestra el aviso de recuperación con fecha y pide generar códigos nuevos; Registro de cada organización muestra "segundo factor recuperado" una vez |
+| Usar otro código viejo (ya revocado) en otro ingreso | "Código inválido" |
+| Correo del titular | Llega el aviso de factor eliminado (requiere SMTP y notificaciones de seguridad). **Si no llega, la recuperación no se habilita para clientes** |
+
+El fallo a mitad de camino (Auth caído entre el canje y el borrado) no se puede provocar desde el navegador, porque esas
+llamadas salen del servidor: está cubierto por `recuperacion.test.ts` (orquestación) y `03` (estados en la base).
 
 ## 4. Backups y restauración
 

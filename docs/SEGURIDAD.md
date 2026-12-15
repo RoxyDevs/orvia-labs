@@ -36,7 +36,9 @@ Sacado de la base con todas las migraciones (`pg_proc.prosecdef`). Todas fijan `
 | Contenido, conocimiento, redes, UGC, resultados, análisis, aprobaciones, cupo de agentes (16 funciones) | authenticated | `puede_editar` de la organización de la fila (no del parámetro cuando reciben un id) |
 | `guardar_codigos_recuperacion`, `codigos_recuperacion_restantes` | authenticated | `aal2` + solo los propios |
 | `aplicar_estado_pago`, `baja_novedades` | solo service_role | Webhook con firma; enlace firmado |
-| `usar_codigo_recuperacion` | solo service_role | Límite de intentos, un solo uso, revoca el resto, registro (ver `docs/RECUPERACION_MFA.md`) |
+| `usar_codigo_recuperacion(uuid,text,text)` | solo service_role | Paso 1: límite por persona (solo fallos reales) y por IP (hash), un solo uso, abre recuperación pendiente (ver `docs/RECUPERACION_MFA.md`) |
+| `recuperacion_pendiente(uuid)` | solo service_role | Permite reintentar el paso 2 sin otro código |
+| `finalizar_recuperacion(uuid)` | solo service_role | Paso 3, idempotente: revoca el resto y registra |
 
 ## 3. Matriz de pruebas de seguridad
 

@@ -19,6 +19,7 @@ export default function Verificacion({ lang, t, s, volver }: { lang: Locale; t: 
   const [recuperando, setRecuperando] = useState(false)
   const [codigoRec, setCodigoRec] = useState('')
   const [enviando, setEnviando] = useState(false)
+  const [pendienteReintento, setPendienteReintento] = useState(false)
 
   useEffect(() => {
     const supabase = createClient()
@@ -50,14 +51,22 @@ export default function Verificacion({ lang, t, s, volver }: { lang: Locale; t: 
     router.refresh()
   }
 
-  async function recuperar(e: React.FormEvent) {
-    e.preventDefault()
+  // codigoUsado = '' reintenta una recuperación pendiente sin gastar otro código.
+  async function intentarRecuperar(codigoUsado: string) {
     setError('')
     setEnviando(true)
-    const r = await recuperarConCodigo(codigoRec)
+    const r = await recuperarConCodigo(codigoUsado)
     setEnviando(false)
+    setPendienteReintento(r === 'reintentar')
     if (r === 'ok') return window.location.reload() // sin factores: la pantalla pide registrar uno nuevo
-    setError(r === 'invalido' ? s.invalid : r === 'bloqueado' ? s.blocked : r === 'no-disponible' ? s.unavailable : s.error)
+    setError(
+      r === 'invalido' ? s.invalid : r === 'bloqueado' ? s.blocked : r === 'no-disponible' ? s.unavailable : r === 'reintentar' ? s.retry : s.error,
+    )
+  }
+
+  async function recuperar(e: React.FormEvent) {
+    e.preventDefault()
+    await intentarRecuperar(codigoRec)
   }
 
   if (estado.tipo === 'verificar' && recuperando) {
@@ -70,7 +79,11 @@ export default function Verificacion({ lang, t, s, volver }: { lang: Locale; t: 
           className="w-56 rounded-xl border border-line bg-night/60 px-4 py-3 text-center font-mono text-lg tracking-widest outline-none focus:border-aurora-teal" />
         {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
         <div className="flex flex-wrap items-center gap-4">
-          <button disabled={enviando} className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-night hover:opacity-90 disabled:opacity-50">{s.recoveryButton}</button>
+          {pendienteReintento ? (
+            <button type="button" disabled={enviando} onClick={() => intentarRecuperar('')} className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-night hover:opacity-90 disabled:opacity-50">{s.retryButton}</button>
+          ) : (
+            <button disabled={enviando} className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-night hover:opacity-90 disabled:opacity-50">{s.recoveryButton}</button>
+          )}
           <button type="button" onClick={() => { setRecuperando(false); setError('') }} className="text-sm text-mute underline hover:text-ink">{t.mfaConfirm}</button>
         </div>
       </form>

@@ -38,3 +38,18 @@ export function pepper(): string | null {
 export function hashCodigo(secreto: string, usuarioId: string, codigoNormalizado: string): string {
   return createHmac('sha256', secreto).update(`${usuarioId}:${codigoNormalizado}`, 'utf8').digest('hex')
 }
+
+/**
+ * IP de quien intenta recuperar, para el límite por IP. Se usa la que pone la plataforma (en Vercel, x-real-ip y el
+ * primer valor de x-forwarded-for los fija el borde, no el navegador). Si no hay, devuelve null y rige solo el
+ * límite por persona. Detrás de otro proxy que no reescriba estas cabeceras, se podrían falsificar: revisar al migrar.
+ */
+export function ipDeCabeceras(leer: (nombre: string) => string | null): string | null {
+  const ip = (leer('x-real-ip') ?? leer('x-forwarded-for')?.split(',')[0] ?? '').trim()
+  return ip && ip.length <= 64 && /^[0-9a-fA-F:.]+$/.test(ip) ? ip : null
+}
+
+/** La base guarda la IP solo como HMAC con el secreto del servidor: nunca en claro. */
+export function hashIp(secreto: string, ip: string): string {
+  return createHmac('sha256', secreto).update(`ip:${ip.toLowerCase()}`, 'utf8').digest('hex')
+}

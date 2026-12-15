@@ -257,27 +257,76 @@ try {
     comprobarRechazo(await A.aal2.rpc('usar_codigo_recuperacion', { p_usuario: A.id, p_hash: h(A.id, codigos[0]) }), 'una sesión de persona no puede canjear códigos')
     const rLeer = await A.aal2.from('seguridad_codigos').select('*')
     comprobar(Boolean(rLeer.error) || (Array.isArray(rLeer.data) && rLeer.data.length === 0), 'los hashes no se pueden leer desde la app', rLeer.error?.message)
-    const canje = async (uid, c) => {
-      const r = await admin.rpc('usar_codigo_recuperacion', { p_usuario: uid, p_hash: h(uid, c) })
+    const canje = async (uid, c, ip = null) => {
+      const r = await admin.rpc('usar_codigo_recuperacion', { p_usuario: uid, p_hash: h(uid, c), p_ip: ip })
       if (r.error) throw new Error(`canje: ${r.error.message}`)
       return r.data
     }
+    const rpcServicio = async (fn, uid) => {
+      const r = await admin.rpc(fn, { p_usuario: uid })
+      if (r.error) throw new Error(`${fn}: ${r.error.message}`)
+      return r.data
+    }
+    const sinUsar = async (uid) => {
+      const r = await admin.from('seguridad_codigos').select('id').eq('usuario_id', uid).is('usado_en', null)
+      if (r.error) throw new Error(`seguridad_codigos: ${r.error.message}`)
+      return r.data.length
+    }
+    comprobarRechazo(await A.soloClave.rpc('finalizar_recuperacion', { p_usuario: A.id }), 'una sesión de persona no puede finalizar recuperaciones')
     comprobar((await canje(B.id, codigos[0])) === 'invalido', 'un código de A no sirve para B')
-    comprobar((await canje(A.id, codigos[0])) === 'ok', 'el servidor canjea un código válido de A')
-    comprobar((await canje(A.id, codigos[0])) === 'invalido', 'el mismo código no sirve dos veces')
-    comprobar((await canje(A.id, codigos[1])) === 'invalido', 'después de recuperar, los demás códigos quedan revocados')
-    // Lo que hace el servidor después de un canje válido: borra los factores y A vuelve a necesitar registrar uno.
+
+    // Paso 1: el código se consume y queda una recuperación pendiente, sin revocar ni registrar todavía.
+    comprobar((await canje(A.id, codigos[0])) === 'iniciada', 'el servidor inicia la recuperación con un código válido de A')
+    comprobar((await rpcServicio('recuperacion_pendiente', A.id)) === true, 'la recuperación de A queda pendiente')
+    comprobar((await canje(A.id, codigos[1])) === 'pendiente', 'un reintento durante la pendiente no consume otro código')
+    comprobar((await sinUsar(A.id)) === 9, 'durante la pendiente solo se consumió el código usado')
+
+    // Paso 2 (lo que hace el servidor): borrar los factores de A y cerrar sus otras sesiones.
     const lf = await admin.auth.admin.mfa.listFactors({ userId: A.id })
     comprobar(!lf.error && (lf.data?.factors ?? []).length === 1, 'A tiene su factor TOTP antes de la recuperación', lf.error?.message)
-    for (const f of lf.data?.factors ?? []) await admin.auth.admin.mfa.deleteFactor({ id: f.id, userId: A.id })
+    for (const f of lf.data?.factors ?? []) {
+      const { error } = await admin.auth.admin.mfa.deleteFactor({ id: f.id, userId: A.id })
+      comprobar(!error, 'se borra el factor TOTP de A', error?.message)
+    }
+    const { error: eOtras } = await A.soloClave.auth.signOut({ scope: 'others' })
+    comprobar(!eOtras, 'la sesión con contraseña cierra las otras sesiones de A', eOtras?.message)
+    // Cierre efectivo: la otra sesión (la que tenía aal2, como un celular perdido) ya no puede renovarse.
+    const { error: eRefOtra } = await A.aal2.auth.refreshSession()
+    comprobar(Boolean(eRefOtra), 'la otra sesión de A ya no se puede renovar (refresh token revocado)', eRefOtra ? undefined : 'el refresh funcionó')
+    const uOtra = await A.aal2.auth.getUser()
+    comprobar(Boolean(uOtra.error), 'Auth ya no reconoce la otra sesión de A (getUser falla)', uOtra.error ? undefined : 'getUser funcionó')
+    // Medición, no aprobación: PostgREST valida solo la firma del access token, que vive hasta que vence.
+    const rViejo = await consulta(A.aal2, 'cuentas')
+    console.log(`MEDIDO: con el access token ya emitido, la otra sesión ${lecturaOk(rViejo) && rViejo.data.length > 0 ? 'TODAVÍA lee datos hasta que vence (ver docs/RECUPERACION_MFA.md: bajar la duración del JWT)' : 'ya no lee datos'}`)
+
+    // Paso 3: finalizar una sola vez, revocar los demás y registrar.
+    comprobar((await rpcServicio('finalizar_recuperacion', A.id)) === 'finalizada', 'el servidor finaliza la recuperación de A')
+    comprobar((await rpcServicio('finalizar_recuperacion', A.id)) === 'sin_pendiente', 'finalizar es idempotente')
+    comprobar((await canje(A.id, codigos[0])) === 'invalido', 'el mismo código no sirve dos veces')
+    comprobar((await canje(A.id, codigos[1])) === 'invalido', 'después de finalizar, los demás códigos quedan revocados')
+    const reg = await admin.from('registro').select('id').eq('cuenta_id', cuentaA).eq('accion', 'segundo_factor_recuperado')
+    comprobar(!reg.error && reg.data.length === 1, 'la recuperación queda una vez en el registro de la organización de A', reg.error?.message ?? `filas: ${reg.data?.length}`)
     const despues = await nivel(A.soloClave)
     comprobar(despues.currentLevel === 'aal1', 'tras la recuperación, la sesión con contraseña sigue en aal1', JSON.stringify(despues))
     for (const tabla of ['cuentas', 'conocimiento']) {
       const r = await consulta(A.soloClave, tabla)
       comprobar(lecturaOk(r) && r.data.length === 0, `tras la recuperación y sin factor nuevo, A no ve ${tabla}`, r.error?.message ?? `filas: ${r.data?.length}`)
     }
-    for (let i = 0; i < 6; i++) await canje(A.id, `MAL${i}`)
-    comprobar((await canje(A.id, codigos[2])) === 'bloqueado', 'después de 5 fallos en 15 minutos el canje queda bloqueado')
+
+    // Bloqueo por persona (con B, que todavía tiene factor y puede generar códigos): solo cuentan los fallos reales.
+    const codigosB = Array.from({ length: 10 }, (_, i) => `PRUEBB${String(i).padStart(4, '0')}`)
+    const rGenB = await B.aal2.rpc('guardar_codigos_recuperacion', { p_hashes: codigosB.map((c) => h(B.id, c)) })
+    comprobar(!rGenB.error, 'B (aal2) guarda 10 códigos de recuperación', rGenB.error?.message)
+    for (let i = 0; i < 5; i++) await canje(B.id, `MAL${i}`)
+    comprobar((await canje(B.id, codigosB[0])) === 'bloqueado', 'después de 5 fallos en 15 minutos el canje queda bloqueado (aun con un código válido)')
+    for (let i = 0; i < 5; i++) await canje(B.id, `INSISTE${i}`)
+    const ev = await admin.from('seguridad_eventos').select('evento').eq('usuario_id', B.id)
+    const cuenta = (e) => (ev.data ?? []).filter((x) => x.evento === e).length
+    comprobar(!ev.error && cuenta('recuperacion_fallida') === 5 && cuenta('recuperacion_bloqueada') === 6,
+      'los intentos durante el bloqueo se registran aparte y no lo prolongan', ev.error?.message ?? `fallidas ${cuenta('recuperacion_fallida')}, bloqueadas ${cuenta('recuperacion_bloqueada')}`)
+    comprobar((await sinUsar(B.id)) === 10, 'el bloqueo no consumió códigos de B')
+    const rIp = await B.aal2.from('seguridad_eventos').select('ip_hash')
+    comprobar(Boolean(rIp.error), 'la app no puede leer los hashes de IP', rIp.error ? undefined : 'se pudo leer ip_hash')
   }
 } catch (e) {
   fallas++

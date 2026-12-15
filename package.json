@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test:db": "bash scripts/test-db.sh",
     "test:staging": "node scripts/test-staging.mjs",
-    "test:unit": "node --experimental-strip-types --test src/lib/seguridad/codigos.test.ts"
+    "test:unit": "node --experimental-strip-types --test src/lib/seguridad/codigos.test.ts src/lib/seguridad/recuperacion.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

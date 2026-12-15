@@ -47,7 +47,7 @@ export default async function PlanPage(
   const { data: eventos } = await supabase
     .from('seguridad_eventos')
     .select('evento, creado_en')
-    .in('evento', ['recuperacion_ok', 'recuperacion_fallida', 'recuperacion_bloqueada'])
+    .in('evento', ['recuperacion_ok', 'recuperacion_fallida', 'recuperacion_bloqueada', 'recuperacion_bloqueada_ip'])
     .gte('creado_en', new Date(Date.now() - 30 * 86400000).toISOString())
     .order('creado_en', { ascending: false })
     .limit(50)

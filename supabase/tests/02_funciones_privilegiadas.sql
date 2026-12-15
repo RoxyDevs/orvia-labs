@@ -35,7 +35,9 @@ insert into inventario values
   ('public.guardar_codigos_recuperacion(text[])', 'persona'),
   ('public.codigos_recuperacion_restantes()', 'persona'),
   ('public.aplicar_estado_pago(text,text,timestamp with time zone)', 'servicio'),
-  ('public.usar_codigo_recuperacion(uuid,text)', 'servicio'),
+  ('public.usar_codigo_recuperacion(uuid,text,text)', 'servicio'),
+  ('public.recuperacion_pendiente(uuid)', 'servicio'),
+  ('public.finalizar_recuperacion(uuid)', 'servicio'),
   ('public.baja_novedades(uuid)', 'servicio');
 
 do $$
