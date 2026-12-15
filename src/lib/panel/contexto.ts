@@ -24,7 +24,7 @@ export const cargarContexto = cache(async (langParam: string) => {
   const login = localizedPath(lang, '/ingresar')
   if (!authConfigurada) redirect(login)
 
-  const supabase = createClient()
+  const supabase = await createClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()

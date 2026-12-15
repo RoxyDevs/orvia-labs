@@ -4,7 +4,7 @@ Sitio de **Orvia**: un equipo de agentes de IA para pymes (atención por WhatsAp
 automatización), con suscripciones mensuales y anuales en dólares para toda Latinoamérica y 3 días de prueba gratis.
 
 Es un repositorio nuevo e independiente. Reutiliza la base técnica de un proyecto anterior
-(Next.js 14, Tailwind), pero no incluye su código, su marca, su historial ni sus cuentas.
+(Next.js 15, React 19, Tailwind), pero no incluye su código, su marca, su historial ni sus cuentas.
 
 ## Empezar
 

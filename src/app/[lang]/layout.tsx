@@ -23,7 +23,8 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }))
 }
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   const t = getDictionary(params.lang)
   const title = `${brand.name} · ${t.meta.tagline}`
@@ -44,13 +45,18 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
   }
 }
 
-export default function RootLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode
-  params: { lang: string }
-}) {
+export default async function RootLayout(
+  props: {
+    children: React.ReactNode
+    params: Promise<{ lang: string }>
+  }
+) {
+  const params = await props.params;
+
+  const {
+    children
+  } = props;
+
   if (!isLocale(params.lang)) notFound()
   return (
     <html lang={localeInfo[params.lang].html} className={sans.variable}>

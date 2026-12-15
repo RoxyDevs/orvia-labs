@@ -10,18 +10,20 @@ const MAX_DOCS = 50
 
 const MENSAJES = { guardado: 'saved', borrado: 'deleted', limite: 'limit' } as const
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).panel.shell.knowledge }
 }
 
-export default async function ConocimientoPage({
-  params,
-  searchParams,
-}: {
-  params: { lang: string }
-  searchParams: { msg?: string }
-}) {
+export default async function ConocimientoPage(
+  props: {
+    params: Promise<{ lang: string }>
+    searchParams: Promise<{ msg?: string }>
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { lang, t, supabase, cuenta, puedeDecidir } = await cargarContexto(params.lang)
   if (!cuenta) return null
 

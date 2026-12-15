@@ -16,12 +16,14 @@ import { isLocale, localeInfo } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
 import { alternatesFor } from '@/i18n/seo'
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { alternates: alternatesFor(params.lang, '/') }
 }
 
-export default function HomePage({ params }: { params: { lang: string } }) {
+export default async function HomePage(props: { params: Promise<{ lang: string }> }) {
+  const params = await props.params;
   if (!isLocale(params.lang)) notFound()
   const lang = params.lang
   const t = getDictionary(lang)

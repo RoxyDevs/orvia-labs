@@ -6,12 +6,14 @@ import { isLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
 import { alternatesFor } from '@/i18n/seo'
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: 'Política de privacidad', alternates: alternatesFor(params.lang, '/privacidad') }
 }
 
-export default function PrivacidadPage({ params }: { params: { lang: string } }) {
+export default async function PrivacidadPage(props: { params: Promise<{ lang: string }> }) {
+  const params = await props.params;
   if (!isLocale(params.lang)) notFound()
   return (
     <LegalPage lang={params.lang} t={getDictionary(params.lang)} title="Política de privacidad" updated="noviembre de 2026">

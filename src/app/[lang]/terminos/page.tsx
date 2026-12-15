@@ -7,12 +7,14 @@ import { getDictionary } from '@/i18n'
 import { alternatesFor } from '@/i18n/seo'
 import { trial } from '@/config/services'
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: 'Términos del servicio', alternates: alternatesFor(params.lang, '/terminos') }
 }
 
-export default function TerminosPage({ params }: { params: { lang: string } }) {
+export default async function TerminosPage(props: { params: Promise<{ lang: string }> }) {
+  const params = await props.params;
   if (!isLocale(params.lang)) notFound()
   const contacto = brand.contactEmail ? `a ${brand.contactEmail}` : 'por los canales de contacto del sitio'
   return (

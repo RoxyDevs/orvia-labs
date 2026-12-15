@@ -8,12 +8,17 @@ import { isLocale, localizedPath } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
 import FormularioRecuperar from './FormularioRecuperar'
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).auth.recoverTitle, robots: { index: false } }
 }
 
-export default function RecuperarPage({ params, searchParams }: { params: { lang: string }; searchParams: { enlace?: string } }) {
+export default async function RecuperarPage(
+  props: { params: Promise<{ lang: string }>; searchParams: Promise<{ enlace?: string }> }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   if (!isLocale(params.lang)) notFound()
   const lang = params.lang
   const t = getDictionary(lang).auth

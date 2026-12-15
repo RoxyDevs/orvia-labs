@@ -16,12 +16,17 @@ const COLOR: Record<string, string> = {
   entregado: '#E1306C', cobrado: '#25D366', descartada: '#6B7280',
 }
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).panel.shell.ugc }
 }
 
-export default async function UgcPage({ params, searchParams }: { params: { lang: string }; searchParams: { msg?: string } }) {
+export default async function UgcPage(
+  props: { params: Promise<{ lang: string }>; searchParams: Promise<{ msg?: string }> }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { lang, t, supabase, cuenta, puedeDecidir } = await cargarContexto(params.lang)
   if (!cuenta) return null
   const u = t.ugc

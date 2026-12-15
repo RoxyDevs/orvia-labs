@@ -11,7 +11,8 @@ import { agenteContenidoActivo } from '@/lib/agentes/contenido'
 
 export const dynamic = 'force-dynamic'
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).panel.title }
 }
@@ -20,7 +21,8 @@ const TZ = 'America/Argentina/Buenos_Aires'
 const DIA_MS = 86_400_000
 const CUPO_DIARIO = 5
 
-export default async function InicioPage({ params }: { params: { lang: string } }) {
+export default async function InicioPage(props: { params: Promise<{ lang: string }> }) {
+  const params = await props.params;
   const { lang, dict, t, supabase, cuenta, puedeDecidir } = await cargarContexto(params.lang)
   if (!cuenta) return null // el marco ya muestra la bienvenida
 
