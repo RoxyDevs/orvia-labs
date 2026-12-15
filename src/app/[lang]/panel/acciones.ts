@@ -65,11 +65,18 @@ async function miCuenta() {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user) return null
+  if (!(await sesionCompleta(supabase))) return null
   const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').order('creado_en', { ascending: true }).limit(1)
   const cuenta = (data?.[0]?.cuentas ?? null) as { id: string; nombre: string; plan: string } | null
   const rol = data?.[0]?.rol as string | undefined
   if (!cuenta || (rol !== 'dueno' && rol !== 'editor')) return null
   return { supabase, cuenta }
+}
+
+/** Segundo factor verificado en esta sesión (la base lo vuelve a exigir en cada consulta). */
+async function sesionCompleta(supabase: Awaited<ReturnType<typeof createClient>>) {
+  const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
+  return data?.currentLevel === 'aal2'
 }
 
 const recortar = (v: FormDataEntryValue | null, max: number) => String(v ?? '').trim().slice(0, max)
@@ -525,6 +532,7 @@ async function miCuentaDueno() {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user?.email) return null
+  if (!(await sesionCompleta(supabase))) return null
   const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').order('creado_en', { ascending: true }).limit(1)
   const cuenta = (data?.[0]?.cuentas ?? null) as { id: string; nombre: string; plan: string } | null
   if (!cuenta || data?.[0]?.rol !== 'dueno') return null
