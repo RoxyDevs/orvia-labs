@@ -7,6 +7,15 @@ do $$
 declare f record; firma text;
   -- Solo las usa el servidor con la clave de servicio (avisos de terceros, sin sesión de persona).
   solo_servicio text[] := array['aplicar_estado_pago', 'baja_novedades'];
+  -- Funciones con pruebas de COMPORTAMIENTO (intentos reales de A contra B, lector, editor, revocado, aal1,
+  -- parámetros manipulados) en 01_aislamiento.sql y 04_roles_revocacion_y_parametros.sql.
+  -- Una función nueva hace fallar esta prueba hasta que se le escriban esos escenarios y se agregue acá.
+  probadas text[] := array[
+    'sesion_aal2', 'es_miembro', 'puede_editar', 'crear_cuenta', 'iniciar_suscripcion', 'cancelar_suscripcion',
+    'guardar_novedades', 'agregar_conocimiento', 'borrar_conocimiento', 'guardar_perfil', 'guardar_red', 'quitar_red',
+    'guardar_analisis', 'guardar_proyecto_ugc', 'borrar_proyecto_ugc', 'marcar_seguimiento_ugc', 'registrar_resultado',
+    'borrar_resultado', 'reservar_generacion', 'proponer_aprobacion', 'proponer_respuesta', 'decidir_aprobacion',
+    'reabrir_aprobacion'];
 begin
   for f in
     select p.oid, p.proname, p.prosrc, p.proconfig
@@ -31,6 +40,9 @@ begin
         raise exception 'FALLO: % es solo de servicio y authenticated puede ejecutarla', firma;
       end if;
     elsif has_function_privilege('authenticated', f.oid, 'EXECUTE') then
+      if not f.proname = any (probadas) then
+        raise exception 'FALLO: % no tiene pruebas de comportamiento (agregarlas en 01/04 y sumarla a la lista)', firma;
+      end if;
       -- 4) Las que llama una persona verifican segundo factor y pertenencia (directo o vía es_miembro / puede_editar).
       if f.prosrc !~ '(sesion_aal2|es_miembro|puede_editar)\(' then
         raise exception 'FALLO: % no verifica segundo factor ni pertenencia a la cuenta', firma;
