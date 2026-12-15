@@ -14,6 +14,7 @@
  *
  * Uso: node scripts/test-staging.mjs
  *      node scripts/test-staging.mjs --autoprueba   (sin red: verifica el TOTP y los criterios de las comprobaciones)
+ *      node scripts/test-staging.mjs --con-recuperacion   (además prueba la recuperación del segundo factor; requiere 0015)
  *
  * Reglas para no dar falsos positivos:
  *  - Una lectura "vacía" solo cuenta si la consulta terminó SIN error y la misma consulta, hecha por quien sí
@@ -26,6 +27,8 @@
  */
 import { createClient } from '@supabase/supabase-js'
 import { createHmac, randomBytes } from 'node:crypto'
+
+const CON_RECUPERACION = process.argv.includes('--con-recuperacion')
 
 let fallas = 0
 function comprobar(cond, msg, detalle) {
@@ -242,6 +245,40 @@ try {
   comprobar(!apr.error && apr.data?.estado === 'pendiente', 'la aprobación de A sigue pendiente', apr.error?.message ?? apr.data?.estado)
   const docs = await admin.from('conocimiento').select('id').eq('cuenta_id', cuentaA)
   comprobar(!docs.error && docs.data.length === 1, 'el conocimiento de A no recibió escrituras ajenas', docs.error?.message ?? `filas: ${docs.data?.length}`)
+
+  if (CON_RECUPERACION) {
+    // Mismo cálculo que src/lib/seguridad/codigos.ts, con un secreto de un solo uso para esta ejecución.
+    const secreto = randomBytes(32).toString('hex')
+    const h = (uid, c) => createHmac('sha256', secreto).update(`${uid}:${c}`, 'utf8').digest('hex')
+    const codigos = Array.from({ length: 10 }, (_, i) => `PRUEBA${String(i).padStart(4, '0')}`)
+    const rGen = await A.aal2.rpc('guardar_codigos_recuperacion', { p_hashes: codigos.map((c) => h(A.id, c)) })
+    comprobar(!rGen.error, 'A (aal2) guarda 10 códigos de recuperación', rGen.error?.message)
+    comprobarRechazo(await A.soloClave.rpc('guardar_codigos_recuperacion', { p_hashes: codigos.map((c) => h(A.id, `X${c}`)) }), 'A en aal1 no puede reemplazar sus códigos')
+    comprobarRechazo(await A.aal2.rpc('usar_codigo_recuperacion', { p_usuario: A.id, p_hash: h(A.id, codigos[0]) }), 'una sesión de persona no puede canjear códigos')
+    const rLeer = await A.aal2.from('seguridad_codigos').select('*')
+    comprobar(Boolean(rLeer.error) || (Array.isArray(rLeer.data) && rLeer.data.length === 0), 'los hashes no se pueden leer desde la app', rLeer.error?.message)
+    const canje = async (uid, c) => {
+      const r = await admin.rpc('usar_codigo_recuperacion', { p_usuario: uid, p_hash: h(uid, c) })
+      if (r.error) throw new Error(`canje: ${r.error.message}`)
+      return r.data
+    }
+    comprobar((await canje(B.id, codigos[0])) === 'invalido', 'un código de A no sirve para B')
+    comprobar((await canje(A.id, codigos[0])) === 'ok', 'el servidor canjea un código válido de A')
+    comprobar((await canje(A.id, codigos[0])) === 'invalido', 'el mismo código no sirve dos veces')
+    comprobar((await canje(A.id, codigos[1])) === 'invalido', 'después de recuperar, los demás códigos quedan revocados')
+    // Lo que hace el servidor después de un canje válido: borra los factores y A vuelve a necesitar registrar uno.
+    const lf = await admin.auth.admin.mfa.listFactors({ userId: A.id })
+    comprobar(!lf.error && (lf.data?.factors ?? []).length === 1, 'A tiene su factor TOTP antes de la recuperación', lf.error?.message)
+    for (const f of lf.data?.factors ?? []) await admin.auth.admin.mfa.deleteFactor({ id: f.id, userId: A.id })
+    const despues = await nivel(A.soloClave)
+    comprobar(despues.currentLevel === 'aal1', 'tras la recuperación, la sesión con contraseña sigue en aal1', JSON.stringify(despues))
+    for (const tabla of ['cuentas', 'conocimiento']) {
+      const r = await consulta(A.soloClave, tabla)
+      comprobar(lecturaOk(r) && r.data.length === 0, `tras la recuperación y sin factor nuevo, A no ve ${tabla}`, r.error?.message ?? `filas: ${r.data?.length}`)
+    }
+    for (let i = 0; i < 6; i++) await canje(A.id, `MAL${i}`)
+    comprobar((await canje(A.id, codigos[2])) === 'bloqueado', 'después de 5 fallos en 15 minutos el canje queda bloqueado')
+  }
 } catch (e) {
   fallas++
   console.error('ERROR (la prueba no pudo completarse, no cuenta como aprobada):', e?.message ?? e)

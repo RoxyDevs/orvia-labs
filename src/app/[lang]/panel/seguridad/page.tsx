@@ -4,6 +4,7 @@ import Atras from '@/components/Atras'
 import { isLocale, localizedPath } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
 import { destinoSeguro } from '@/lib/destino'
+import { textosSeguridad } from '@/i18n/seguridad'
 import Verificacion from './Verificacion'
 
 export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -25,7 +26,7 @@ export default async function SeguridadPage(
       <div className="card p-8">
         <h1 className="text-2xl font-semibold tracking-tight">{t.mfaTitle}</h1>
         <p className="mt-2 text-sm text-mute">{t.mfaIntro}</p>
-        <Verificacion lang={params.lang} t={t} volver={destinoSeguro(searchParams.volver)} />
+        <Verificacion lang={params.lang} t={t} s={textosSeguridad(params.lang)} volver={destinoSeguro(searchParams.volver)} />
       </div>
     </main>
   )

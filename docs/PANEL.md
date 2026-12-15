@@ -21,7 +21,8 @@ muestra "no activado".
 ## Pendiente antes de lanzar (checklist)
 - [x] Prueba automática de aislamiento (usuario A no lee datos de B): `npm run test:db`, también en CI.
 - [ ] Límite de intentos y CAPTCHA en el alta (Supabase: Auth → Rate limits / Attack protection).
-- [ ] Códigos de recuperación del segundo factor y llaves de acceso (passkeys).
+- [ ] Códigos de recuperación del segundo factor: implementados (0015, `docs/RECUPERACION_MFA.md`), falta probarlos en staging.
+- [ ] Llaves de acceso (passkeys).
 - [ ] Correos de confirmación con el dominio propio (SMTP propio).
 - [ ] Revisión legal de términos y privacidad para el panel.
 - [ ] Etapa 2: agentes escriben aprobaciones (con la clave de servicio, solo en servidor).
@@ -61,7 +62,7 @@ Cómo está protegido:
 - El enlace usa PKCE: hay que abrirlo en el mismo navegador donde se pidió. Si no, `/recuperar?enlace=invalido` explica qué hacer.
 - **Configuración obligatoria en Supabase** (Authentication → URL Configuration): Site URL `https://orvia-ia.vercel.app` y en Redirect URLs `https://orvia-ia.vercel.app/auth/callback`.
 - **Antes de abrir a clientes:** el correo que envía Supabase por defecto solo llega a los miembros del equipo del proyecto y tiene un límite muy bajo por hora. Hay que configurar un SMTP propio (Authentication → Emails → SMTP Settings), con dominio verificado y SPF/DKIM/DMARC. Es el mismo proveedor que se va a usar para las novedades por correo. Sin eso, ni la confirmación de cuenta ni la recuperación de contraseña le llegan a nadie que no sea del equipo.
-- Pendiente: códigos de recuperación del segundo factor (si se pierde el celular hoy no hay forma de reingresar sin intervención manual).
+- Recuperación del segundo factor con códigos de un solo uso: ver `docs/RECUPERACION_MFA.md`. Necesita `SUPABASE_SERVICE_ROLE_KEY` y `SEGUNDO_FACTOR_PEPPER` en el servidor.
 
 ## Seguridad fase 0 (migración 0014)
 
@@ -89,7 +90,7 @@ Toda tabla nueva tiene que llevar `enable row level security` y la política `re
 ## Controles pendientes antes de abrir a clientes
 
 1. **Staging en Supabase:** proyecto separado de producción, con las 14 migraciones, donde se repiten las pruebas con usuarios reales con y sin segundo factor, llamando a la API REST y a las RPC directamente.
-2. **Recuperación del segundo factor:** hoy si se pierde el celular solo se recupera a mano. Diseñar códigos de recuperación de un solo uso (guardados con hash), con límite de intentos, registro en auditoría y aviso por correo. Sin ningún atajo general que saltee `aal2`.
+2. **Recuperación del segundo factor:** implementada con códigos (0015). Falta staging y el aviso por correo (SMTP propio).
 3. **Cobertura de autorización:** extender las pruebas a vistas, buckets de storage y RPC nuevas a medida que existan.
 
 ## Plan de migración de 0014

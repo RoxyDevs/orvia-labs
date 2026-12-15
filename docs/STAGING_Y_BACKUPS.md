@@ -9,7 +9,7 @@ Ninguna credencial va en el repositorio. Lo que tiene que hacer Roxana está mar
 2. **[Roxana]** Authentication → Providers → Email: confirmación de correo activa. Authentication → Multi-Factor: TOTP habilitado.
 3. **[Roxana]** Authentication → URL Configuration: Site URL = URL de la vista previa de Vercel; Redirect URLs: `https://*-techai2026.vercel.app/auth/callback` y `http://localhost:3000/auth/callback`.
 4. SQL Editor: ejecutar en orden `supabase/migrations/0001` … `0014` (y las siguientes de otros PR). **No** ejecutar `supabase/tests/00_auth_simulado.sql` (es solo para Postgres sin Supabase).
-5. **[Roxana]** En Vercel, solo para el entorno *Preview*: `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` de staging. `SUPABASE_SERVICE_ROLE_KEY` de staging solo si se prueba recuperación o webhook. Nunca usar claves de producción en Preview.
+5. **[Roxana]** En Vercel, solo para el entorno *Preview*: `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` de staging. `SUPABASE_SERVICE_ROLE_KEY` de staging y un `SEGUNDO_FACTOR_PEPPER` propio de staging si se prueba la recuperación o el webhook. Nunca usar claves de producción en Preview.
 
 ## 2. Pruebas automáticas contra staging
 
@@ -21,7 +21,7 @@ STAGING_SUPABASE_ANON_KEY=... \
 STAGING_SUPABASE_SERVICE_ROLE_KEY=... \
 PRODUCCION_SUPABASE_REF=<ref-de-produccion> \
 CONFIRMO_STAGING=si \
-npm run test:staging
+npm run test:staging                       # o: npm run test:staging -- --con-recuperacion (requiere 0015)
 ```
 
 El script se niega a correr si la URL contiene el ref de producción. Crea dos personas `staging-prueba-<ejecución>-*`,
