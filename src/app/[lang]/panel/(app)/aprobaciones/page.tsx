@@ -7,12 +7,14 @@ import { getDictionary } from '@/i18n'
 
 export const dynamic = 'force-dynamic'
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).panel.shell.approvals }
 }
 
-export default async function AprobacionesPage({ params }: { params: { lang: string } }) {
+export default async function AprobacionesPage(props: { params: Promise<{ lang: string }> }) {
+  const params = await props.params;
   const { t, supabase, cuenta, puedeDecidir } = await cargarContexto(params.lang)
   if (!cuenta) return null
 

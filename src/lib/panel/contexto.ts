@@ -24,13 +24,13 @@ export const cargarContexto = cache(async (langParam: string) => {
   const login = localizedPath(lang, '/ingresar')
   if (!authConfigurada) redirect(login)
 
-  const supabase = createClient()
+  const supabase = await createClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user) redirect(login)
 
-  const { data: miembros } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').limit(1)
+  const { data: miembros } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').order('creado_en', { ascending: true }).limit(1)
   const cuenta = (miembros?.[0]?.cuentas ?? null) as Cuenta | null
   const rol = miembros?.[0]?.rol as string | undefined
 

@@ -12,18 +12,20 @@ export const dynamic = 'force-dynamic'
 
 const MENSAJES = { error: 'planError', cancelada: 'planCancelled', vuelta: 'planBack', novedades: 'newsSaved' } as const
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).panel.shell.plan }
 }
 
-export default async function PlanPage({
-  params,
-  searchParams,
-}: {
-  params: { lang: string }
-  searchParams: { msg?: string }
-}) {
+export default async function PlanPage(
+  props: {
+    params: Promise<{ lang: string }>
+    searchParams: Promise<{ msg?: string }>
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { lang, t, dict, supabase, cuenta, rol } = await cargarContexto(params.lang)
   if (!cuenta) return null
   const p = t.planPage

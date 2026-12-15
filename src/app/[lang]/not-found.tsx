@@ -4,8 +4,8 @@ import Logo from '@/components/Logo'
 import { defaultLocale, isLocale, localizedPath } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
 
-export default function NotFound() {
-  const h = headers().get('x-lang')
+export default async function NotFound() {
+  const h = (await headers()).get('x-lang')
   const lang = isLocale(h) ? h : defaultLocale
   const t = getDictionary(lang).notFound
   return (

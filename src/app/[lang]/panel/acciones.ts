@@ -21,7 +21,7 @@ import { showsMercadoPago } from '@/i18n/config'
 export async function crearCuenta(formData: FormData) {
   const nombre = String(formData.get('nombre') ?? '').trim()
   if (nombre.length < 2 || nombre.length > 120) return
-  const supabase = createClient()
+  const supabase = await createClient()
   await supabase.rpc('crear_cuenta', { p_nombre: nombre })
   // El consentimiento es solo si tildó la casilla (viene sin tildar). Si falla, la cuenta igual se crea.
   if (formData.get('novedades') === 'on') await supabase.rpc('guardar_novedades', { p_acepta: true, p_origen: 'registro' })
@@ -31,7 +31,7 @@ export async function crearCuenta(formData: FormData) {
 export async function guardarNovedades(formData: FormData) {
   const lang = idioma(formData)
   const acepta = formData.get('acepta') === 'si'
-  const { error } = await createClient().rpc('guardar_novedades', { p_acepta: acepta, p_origen: 'panel' })
+  const { error } = await (await createClient()).rpc('guardar_novedades', { p_acepta: acepta, p_origen: 'panel' })
   revalidatePath('/[lang]/panel', 'layout')
   return redirect(`${localizedPath(lang, '/panel/plan')}?msg=${error ? 'error' : 'novedades'}`)
 }
@@ -43,7 +43,7 @@ export async function decidir(formData: FormData) {
   const estado = String(formData.get('estado') ?? '')
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
   if (!uuid.test(id) || !(estados as readonly string[]).includes(estado)) return
-  await createClient().rpc('decidir_aprobacion', { p_id: id, p_estado: estado })
+  await (await createClient()).rpc('decidir_aprobacion', { p_id: id, p_estado: estado })
   revalidatePath('/[lang]/panel', 'layout')
 }
 
@@ -60,12 +60,12 @@ const volver = (lang: ReturnType<typeof idioma>, msg: string) =>
 
 /** Cuenta y rol de la persona, siempre desde la base (nunca desde el formulario). */
 async function miCuenta() {
-  const supabase = createClient()
+  const supabase = await createClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user) return null
-  const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').limit(1)
+  const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').order('creado_en', { ascending: true }).limit(1)
   const cuenta = (data?.[0]?.cuentas ?? null) as { id: string; nombre: string; plan: string } | null
   const rol = data?.[0]?.rol as string | undefined
   if (!cuenta || (rol !== 'dueno' && rol !== 'editor')) return null
@@ -157,7 +157,7 @@ export async function reabrir(formData: FormData) {
   const id = String(formData.get('id') ?? '')
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
   if (!uuid.test(id)) return
-  await createClient().rpc('reabrir_aprobacion', { p_id: id })
+  await (await createClient()).rpc('reabrir_aprobacion', { p_id: id })
   revalidatePath('/[lang]/panel', 'layout')
 }
 
@@ -188,7 +188,7 @@ export async function borrarConocimiento(formData: FormData) {
   const id = String(formData.get('id') ?? '')
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
   if (!uuid.test(id)) return volverConocimiento(lang, 'error')
-  const { error } = await createClient().rpc('borrar_conocimiento', { p_id: id })
+  const { error } = await (await createClient()).rpc('borrar_conocimiento', { p_id: id })
   revalidatePath('/[lang]/panel', 'layout')
   return volverConocimiento(lang, error ? 'error' : 'borrado')
 }
@@ -278,7 +278,7 @@ export async function borrarResultado(formData: FormData) {
   const id = String(formData.get('id') ?? '')
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
   if (!uuid.test(id)) return volverRedes(lang, 'error')
-  const { error } = await createClient().rpc('borrar_resultado', { p_id: id })
+  const { error } = await (await createClient()).rpc('borrar_resultado', { p_id: id })
   revalidatePath('/[lang]/panel', 'layout')
   return volverRedes(lang, error ? 'error' : 'resultadoBorrado')
 }
@@ -387,7 +387,7 @@ export async function marcarSeguimientoUgc(formData: FormData) {
   const lang = idioma(formData)
   const id = String(formData.get('id') ?? '')
   if (!UUID.test(id)) return volverUgc(lang, 'error')
-  const { error } = await createClient().rpc('marcar_seguimiento_ugc', { p_id: id })
+  const { error } = await (await createClient()).rpc('marcar_seguimiento_ugc', { p_id: id })
   revalidatePath('/[lang]/panel', 'layout')
   return volverUgc(lang, error ? 'error' : 'seguimiento')
 }
@@ -396,7 +396,7 @@ export async function borrarProyectoUgc(formData: FormData) {
   const lang = idioma(formData)
   const id = String(formData.get('id') ?? '')
   if (!UUID.test(id)) return volverUgc(lang, 'error')
-  const { error } = await createClient().rpc('borrar_proyecto_ugc', { p_id: id })
+  const { error } = await (await createClient()).rpc('borrar_proyecto_ugc', { p_id: id })
   revalidatePath('/[lang]/panel', 'layout')
   return volverUgc(lang, error ? 'error' : 'borrado')
 }
@@ -520,12 +520,12 @@ const volverPlan = (lang: ReturnType<typeof idioma>, msg: string) =>
 
 /** Cuenta y correo de la persona dueña (solo ella maneja el cobro). */
 async function miCuentaDueno() {
-  const supabase = createClient()
+  const supabase = await createClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user?.email) return null
-  const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').limit(1)
+  const { data } = await supabase.from('miembros').select('rol, cuentas(id, nombre, plan)').order('creado_en', { ascending: true }).limit(1)
   const cuenta = (data?.[0]?.cuentas ?? null) as { id: string; nombre: string; plan: string } | null
   if (!cuenta || data?.[0]?.rol !== 'dueno') return null
   return { supabase, cuenta, email: user.email }

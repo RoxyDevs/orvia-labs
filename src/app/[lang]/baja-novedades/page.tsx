@@ -9,7 +9,8 @@ import { confirmarBaja } from './acciones'
 
 export const dynamic = 'force-dynamic'
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).panel.news.unsubTitle, robots: { index: false, follow: false } }
 }
@@ -18,13 +19,14 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
  * Se abre desde el enlace del correo. Entrar acá NO da de baja (algunos programas de correo abren los enlaces solos):
  * hace falta apretar el botón. Las bajas de un clic que mandan los propios programas de correo van por /api/novedades/baja.
  */
-export default function BajaNovedadesPage({
-  params,
-  searchParams,
-}: {
-  params: { lang: string }
-  searchParams: { t?: string; estado?: string }
-}) {
+export default async function BajaNovedadesPage(
+  props: {
+    params: Promise<{ lang: string }>
+    searchParams: Promise<{ t?: string; estado?: string }>
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   if (!isLocale(params.lang)) notFound()
   const lang = params.lang
   const n = getDictionary(lang).panel.news

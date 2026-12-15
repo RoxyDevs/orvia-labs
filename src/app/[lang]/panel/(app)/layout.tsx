@@ -8,13 +8,18 @@ import { localizedPath } from '@/i18n/config'
 import { crearCuenta } from '../acciones'
 
 /** Marco del panel: menú lateral en pantallas grandes, barra inferior en el celular. */
-export default async function PanelShell({
-  children,
-  params,
-}: {
-  children: React.ReactNode
-  params: { lang: string }
-}) {
+export default async function PanelShell(
+  props: {
+    children: React.ReactNode
+    params: Promise<{ lang: string }>
+  }
+) {
+  const params = await props.params;
+
+  const {
+    children
+  } = props;
+
   const { lang, t, supabase, cuenta } = await cargarContexto(params.lang)
 
   const salir = (

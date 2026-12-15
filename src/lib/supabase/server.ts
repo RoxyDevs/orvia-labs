@@ -3,8 +3,8 @@ import { cookies } from 'next/headers'
 import { supabaseAnonKey, supabaseUrl } from './config'
 
 /** Cliente para Server Components, acciones y rutas. Usa la sesión del usuario (nunca la clave de servicio). */
-export function createClient() {
-  const store = cookies()
+export async function createClient() {
+  const store = await cookies()
   return createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
       getAll: () => store.getAll(),

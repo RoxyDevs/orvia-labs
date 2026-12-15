@@ -7,12 +7,14 @@ import { isLocale, localizedPath } from '@/i18n/config'
 import { getDictionary } from '@/i18n'
 import FormularioRestablecer from './FormularioRestablecer'
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).auth.resetTitle, robots: { index: false } }
 }
 
-export default function RestablecerPage({ params }: { params: { lang: string } }) {
+export default async function RestablecerPage(props: { params: Promise<{ lang: string }> }) {
+  const params = await props.params;
   if (!isLocale(params.lang)) notFound()
   const lang = params.lang
   const t = getDictionary(lang).auth

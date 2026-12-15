@@ -6,12 +6,17 @@ import { getDictionary } from '@/i18n'
 import { destinoSeguro } from '@/lib/destino'
 import Verificacion from './Verificacion'
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).auth.mfaTitle, robots: { index: false } }
 }
 
-export default function SeguridadPage({ params, searchParams }: { params: { lang: string }; searchParams: { volver?: string } }) {
+export default async function SeguridadPage(
+  props: { params: Promise<{ lang: string }>; searchParams: Promise<{ volver?: string }> }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   if (!isLocale(params.lang)) notFound()
   const t = getDictionary(params.lang).auth
   return (

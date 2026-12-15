@@ -20,7 +20,8 @@ export function generateMetadata(): Metadata {
   return { robots: { index: false, follow: false } }
 }
 
-export default function VistaSobriaPage({ params }: { params: { lang: string } }) {
+export default async function VistaSobriaPage(props: { params: Promise<{ lang: string }> }) {
+  const params = await props.params;
   if (!isLocale(params.lang)) notFound()
   const lang = params.lang
   const t = getDictionary(lang)

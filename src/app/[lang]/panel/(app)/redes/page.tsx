@@ -13,18 +13,20 @@ const MENSAJES = { guardada: 'saved', quitada: 'removed', analizado: 'analyzed',
 const MENSAJES_PUB = { resultadoGuardado: 'saved', resultadoBorrado: 'deleted', resultadosLimite: 'limit' } as const
 const campo = 'w-full rounded-xl border border-line bg-night/60 px-4 py-2.5 text-sm outline-none focus:border-aurora-teal'
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).panel.shell.networks }
 }
 
-export default async function RedesPage({
-  params,
-  searchParams,
-}: {
-  params: { lang: string }
-  searchParams: { msg?: string }
-}) {
+export default async function RedesPage(
+  props: {
+    params: Promise<{ lang: string }>
+    searchParams: Promise<{ msg?: string }>
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { lang, t, supabase, cuenta, puedeDecidir } = await cargarContexto(params.lang)
   if (!cuenta) return null
   const n = t.networks
@@ -343,5 +345,5 @@ export default async function RedesPage({
         )}
       </section>
     </div>
-  )
+  );
 }

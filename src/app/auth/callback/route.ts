@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
   // Único destino alternativo permitido: la pantalla para crear una contraseña nueva.
   const recuperar = searchParams.get('next') === 'restablecer'
   if (authConfigurada && code) {
-    const { error } = await createClient().auth.exchangeCodeForSession(code)
+    const { error } = await (await createClient()).auth.exchangeCodeForSession(code)
     if (!error) return NextResponse.redirect(`${origin}${localizedPath(lang, recuperar ? '/restablecer' : '/panel')}`)
   }
   return NextResponse.redirect(`${origin}${localizedPath(lang, recuperar ? '/recuperar?enlace=invalido' : '/ingresar')}`)

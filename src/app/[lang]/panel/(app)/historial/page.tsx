@@ -7,18 +7,20 @@ import { getDictionary } from '@/i18n'
 export const dynamic = 'force-dynamic'
 const POR_PAGINA = 25
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).panel.history.title, robots: { index: false, follow: false } }
 }
 
-export default async function HistorialPage({
-  params,
-  searchParams,
-}: {
-  params: { lang: string }
-  searchParams: { p?: string }
-}) {
+export default async function HistorialPage(
+  props: {
+    params: Promise<{ lang: string }>
+    searchParams: Promise<{ p?: string }>
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { lang, t, supabase, cuenta } = await cargarContexto(params.lang)
   if (!cuenta) return null
 

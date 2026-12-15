@@ -9,18 +9,20 @@ import { getDictionary } from '@/i18n'
 import { destinoSeguro } from '@/lib/destino'
 import FormularioIngreso from './FormularioIngreso'
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {}
   return { title: getDictionary(params.lang).auth.signIn, robots: { index: false } }
 }
 
-export default function IngresarPage({
-  params,
-  searchParams,
-}: {
-  params: { lang: string }
-  searchParams: { modo?: string; motivo?: string; volver?: string }
-}) {
+export default async function IngresarPage(
+  props: {
+    params: Promise<{ lang: string }>
+    searchParams: Promise<{ modo?: string; motivo?: string; volver?: string }>
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   if (!isLocale(params.lang)) notFound()
   const lang = params.lang
   const t = getDictionary(lang)
