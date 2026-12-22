@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { brand } from '@/config/brand'
 import { LogOut } from 'lucide-react'
 import Logo from '@/components/Logo'
 import PanelNav from '@/components/panel/PanelNav'
@@ -32,7 +33,7 @@ export default async function PanelShell({
         <header className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Atras label={t.shell.back} fallback={localizedPath(lang, '/')} className="-ml-2" />
-            <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
+            <Link href={localizedPath(lang, '/')} aria-label={brand.name}><Logo /></Link>
           </div>
           {salir}
         </header>
@@ -83,7 +84,7 @@ export default async function PanelShell({
     <div className="mx-auto flex max-w-6xl gap-10 px-4 pb-28 pt-6 sm:px-6 lg:pb-10">
       <aside className="hidden w-56 shrink-0 lg:block">
         <div className="sticky top-6 flex h-[calc(100vh-3rem)] flex-col">
-          <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
+          <Link href={localizedPath(lang, '/')} aria-label={brand.name}><Logo /></Link>
           <p className="mt-8 truncate px-3 text-xs text-mute" title={cuenta.nombre}>{cuenta.nombre}</p>
           <div className="mt-2">
             <PanelNav variant="side" hrefs={hrefs} labels={labels} pending={pendientes ?? 0} ariaLabel={t.shell.menu} mostrarUgc={mostrarUgc} />
@@ -94,7 +95,7 @@ export default async function PanelShell({
 
       <div className="min-w-0 flex-1">
         <header className="mb-6 flex items-center justify-between lg:hidden">
-          <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
+          <Link href={localizedPath(lang, '/')} aria-label={brand.name}><Logo /></Link>
           {salir}
         </header>
         <Atras label={t.shell.back} fallback={localizedPath(lang, '/panel')} raiz={{ ruta: '/panel', destino: localizedPath(lang, '/') }} className="-ml-2 mb-2" />

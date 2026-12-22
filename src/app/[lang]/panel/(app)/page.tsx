@@ -142,8 +142,8 @@ export default async function InicioPage({ params }: { params: { lang: string } 
             titulo={t.chart.statesTitle}
             vacio={t.chart.none}
             segmentos={[
-              { clave: 'pendiente', etiqueta: t.toApprove, valor: por.pendiente, color: '#8b7cff' },
-              { clave: 'aprobada', etiqueta: t.decided.states.aprobada, valor: por.aprobada, color: '#34e0c0' },
+              { clave: 'pendiente', etiqueta: t.toApprove, valor: por.pendiente, color: '#b99a60' },
+              { clave: 'aprobada', etiqueta: t.decided.states.aprobada, valor: por.aprobada, color: '#a7d8c7' },
               { clave: 'cambios', etiqueta: t.decided.states.cambios, valor: por.cambios, color: '#f5b84a' },
               { clave: 'rechazada', etiqueta: t.decided.states.rechazada, valor: por.rechazada, color: '#ff6b81' },
             ]}

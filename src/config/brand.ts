@@ -1,14 +1,22 @@
 /**
- * Único lugar donde vive la identidad de Orvia.
+ * Único lugar donde vive la identidad visible de YGGRA (antes Orvia).
+ * Los identificadores internos (paquete, ids de planes, tablas, variables) no cambian con la marca.
  * Para cambiar nombre, contacto o redes, se edita acá (o en las variables de entorno).
  */
 export const brand = {
-  name: 'Orvia',
-  descriptor: 'Orvia Labs',
-  product: 'Equipo Orvia',
+  name: 'YGGRA',
+  descriptor: 'YGGRA',
+  product: 'Equipo YGGRA',
+  /** Descriptor del producto. */
+  productDescriptor: 'Red de agentes inteligentes',
+  /**
+   * Nombre con el que figuran los términos y la privacidad publicados. No cambia hasta que
+   * la titularidad y los textos legales se revisen con un profesional.
+   */
+  legalTradeName: 'Orvia Labs',
   tagline: 'Tu equipo de IA para atender, publicar y automatizar.',
   description:
-    'Orvia pone agentes de IA a trabajar en tu WhatsApp, tus redes y tus procesos. Sin contratar a nadie, con precio en dólares y supervisión humana.',
+    'YGGRA pone agentes de IA a trabajar en tu WhatsApp, tus redes y tus procesos. Sin contratar a nadie, con precio en dólares y supervisión humana.',
   founder: {
     name: 'Roxana Rolón',
     fullName: 'Roxana Alejandra Rolón',
@@ -38,10 +46,10 @@ export const brand = {
 
 /** Enlace de contacto: WhatsApp si está configurado, si no email, si no el formulario de la página. */
 export function contactHref(message?: string): string {
-  const text = encodeURIComponent(message ?? 'Hola, quiero saber más sobre Orvia.')
+  const text = encodeURIComponent(message ?? 'Hola, quiero saber más sobre YGGRA.')
   if (brand.whatsapp) return `https://wa.me/${brand.whatsapp}?text=${text}`
   if (brand.contactEmail) {
-    return `mailto:${brand.contactEmail}?subject=${encodeURIComponent('Consulta sobre Orvia')}&body=${text}`
+    return `mailto:${brand.contactEmail}?subject=${encodeURIComponent('Consulta sobre YGGRA')}&body=${text}`
   }
   return '#contacto'
 }

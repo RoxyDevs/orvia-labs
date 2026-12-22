@@ -13,8 +13,15 @@ const sans = localFont({
   display: 'swap',
 })
 
+/** Fraunces (SIL OFL, ver fonts/Fraunces-OFL.txt), autoalojada: solo titulares de comunicación. */
+const display = localFont({
+  src: '../fonts/FrauncesVF.woff2',
+  variable: '--font-display',
+  display: 'swap',
+})
+
 export const viewport: Viewport = {
-  themeColor: '#070a12',
+  themeColor: '#080a0b',
   width: 'device-width',
   initialScale: 1,
 }
@@ -53,7 +60,7 @@ export default function RootLayout({
 }) {
   if (!isLocale(params.lang)) notFound()
   return (
-    <html lang={localeInfo[params.lang].html} className={sans.variable}>
+    <html lang={localeInfo[params.lang].html} className={`${sans.variable} ${display.variable}`}>
       <body>
         <FondoAnimado />
         {children}

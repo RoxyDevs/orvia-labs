@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { brand } from '@/config/brand'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Logo from '@/components/Logo'
@@ -34,7 +35,7 @@ export default function BajaNovedadesPage({
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-12">
-      <Link href={localizedPath(lang, '/')} aria-label="Orvia"><Logo /></Link>
+      <Link href={localizedPath(lang, '/')} aria-label={brand.name}><Logo /></Link>
       <div className="card mt-8 p-8">
         <h1 className="text-2xl font-semibold tracking-tight">{n.unsubTitle}</h1>
         {listo ? (

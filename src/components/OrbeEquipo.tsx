@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Isotipo } from '@/components/Logo'
 import type { Dictionary } from '@/i18n/dictionaries/es'
 import { BarChart3, CalendarDays, Headset, MessageSquareText, Settings2 } from 'lucide-react'
 
@@ -10,7 +10,7 @@ const agentes = [
   { id: 'sales', icon: MessageSquareText, a: '198deg', d: '3.6s' },
 ] as const
 
-/** Orbe de Orvia con su equipo de agentes orbitando y conectados por señales. Solo CSS. */
+/** Núcleo de YGGRA con su equipo de agentes orbitando y conectados por señales. Solo CSS. */
 export default function OrbeEquipo({ t }: { t: Dictionary['team'] }) {
   return (
     <div
@@ -50,7 +50,7 @@ export default function OrbeEquipo({ t }: { t: Dictionary['team'] }) {
       </div>
 
       <div className="orbe-nucleo" aria-hidden="true">
-        <Image src="/brand/orvia-mark.png" alt="" width={243} height={256} className="orbe-nucleo-logo" priority />
+        <Isotipo className="orbe-nucleo-logo" />
       </div>
     </div>
   )

@@ -16,7 +16,7 @@ export default function Hero({ t, assistant, team }: { t: Dictionary['hero']; as
             <span className="h-1.5 w-1.5 rounded-full bg-aurora-teal" aria-hidden="true" />
             {t.pill}
           </p>
-          <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-display leading-[1.04] sm:text-5xl lg:text-6xl">
             {t.titleA}
             <span className="text-aurora">{t.titleB}</span>
           </h1>
