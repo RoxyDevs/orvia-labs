@@ -42,7 +42,7 @@ section[id] {
 }
 
 :focus-visible {
-  outline: 2px solid var(--oro);
+  outline: 2px solid var(--foco, var(--oro));
   outline-offset: 3px;
 }
 
@@ -364,6 +364,7 @@ input::placeholder {
   --mute: #4c524e;
   --aurora-teal: #2f6b5a;
   --aurora-violet: #7a6236;
+  --foco: #2f6b5a;
   background: var(--night);
   color: var(--ink);
   min-height: 100vh;
