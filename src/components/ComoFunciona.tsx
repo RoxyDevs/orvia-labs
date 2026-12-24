@@ -5,7 +5,7 @@ import type { Dictionary } from '@/i18n/dictionaries/es'
 export default function ComoFunciona({ t }: { t: Dictionary['how'] }) {
   return (
     <section id="como-funciona" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
-      <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">{t.title}</h2>
+      <h2 className="max-w-2xl text-3xl font-display sm:text-4xl">{t.title}</h2>
       <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {t.steps.map((s, i) => (
           <li key={s.title} className="relative">

@@ -20,7 +20,7 @@ export default function TerminosPage({ params }: { params: { lang: string } }) {
       <section>
         <h2>1. Quién presta el servicio</h2>
         <p>
-          {brand.descriptor} es un servicio prestado por {brand.legalName ?? brand.founder.fullName}
+          {brand.legalTradeName} es un servicio prestado por {brand.legalName ?? brand.founder.fullName}
           {brand.cuit ? ` (CUIT ${brand.cuit})` : ''}, con domicilio en {brand.location}. Al crear una cuenta o
           contratar un plan aceptás estos términos y la política de privacidad. Si no estás de acuerdo, no uses el servicio.
         </p>

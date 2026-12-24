@@ -41,7 +41,7 @@ export default function Servicios({ lang, t }: { lang: Locale; t: Dictionary['se
           key={plan.id}
           className={cn(
             'card flex flex-col p-6',
-            plan.featured && 'border-aurora-violet/60 shadow-[0_0_0_1px_rgba(139,124,255,0.35)]',
+            plan.featured && 'border-aurora-violet/60 shadow-[0_0_0_1px_rgba(59,116,255,0.35)]',
           )}
         >
           <div className="flex items-start justify-between gap-3">
@@ -108,7 +108,7 @@ export default function Servicios({ lang, t }: { lang: Locale; t: Dictionary['se
   return (
     <section id="servicios" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
       <div className="max-w-2xl">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t.title}</h2>
+        <h2 className="text-3xl font-display sm:text-4xl">{t.title}</h2>
         <p className="mt-4 text-lg text-mute">
           {fmt(t.intro, { days: trial.days })}
         </p>

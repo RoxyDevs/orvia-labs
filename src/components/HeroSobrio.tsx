@@ -46,7 +46,7 @@ export default function HeroSobrio({
     <section id="top" className="border-b border-line">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 md:grid-cols-[1.05fr_0.95fr] md:pb-20 md:pt-20">
         <div>
-          <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+          <h1 className="text-4xl font-display leading-[1.06] sm:text-5xl lg:text-[3.4rem]">
             {t.titleA}
             <span className="text-aurora">{t.titleB}</span>
           </h1>

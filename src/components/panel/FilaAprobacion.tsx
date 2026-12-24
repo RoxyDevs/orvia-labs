@@ -36,13 +36,13 @@ export function FilaPendiente({ id, canal, titulo, contenido, t, puedeDecidir }:
   )
 }
 
-const COLOR_ESTADO: Record<string, string> = { aprobada: '#34e0c0', cambios: '#f5b84a', rechazada: '#ff6b81' }
+const COLOR_ESTADO: Record<string, string> = { aprobada: '#5cd6ff', cambios: '#f5b84a', rechazada: '#ff6b81' }
 
 /** Tarjeta ya decidida: estado a la vista y botón para reabrirla. */
 export function FilaDecidida({ id, canal, titulo, estado, t, puedeDecidir }: Base & { estado: string; puedeDecidir: boolean }) {
   return (
     <li className="flex flex-wrap items-center gap-3 py-3">
-      <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: COLOR_ESTADO[estado] ?? '#9aa3b2' }} aria-hidden="true" />
+      <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: COLOR_ESTADO[estado] ?? '#8d9ab0' }} aria-hidden="true" />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium">{titulo}</p>
         <p className="text-xs text-mute">

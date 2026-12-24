@@ -49,7 +49,7 @@ function Slider({ lang, label, value, min, max, step = 1, suffix = '', onChange 
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-full bg-raised accent-[#34e0c0]"
+        className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-full bg-raised accent-[#5cd6ff]"
       />
     </div>
   )
@@ -75,7 +75,7 @@ function GraficoHoras({ lang, t, hoy, con }: { lang: Locale; t: Dictionary['sim'
   const max = Math.max(hoy, 1)
   const bar = (v: number) => Math.max(2, ((base - top) * v) / max)
   const items = [
-    { label: t.today, v: hoy, x: 28, fill: 'rgba(154,163,178,0.55)' },
+    { label: t.today, v: hoy, x: 28, fill: 'rgba(141,154,176,0.55)' },
     { label: t.withOrvia, v: con, x: 132, fill: 'url(#g-horas)' },
   ]
   return (
@@ -87,8 +87,8 @@ function GraficoHoras({ lang, t, hoy, con }: { lang: Locale; t: Dictionary['sim'
     >
       <defs>
         <linearGradient id="g-horas" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#8b7cff" />
-          <stop offset="1" stopColor="#34e0c0" />
+          <stop offset="0" stopColor="#3b74ff" />
+          <stop offset="1" stopColor="#5cd6ff" />
         </linearGradient>
       </defs>
       <line x1="20" x2={W - 20} y1={base} y2={base} stroke="rgba(255,255,255,0.12)" />
@@ -103,10 +103,10 @@ function GraficoHoras({ lang, t, hoy, con }: { lang: Locale; t: Dictionary['sim'
             fill={it.fill}
             style={{ transition: 'all 0.4s ease' }}
           />
-          <text x={it.x + 40} y={base - bar(it.v) - 8} textAnchor="middle" fontSize="14" fontWeight="600" fill="#f4f6fa">
+          <text x={it.x + 40} y={base - bar(it.v) - 8} textAnchor="middle" fontSize="14" fontWeight="600" fill="#e3e9ef">
             {num.format(it.v)} {t.hourUnit}
           </text>
-          <text x={it.x + 40} y={H - 10} textAnchor="middle" fontSize="12" fill="#9aa3b2">
+          <text x={it.x + 40} y={H - 10} textAnchor="middle" fontSize="12" fill="#8d9ab0">
             {it.label}
           </text>
         </g>
@@ -140,28 +140,28 @@ function GraficoIngresos({ lang, t, ingresoMes, costoMes }: { lang: Locale; t: D
     >
       <defs>
         <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#34e0c0" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#34e0c0" stopOpacity="0" />
+          <stop offset="0" stopColor="#5cd6ff" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#5cd6ff" stopOpacity="0" />
         </linearGradient>
       </defs>
       {ticks.map((t) => (
         <g key={t}>
           <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="rgba(255,255,255,0.08)" />
-          <text x={L - 8} y={y(t) + 4} textAnchor="end" fontSize="12" fill="#9aa3b2">
+          <text x={L - 8} y={y(t) + 4} textAnchor="end" fontSize="12" fill="#8d9ab0">
             {usd(t)}
           </text>
         </g>
       ))}
       {months.map((m) => (
-        <text key={m} x={x(m)} y={H - 12} textAnchor="middle" fontSize="12" fill="#9aa3b2">
+        <text key={m} x={x(m)} y={H - 12} textAnchor="middle" fontSize="12" fill="#8d9ab0">
           {m === 0 ? '' : fmt(t.monthN, { n: m })}
         </text>
       ))}
       <path d={area} fill="url(#g-area)" style={{ transition: 'd 0.4s ease' }} />
-      <path d={line(costoMes)} fill="none" stroke="#9aa3b2" strokeWidth="2" strokeDasharray="5 5" />
-      <path d={line(ingresoMes)} fill="none" stroke="#34e0c0" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx={x(6)} cy={y(ingresoMes * 6)} r="4.5" fill="#34e0c0" />
-      <circle cx={x(6)} cy={y(costoMes * 6)} r="4" fill="#9aa3b2" />
+      <path d={line(costoMes)} fill="none" stroke="#8d9ab0" strokeWidth="2" strokeDasharray="5 5" />
+      <path d={line(ingresoMes)} fill="none" stroke="#5cd6ff" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx={x(6)} cy={y(ingresoMes * 6)} r="4.5" fill="#5cd6ff" />
+      <circle cx={x(6)} cy={y(costoMes * 6)} r="4" fill="#8d9ab0" />
     </svg>
   )
 }
@@ -190,7 +190,7 @@ export default function Simulador({ lang, t, planName }: { lang: Locale; t: Dict
   return (
     <section id="simulador" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
       <div className="max-w-2xl">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t.title}</h2>
+        <h2 className="text-3xl font-display sm:text-4xl">{t.title}</h2>
         <p className="mt-4 text-lg text-mute">{t.intro}</p>
       </div>
 

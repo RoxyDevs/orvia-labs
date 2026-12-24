@@ -14,7 +14,7 @@ const sans = localFont({
 })
 
 export const viewport: Viewport = {
-  themeColor: '#070a12',
+  themeColor: '#030817',
   width: 'device-width',
   initialScale: 1,
 }

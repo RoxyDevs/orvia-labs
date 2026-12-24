@@ -3,14 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --night: #070a12;
-  --panel: #0d121d;
-  --raised: #141b2a;
-  --line: rgba(255, 255, 255, 0.09);
-  --ink: #f4f6fa;
-  --mute: #9aa3b2;
-  --aurora-teal: #34e0c0;
-  --aurora-violet: #8b7cff;
+  /* Paleta YGGRA, tomada del logo: árbol de circuitos plata, azul eléctrico y cian sobre azul noche. */
+  --noche: #030817;
+  --abismo: #0a1330;
+  --abismo-2: #121d42;
+  --plata: #e3e9ef;
+  --plata-tenue: #8d9ab0;
+  --azul: #3b74ff;
+  --cian: #5cd6ff;
+
+  /* Nombres anteriores, conservados para no tocar los componentes:
+     cada uso se revisó y mantiene su función (fondo, superficie, acento, foco, estado activo). */
+  --night: var(--noche);
+  --panel: var(--abismo);
+  --raised: var(--abismo-2);
+  --line: rgba(227, 233, 239, 0.1);
+  --ink: var(--plata);
+  --mute: var(--plata-tenue);
+  --aurora-teal: var(--cian);
+  --aurora-violet: var(--azul);
 }
 
 html {
@@ -30,25 +41,25 @@ section[id] {
 }
 
 :focus-visible {
-  outline: 2px solid var(--aurora-teal);
+  outline: 2px solid var(--foco, var(--cian));
   outline-offset: 3px;
 }
 
 ::selection {
-  background: rgba(139, 124, 255, 0.4);
+  background: rgba(59, 116, 255, 0.35);
   color: #fff;
 }
 
 @layer components {
   .text-aurora {
-    background: linear-gradient(100deg, var(--aurora-teal), var(--aurora-violet));
+    background: linear-gradient(100deg, var(--plata), var(--cian));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .bg-aurora {
-    background: linear-gradient(100deg, var(--aurora-teal), var(--aurora-violet));
+    background: linear-gradient(100deg, var(--plata), var(--cian));
   }
 
   .card {
@@ -62,8 +73,8 @@ section[id] {
   inset: -20% -10% auto -10%;
   height: 70%;
   background:
-    radial-gradient(40% 60% at 25% 30%, rgba(52, 224, 192, 0.22), transparent 70%),
-    radial-gradient(45% 60% at 75% 20%, rgba(139, 124, 255, 0.25), transparent 70%);
+    radial-gradient(40% 60% at 25% 30%, rgba(92, 214, 255, 0.22), transparent 70%),
+    radial-gradient(45% 60% at 75% 20%, rgba(59, 116, 255, 0.25), transparent 70%);
   filter: blur(30px);
   pointer-events: none;
 }
@@ -80,7 +91,7 @@ section[id] {
 .fondo-luz {
   position: absolute;
   border-radius: 9999px;
-  opacity: 0.35;
+  opacity: 0.16;
   will-change: transform;
 }
 
@@ -107,7 +118,7 @@ section[id] {
   left: 20%;
   width: 50vmax;
   height: 50vmax;
-  background: radial-gradient(circle, rgba(52, 224, 192, 0.7), transparent 65%);
+  background: radial-gradient(circle, rgba(92, 214, 255, 0.7), transparent 65%);
   opacity: 0.2;
   animation: flotar-3 38s ease-in-out infinite alternate;
 }
@@ -158,7 +169,7 @@ section[id] {
   height: 100%;
 }
 
-/* Orbe de Orvia con su equipo de agentes (portada). */
+/* Núcleo de YGGRA con su equipo de agentes (portada). */
 .orbe-escena {
   container-type: inline-size;
   position: relative;
@@ -204,7 +215,7 @@ section[id] {
   margin: -0.8cqw 0 0 -0.8cqw;
   border-radius: 9999px;
   background: var(--aurora-violet);
-  box-shadow: 0 0 12px 2px rgba(139, 124, 255, 0.7);
+  box-shadow: 0 0 12px 2px rgba(59, 116, 255, 0.7);
   transform: rotate(var(--a)) translateX(var(--r));
 }
 
@@ -216,7 +227,7 @@ section[id] {
   height: 1px;
   transform-origin: 0 50%;
   transform: rotate(var(--a));
-  background: linear-gradient(90deg, rgba(52, 224, 192, 0.04), rgba(139, 124, 255, 0.4));
+  background: linear-gradient(90deg, rgba(92, 214, 255, 0.04), rgba(59, 116, 255, 0.4));
 }
 
 .orbe-enlace::after {
@@ -228,7 +239,7 @@ section[id] {
   height: 3px;
   border-radius: 9999px;
   background: linear-gradient(90deg, transparent, var(--aurora-teal));
-  box-shadow: 0 0 10px 1px rgba(52, 224, 192, 0.7);
+  box-shadow: 0 0 10px 1px rgba(92, 214, 255, 0.7);
   opacity: 0;
   animation: viajar 3.6s ease-in infinite;
   animation-delay: var(--d);
@@ -263,9 +274,9 @@ section[id] {
   height: clamp(40px, 13cqw, 60px);
   border-radius: 9999px;
   color: var(--aurora-teal);
-  background: radial-gradient(circle at 30% 25%, rgba(52, 224, 192, 0.22), var(--panel) 70%);
-  border: 1px solid rgba(52, 224, 192, 0.35);
-  box-shadow: 0 0 24px rgba(52, 224, 192, 0.2);
+  background: radial-gradient(circle at 30% 25%, rgba(92, 214, 255, 0.22), var(--panel) 70%);
+  border: 1px solid rgba(92, 214, 255, 0.35);
+  box-shadow: 0 0 24px rgba(92, 214, 255, 0.2);
 }
 
 .orbe-etiqueta {
@@ -286,15 +297,15 @@ section[id] {
   display: grid;
   place-items: center;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(13, 18, 29, 0.95) 45%, rgba(13, 18, 29, 0.3) 100%);
+  background: radial-gradient(circle, rgba(10, 19, 48, 0.95) 45%, rgba(10, 19, 48, 0.3) 100%);
   box-shadow:
-    0 0 60px 8px rgba(52, 224, 192, 0.25),
-    0 0 120px 20px rgba(139, 124, 255, 0.22);
+    0 0 60px 8px rgba(92, 214, 255, 0.25),
+    0 0 120px 20px rgba(59, 116, 255, 0.22);
   animation: latir 5s ease-in-out infinite;
 }
 
 .orbe-nucleo-logo {
-  width: 58%;
+  width: 78%;
   height: auto;
 }
 
@@ -331,7 +342,7 @@ textarea {
   color-scheme: dark;
 }
 input::placeholder {
-  color: #9aa3b2;
+  color: var(--plata-tenue);
   opacity: 0.8;
 }
 
@@ -344,23 +355,30 @@ input::placeholder {
 
 /* ---- Versión sobria (vista previa): tema claro por variables, sin tocar el sitio actual ---- */
 [data-tema='claro'] {
-  --night: #f8fafb;
+  --night: #f3f6fa;
   --panel: #ffffff;
-  --raised: #eef2f5;
-  --line: rgba(11, 27, 43, 0.12);
-  --ink: #0b1b2b;
-  --mute: #4f6070;
-  --aurora-teal: #0b7a70;
-  --aurora-violet: #4b3fd1;
+  --raised: #e6ecf4;
+  --line: rgba(3, 8, 23, 0.12);
+  --ink: #030817;
+  --mute: #4a5568;
+  --aurora-teal: #0b6b8f;
+  --aurora-violet: #1d4fd8;
+  --foco: #1d4fd8;
   background: var(--night);
   color: var(--ink);
   min-height: 100vh;
 }
 [data-tema='claro'] .bg-aurora { background: var(--aurora-teal); }
 [data-tema='claro'] .text-aurora { background: none; -webkit-text-fill-color: currentColor; color: var(--aurora-teal); }
-[data-tema='claro'] .card { box-shadow: 0 1px 2px rgba(11, 27, 43, 0.05), 0 8px 24px -12px rgba(11, 27, 43, 0.12); }
-body:has([data-tema='claro']) { background: #f8fafb; }
+[data-tema='claro'] .card { box-shadow: 0 1px 2px rgba(3, 8, 23, 0.05), 0 8px 24px -12px rgba(3, 8, 23, 0.12); }
+body:has([data-tema='claro']) { background: #f3f6fa; }
 body:has([data-tema='claro']) .fondo-animado { display: none; }
-[data-tema='claro'] ::selection { background: rgba(11, 122, 112, 0.25); color: var(--ink); }
-/* El logo tiene letras blancas: en el tema claro se invierte la luminosidad y se conserva el color del arco. */
-[data-tema='claro'] img[src*='orvia-logo'] { filter: invert(1) hue-rotate(180deg) saturate(1.3); }
+[data-tema='claro'] ::selection { background: rgba(29, 79, 216, 0.2); color: var(--ink); }
+/* El logotipo es plata sobre transparente: en el tema claro se oscurece para que se lea. */
+[data-tema='claro'] img[src*='yggra-logotipo'] { filter: brightness(0.15); }
+
+/* Titulares de comunicación: Geist ajustada, acorde al logotipo geométrico del logo. */
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}

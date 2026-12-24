@@ -14,6 +14,11 @@ const config: Config = {
         line: 'var(--line)',
         ink: 'var(--ink)',
         mute: 'var(--mute)',
+        noche: 'var(--noche)',
+        abismo: 'var(--abismo)',
+        plata: 'var(--plata)',
+        azul: 'var(--azul)',
+        cian: 'var(--cian)',
         aurora: {
           teal: 'var(--aurora-teal)',
           violet: 'var(--aurora-violet)',

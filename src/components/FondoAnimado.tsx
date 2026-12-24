@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react'
  * Fondo de la página: una constelación artificial de orbes de IA.
  * - Los orbes flotan despacio y se enlazan con los que tienen cerca, como una red neuronal.
  * - Por los enlaces viajan señales luminosas (sinapsis) que encienden el orbe al que llegan.
- * - Los orbes mayores llevan un anillo abierto que gira, como el símbolo de Orvia.
+ * - Los orbes mayores llevan un anillo abierto que gira.
  * - Detrás hay una nebulosa de luces (CSS) y una rejilla muy tenue.
  * Todo se dibuja en un canvas 2D, sin librerías. Con "reducir movimiento" queda una imagen fija.
  */
@@ -25,8 +25,9 @@ type Orb = {
 
 type Pulse = { a: number; b: number; t: number; speed: number }
 
-const TEAL = [52, 224, 192]
-const VIOLET = [139, 124, 255]
+/** Cian y azul eléctrico del logo de YGGRA. */
+const TEAL = [92, 214, 255]
+const VIOLET = [59, 116, 255]
 
 const mix = (k: number) => {
   const c = Math.min(1, Math.max(0, k))

@@ -10,7 +10,7 @@ export default function Contacto({ t, waMessage }: { t: Dictionary['contact']; w
       <div className="card relative overflow-hidden p-8 text-center sm:p-14">
         <div className="aurora-glow opacity-60" aria-hidden="true" />
         <div className="relative">
-          <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h2 className="mx-auto max-w-2xl text-3xl font-display sm:text-4xl">
             {t.title}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-mute">

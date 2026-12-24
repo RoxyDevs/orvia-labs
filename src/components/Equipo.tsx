@@ -16,7 +16,7 @@ export default function Equipo({ t }: { t: Dictionary['team'] }) {
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
         <div className="grid items-center gap-10 md:grid-cols-2">
         <div className="max-w-2xl">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h2 className="text-3xl font-display sm:text-4xl">
             {t.title}
           </h2>
           <p className="mt-4 text-lg text-mute">

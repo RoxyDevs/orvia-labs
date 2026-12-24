@@ -10,7 +10,7 @@ const agentes = [
   { id: 'sales', icon: MessageSquareText, a: '198deg', d: '3.6s' },
 ] as const
 
-/** Orbe de Orvia con su equipo de agentes orbitando y conectados por señales. Solo CSS. */
+/** Núcleo de YGGRA con su equipo de agentes orbitando y conectados por señales. Solo CSS. */
 export default function OrbeEquipo({ t }: { t: Dictionary['team'] }) {
   return (
     <div
@@ -50,7 +50,7 @@ export default function OrbeEquipo({ t }: { t: Dictionary['team'] }) {
       </div>
 
       <div className="orbe-nucleo" aria-hidden="true">
-        <Image src="/brand/orvia-mark.png" alt="" width={243} height={256} className="orbe-nucleo-logo" priority />
+        <Image src="/brand/yggra-arbol.webp" alt="" width={573} height={640} className="orbe-nucleo-logo" priority />
       </div>
     </div>
   )

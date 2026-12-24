@@ -23,8 +23,8 @@ export function GraficoActividad({ dias, titulo, resumen }: { dias: Dia[]; titul
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`${titulo}: ${resumen}`}>
         <defs>
           <linearGradient id="g-act" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stopColor="#8b7cff" />
-            <stop offset="1" stopColor="#34e0c0" />
+            <stop offset="0" stopColor="#3b74ff" />
+            <stop offset="1" stopColor="#5cd6ff" />
           </linearGradient>
         </defs>
         <line x1="8" x2={W - 8} y1={base} y2={base} stroke="rgba(255,255,255,0.12)" />
@@ -38,12 +38,12 @@ export function GraficoActividad({ dias, titulo, resumen }: { dias: Dia[]; titul
               ) : (
                 <>
                   <rect x={x} y={base - alto} width={ancho} height={alto} rx="6" fill="url(#g-act)" />
-                  <text x={x + ancho / 2} y={base - alto - 5} textAnchor="middle" fontSize="11" fontWeight="600" fill="#f4f6fa">
+                  <text x={x + ancho / 2} y={base - alto - 5} textAnchor="middle" fontSize="11" fontWeight="600" fill="#e3e9ef">
                     {d.total}
                   </text>
                 </>
               )}
-              <text x={x + ancho / 2} y={H - 6} textAnchor="middle" fontSize="10.5" fill="#9aa3b2">
+              <text x={x + ancho / 2} y={H - 6} textAnchor="middle" fontSize="10.5" fill="#8d9ab0">
                 {d.etiqueta}
               </text>
             </g>

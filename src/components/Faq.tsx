@@ -7,7 +7,7 @@ export default function Faq({ t }: { t: Dictionary['faq'] }) {
   return (
     <section id="faq" className="border-t border-line bg-panel/40">
       <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t.title}</h2>
+        <h2 className="text-3xl font-display sm:text-4xl">{t.title}</h2>
         <div className="mt-10 divide-y divide-line border-y border-line">
           {t.items.map((item) => (
             <details key={item.q} className="group py-5">
