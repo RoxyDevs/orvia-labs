@@ -22,7 +22,7 @@ export interface Novedad {
   bloques: Bloque[]
 }
 
-const COLOR = { fondo: '#f1eee6', tarjeta: '#faf8f3', tinta: '#080a0b', suave: '#4c524e', linea: '#e3ddcf', acento: '#2f6b5a' }
+const COLOR = { fondo: '#f3f6fa', tarjeta: '#ffffff', tinta: '#030817', suave: '#4a5568', linea: '#dde4ee', acento: '#1d4fd8' }
 
 /** Escapa texto para HTML: todo lo que viene de personas o de la IA se trata como texto, nunca como código. */
 const esc = (s: string) =>

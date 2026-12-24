@@ -25,9 +25,9 @@ type Orb = {
 
 type Pulse = { a: number; b: number; t: number; speed: number }
 
-/** Bioluminiscencia y oro antiguo de la paleta YGGRA. */
-const TEAL = [167, 216, 199]
-const VIOLET = [185, 154, 96]
+/** Cian y azul eléctrico del logo de YGGRA. */
+const TEAL = [92, 214, 255]
+const VIOLET = [59, 116, 255]
 
 const mix = (k: number) => {
   const c = Math.min(1, Math.max(0, k))

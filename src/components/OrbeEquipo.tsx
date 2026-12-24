@@ -1,4 +1,4 @@
-import { Isotipo } from '@/components/Logo'
+import Image from 'next/image'
 import type { Dictionary } from '@/i18n/dictionaries/es'
 import { BarChart3, CalendarDays, Headset, MessageSquareText, Settings2 } from 'lucide-react'
 
@@ -50,7 +50,7 @@ export default function OrbeEquipo({ t }: { t: Dictionary['team'] }) {
       </div>
 
       <div className="orbe-nucleo" aria-hidden="true">
-        <Isotipo className="orbe-nucleo-logo" />
+        <Image src="/brand/yggra-arbol.webp" alt="" width={573} height={640} className="orbe-nucleo-logo" priority />
       </div>
     </div>
   )

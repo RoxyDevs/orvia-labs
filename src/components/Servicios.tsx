@@ -41,7 +41,7 @@ export default function Servicios({ lang, t }: { lang: Locale; t: Dictionary['se
           key={plan.id}
           className={cn(
             'card flex flex-col p-6',
-            plan.featured && 'border-aurora-violet/60 shadow-[0_0_0_1px_rgba(185,154,96,0.35)]',
+            plan.featured && 'border-aurora-violet/60 shadow-[0_0_0_1px_rgba(59,116,255,0.35)]',
           )}
         >
           <div className="flex items-start justify-between gap-3">

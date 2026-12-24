@@ -105,7 +105,7 @@ export default async function RedesPage({
                 <ul className="mt-2 space-y-2.5">
                   {informe.resultado.hallazgos.map((h, i) => (
                     <li key={i} className="flex gap-3 text-sm">
-                      <span aria-hidden="true" className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colorDe(h.red) ?? 'var(--mute, #8e968f)' }} />
+                      <span aria-hidden="true" className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colorDe(h.red) ?? 'var(--mute, #8d9ab0)' }} />
                       <span className="text-mute"><strong className="font-medium text-ink">{nombreDe(h.red)}.</strong> {h.texto}</span>
                     </li>
                   ))}
